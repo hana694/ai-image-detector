@@ -5,17 +5,18 @@ AI-assistant use is declared here (D24): code drafted with Claude, reviewed and 
 
 | Date | Stage | Component | Author | Test / evidence | Notes |
 |---|---|---|---|---|---|
-| | Setup | .gitignore, src/seeds.py, src/check_env.py, tools/pin_requirements.py, notebooks/00_start.ipynb | Hana (Claude-assisted) | `python -m src.seeds` fingerprint identical for both members; `python -m src.check_env` passes | |
-| | 1 | src/data.py, src/data_stats.py, src/format_check.py, notebooks/01_data.ipynb | Hana (Claude-assisted) | tests/test_data.py | |
+| 2026-12-13 | Setup | .gitignore, src/seeds.py, src/check_env.py, tools/pin_requirements.py, notebooks/00_start.ipynb, requirements.txt | Hana (Claude-assisted) | check_env: 13/13 pins match; seed fingerprint python=0.6394267985 numpy=0.3745401188 torch=0.8822692633; 8 tests passed | torch/torchvision pinned without +cpu/+cuXX build label so CPU and T4 runtimes both match |
+| 2026-12-13 | 1 | src/data.py, src/data_stats.py, src/format_check.py, notebooks/01_data.ipynb | Hana (Claude-assisted) | tests/test_data.py (8 passed); outputs below | Kaggle auth via KAGGLE_API_TOKEN (KGAT_ token) in Colab Secrets |
 
-## Stage 1 records
-- **1.1 Dataset zip:** `cifake.zip` in Drive `data/`, size ___ MB, SHA-256 `___` (printed by notebook cell 1.1). Kaggle dataset `birdy654/cifake-real-and-ai-generated-synthetic-images`; licence as shown on the Kaggle page: ___.
-- **1.1b Folder tree:** ___ (paste the printed tree's top levels).
-- **1.2 Counts:** train REAL ___ / FAKE ___, test REAL ___ / FAKE ___ (results/data_stats.csv).
-- **1.5 File-format finding:** (paste the REAL/FAKE summary lines and the VERDICT from `python -m src.format_check`). Consequence for Stage 6: ___.
+## Stage 1 records (2026-12-13, Colab CPU runtime)
+- **1.1 Dataset zip:** `data/cifake.zip` in the shared Drive folder, 109.6 MB, SHA-256 `1839206c1462371f5c885eda1660b448ea7abf52ee81fcc71e5e4651a4a11389`. Kaggle dataset `birdy654/cifake-real-and-ai-generated-synthetic-images` (Kaggle CLI 2.0.2). Licence: Kaggle lists "other"; licence text from the dataset page: TODO.
+- **1.1b Folder tree:** `cifake/{train,test}/{REAL,FAKE}`, no wrapper folder, all files `.jpg`.
+- **1.2 Counts:** train REAL 50,000 / FAKE 50,000; test REAL 10,000 / FAKE 10,000 (results/data_stats.csv). Test files counted from names only, never opened.
+- **1.4 Sample grid:** results/fig_samples.png (train only, seed 42). Visual note: fakes show smoother/blurred backgrounds, centred subjects, stronger colour; reals are noisier and more cluttered -> expect less high-frequency energy in fakes (check in Stage 4).
+- **1.5 File-format finding (100 REAL + 100 FAKE train files, seed 42):** both classes JPEG, 32x32, RGB, estimated quality 75 with an exact IJG table match for all 200 files, 4:2:0 chroma subsampling; mean size 924 B (REAL) vs 933 B (FAKE). VERDICT: both classes share one format/quality/subsampling -> no compression shortcut between classes. Consequence for Stage 6: the clean images are already JPEG Q75, so re-compression at Q95/Q90 is expected to change little; Q50 is the first level harsher than the original compression. State this in the report.
 
 ## Pin changes
-(none yet)
+- 2026-12-13: torch/torchvision pins written without the local build label (2.14.1, 0.29.1); check_env compares public versions only.
 
 ## Actual hours
 | Stage | Planned | Actual |

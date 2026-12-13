@@ -1,0 +1,201 @@
+path,label,ext,bytes,format,mode,size,jpeg_quality,quality_exact,subsampling
+/content/data/cifake/train/REAL/4190 (6).jpg,0,.jpg,961,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0729 (7).jpg,0,.jpg,924,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0163.jpg,0,.jpg,953,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4859 (9).jpg,0,.jpg,1012,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1802 (5).jpg,0,.jpg,938,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1604.jpg,0,.jpg,980,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1462 (9).jpg,0,.jpg,885,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0914 (5).jpg,0,.jpg,921,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4826 (6).jpg,0,.jpg,979,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0671 (8).jpg,0,.jpg,1015,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4434 (9).jpg,0,.jpg,836,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4854 (10).jpg,0,.jpg,993,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3574 (2).jpg,0,.jpg,1020,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0569 (8).jpg,0,.jpg,1006,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3869 (9).jpg,0,.jpg,847,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2765 (2).jpg,0,.jpg,922,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0208 (3).jpg,0,.jpg,891,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0195 (3).jpg,0,.jpg,849,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0614 (10).jpg,0,.jpg,978,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1432 (9).jpg,0,.jpg,940,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1524 (8).jpg,0,.jpg,968,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3311 (9).jpg,0,.jpg,934,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3945 (4).jpg,0,.jpg,913,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0173.jpg,0,.jpg,893,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3678 (2).jpg,0,.jpg,919,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1303 (2).jpg,0,.jpg,1002,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4692 (6).jpg,0,.jpg,838,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4259 (10).jpg,0,.jpg,988,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4596 (3).jpg,0,.jpg,942,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3571 (4).jpg,0,.jpg,932,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2749 (4).jpg,0,.jpg,964,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1444 (7).jpg,0,.jpg,941,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2943.jpg,0,.jpg,893,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3861 (9).jpg,0,.jpg,922,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1823 (2).jpg,0,.jpg,948,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0042 (6).jpg,0,.jpg,1006,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4972.jpg,0,.jpg,890,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1046 (4).jpg,0,.jpg,982,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4575 (4).jpg,0,.jpg,905,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2769 (7).jpg,0,.jpg,959,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2229 (9).jpg,0,.jpg,830,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1821 (10).jpg,0,.jpg,968,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1018.jpg,0,.jpg,871,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1411 (10).jpg,0,.jpg,1000,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2205.jpg,0,.jpg,824,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0669 (9).jpg,0,.jpg,804,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0607 (9).jpg,0,.jpg,883,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2489 (9).jpg,0,.jpg,851,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0633 (9).jpg,0,.jpg,829,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2352 (7).jpg,0,.jpg,928,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2254 (2).jpg,0,.jpg,962,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3956 (6).jpg,0,.jpg,956,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1733 (6).jpg,0,.jpg,953,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0284 (8).jpg,0,.jpg,894,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4782 (4).jpg,0,.jpg,927,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3010 (9).jpg,0,.jpg,869,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3514 (3).jpg,0,.jpg,757,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0818 (10).jpg,0,.jpg,923,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2480 (8).jpg,0,.jpg,977,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0516 (5).jpg,0,.jpg,901,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3617 (9).jpg,0,.jpg,845,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1921 (4).jpg,0,.jpg,971,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4119 (9).jpg,0,.jpg,984,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4053 (6).jpg,0,.jpg,988,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2370 (10).jpg,0,.jpg,945,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3783 (8).jpg,0,.jpg,928,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1260 (2).jpg,0,.jpg,960,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4617 (5).jpg,0,.jpg,977,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0455 (9).jpg,0,.jpg,900,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0300 (4).jpg,0,.jpg,952,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4333 (7).jpg,0,.jpg,894,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1493 (6).jpg,0,.jpg,938,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1896 (6).jpg,0,.jpg,891,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0522.jpg,0,.jpg,902,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1525 (7).jpg,0,.jpg,857,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0661.jpg,0,.jpg,937,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2491 (2).jpg,0,.jpg,1000,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1821 (8).jpg,0,.jpg,926,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2971 (5).jpg,0,.jpg,888,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4166 (10).jpg,0,.jpg,1022,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2390.jpg,0,.jpg,898,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1065.jpg,0,.jpg,902,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2426 (10).jpg,0,.jpg,884,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2328 (4).jpg,0,.jpg,892,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1373 (10).jpg,0,.jpg,956,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4392 (10).jpg,0,.jpg,934,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1749 (7).jpg,0,.jpg,935,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4599 (5).jpg,0,.jpg,880,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4479 (7).jpg,0,.jpg,877,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4246.jpg,0,.jpg,883,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/0467.jpg,0,.jpg,891,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3992 (10).jpg,0,.jpg,959,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4161 (4).jpg,0,.jpg,875,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1121 (6).jpg,0,.jpg,936,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3500 (6).jpg,0,.jpg,921,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/4778 (5).jpg,0,.jpg,871,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1604 (4).jpg,0,.jpg,953,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/1070 (9).jpg,0,.jpg,867,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/3029 (5).jpg,0,.jpg,916,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/REAL/2486 (8).jpg,0,.jpg,935,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2769 (2).jpg,1,.jpg,926,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5194 (4).jpg,1,.jpg,1019,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5509.jpg,1,.jpg,943,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4650 (10).jpg,1,.jpg,957,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2439 (3).jpg,1,.jpg,827,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5486 (7).jpg,1,.jpg,950,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3125 (3).jpg,1,.jpg,973,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1366 (6).jpg,1,.jpg,870,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2501 (10).jpg,1,.jpg,976,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1210 (4).jpg,1,.jpg,1020,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3067 (4).jpg,1,.jpg,892,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3629 (10).jpg,1,.jpg,949,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2754 (7).jpg,1,.jpg,986,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1433 (8).jpg,1,.jpg,950,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2382 (7).jpg,1,.jpg,938,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4717 (10).jpg,1,.jpg,1013,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5704.jpg,1,.jpg,803,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3062 (3).jpg,1,.jpg,806,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2393 (5).jpg,1,.jpg,906,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5295 (5).jpg,1,.jpg,862,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4271 (8).jpg,1,.jpg,936,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3592 (9).jpg,1,.jpg,886,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5212.jpg,1,.jpg,889,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4007 (2).jpg,1,.jpg,956,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1936 (4).jpg,1,.jpg,925,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2735.jpg,1,.jpg,904,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1915 (10).jpg,1,.jpg,1095,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2616 (3).jpg,1,.jpg,798,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5882 (4).jpg,1,.jpg,954,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4678.jpg,1,.jpg,859,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4532 (3).jpg,1,.jpg,792,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2721.jpg,1,.jpg,859,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5895 (7).jpg,1,.jpg,962,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4831 (2).jpg,1,.jpg,991,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3807 (8).jpg,1,.jpg,998,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4824 (3).jpg,1,.jpg,827,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3617 (6).jpg,1,.jpg,1019,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3372 (4).jpg,1,.jpg,975,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2437 (4).jpg,1,.jpg,943,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1906 (6).jpg,1,.jpg,990,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4339 (3).jpg,1,.jpg,938,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4234 (4).jpg,1,.jpg,1016,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1595 (8).jpg,1,.jpg,961,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5953 (10).jpg,1,.jpg,860,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1308 (8).jpg,1,.jpg,948,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1718 (6).jpg,1,.jpg,949,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2001 (7).jpg,1,.jpg,974,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5112 (10).jpg,1,.jpg,1031,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2048 (5).jpg,1,.jpg,902,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5459 (7).jpg,1,.jpg,908,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3766 (7).jpg,1,.jpg,898,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4908 (7).jpg,1,.jpg,947,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1416 (4).jpg,1,.jpg,1013,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3521 (7).jpg,1,.jpg,882,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3500.jpg,1,.jpg,835,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4905 (3).jpg,1,.jpg,790,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4067 (5).jpg,1,.jpg,965,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4467 (7).jpg,1,.jpg,938,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2647 (7).jpg,1,.jpg,927,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4625 (7).jpg,1,.jpg,986,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1075 (3).jpg,1,.jpg,817,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5458 (4).jpg,1,.jpg,1065,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5723 (4).jpg,1,.jpg,962,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1750 (8).jpg,1,.jpg,974,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5467 (7).jpg,1,.jpg,1041,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4519 (10).jpg,1,.jpg,973,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5920.jpg,1,.jpg,903,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2748 (7).jpg,1,.jpg,999,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5200 (7).jpg,1,.jpg,963,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3229 (4).jpg,1,.jpg,949,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1731 (10).jpg,1,.jpg,920,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2923 (5).jpg,1,.jpg,925,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3849 (3).jpg,1,.jpg,873,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2036 (6).jpg,1,.jpg,1011,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3973 (6).jpg,1,.jpg,964,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1021 (3).jpg,1,.jpg,823,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5732 (4).jpg,1,.jpg,1012,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5716 (5).jpg,1,.jpg,869,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2726 (2).jpg,1,.jpg,876,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4280 (7).jpg,1,.jpg,935,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5993 (6).jpg,1,.jpg,831,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2170 (9).jpg,1,.jpg,736,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4327 (2).jpg,1,.jpg,970,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1697 (4).jpg,1,.jpg,932,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5097.jpg,1,.jpg,980,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2955 (9).jpg,1,.jpg,863,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5187 (5).jpg,1,.jpg,908,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4327 (10).jpg,1,.jpg,1000,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4990.jpg,1,.jpg,830,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2303 (6).jpg,1,.jpg,992,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3450 (5).jpg,1,.jpg,1044,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/5997 (2).jpg,1,.jpg,910,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/2058 (8).jpg,1,.jpg,950,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4534 (9).jpg,1,.jpg,925,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4475 (8).jpg,1,.jpg,1011,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1003 (8).jpg,1,.jpg,898,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4925 (3).jpg,1,.jpg,904,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/3124 (4).jpg,1,.jpg,994,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/4202 (2).jpg,1,.jpg,1000,JPEG,RGB,32x32,75,True,4:2:0
+/content/data/cifake/train/FAKE/1127 (7).jpg,1,.jpg,946,JPEG,RGB,32x32,75,True,4:2:0
