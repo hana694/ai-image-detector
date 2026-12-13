@@ -261,6 +261,20 @@ print(json.dumps(json.loads((RESULTS / 'cnn_models.json').read_text())['seeds'],
 display(Show(str(RESULTS / 'fig_cnn_training.png')))""")
 
 
+block('s7')
+md("---\n## Stage 7 — Grad-CAM on the reference CNN (validation only)\n\nHand-written Grad-CAM with hooks on the last conv layer (13x13x128), gradients of the class LOGIT. Uses the reference checkpoint (seed 0, D10).")
+add("src/explain/gradcam.py", [("main", "gradcam_main")])
+code("""# 7.2-7.3 run: grid of 16/16/16 validation images, mean map per class, statistics (about 1 min on a T4)
+gradcam_main(Path(SHARED) / 'weights', RESULTS)
+import pandas as pd
+print(pd.read_csv(RESULTS / 'gradcam_stats.csv').to_string(index=False))
+display(Show(str(RESULTS / 'fig_gradcam.png')))
+display(Show(str(RESULTS / 'fig_gradcam_mean.png')))""")
+code("""# 7.4 findings (written after looking at the figures)
+p = RESULTS / 'gradcam_findings.md'
+display(Markdown(p.read_text()) if p.exists() else Markdown('*gradcam_findings.md not written yet*'))""")
+
+
 block('tests')
 md("---\n## Full test suite (the repository's tests/)")
 code("!python -m pytest tests -q", colab=True)
@@ -282,13 +296,15 @@ DEP_MODULES = {
            ("src/models/classical.py", ()), ("src/models/train.py", [("main", "train_main")])],
     "s5b": [("src/data.py", ()), ("src/split.py", [("main", "split_main")]), ("src/eval/metrics.py", ()),
             ("src/models/common.py", ())],
+    "s7": [("src/data.py", ()), ("src/split.py", [("main", "split_main")]), ("src/eval/metrics.py", ()),
+           ("src/models/common.py", ()), ("src/models/cnn.py", ())],
 }
 TITLES = {"s1": "01 — Stage 1: Data acquisition and verification", "s2": "02 — Stage 2: Splits and pre-registration",
           "s3": "03 — Stage 3: Preprocessing and feature extraction", "s4": "04 — Stage 4: Frequency analysis",
           "s5": "05 — Stage 5A: Baseline and classical detector",
           "s6": "06 — Stage 6: Robustness engine",
-          "s5b": "05b — Stage 5B: Reproduce the CIFAKE CNN"}
-FILES = {"s1": "01_data.ipynb", "s2": "02_splits.ipynb", "s3": "03_features.ipynb", "s4": "04_frequency.ipynb", "s5": "05_models.ipynb", "s6": "06_robustness.ipynb", "s5b": "05b_cnn.ipynb"}
+          "s5b": "05b — Stage 5B: Reproduce the CIFAKE CNN", "s7": "07 — Stage 7: Grad-CAM explainability"}
+FILES = {"s1": "01_data.ipynb", "s2": "02_splits.ipynb", "s3": "03_features.ipynb", "s4": "04_frequency.ipynb", "s5": "05_models.ipynb", "s6": "06_robustness.ipynb", "s5b": "05b_cnn.ipynb", "s7": "07_gradcam.ipynb"}
 RULE = "**Test-set rule:** before Stage 8A test images are only counted and listed, never opened; no test features exist."
 NOTE = ("All code is written out in this notebook (generated from the repository's `src/` files, so it is identical to them). "
         "Changes needed to fit modules into one notebook: `from src...` imports removed, `if __name__ == \"__main__\"` blocks replaced by explicit run cells, "
@@ -303,12 +319,12 @@ def dep_cells(stage):
                 out.append((kind, s) if kind == "markdown" else (kind, s, False))
     return out
 
-for st in ["s1", "s2", "s3", "s4", "s5", "s6", "s5b"]:
+for st in ["s1", "s2", "s3", "s4", "s5", "s6", "s5b", "s7"]:
     cells = [("markdown", f"# {TITLES[st]}\n\nCIFAKE real vs AI-generated image detection (DIP course project).\n\n{NOTE}\n\n{RULE}")]
     cells += BLOCKS["setup"] + dep_cells(st) + BLOCKS[st]
     (OUT_DIR / FILES[st]).write_text(json.dumps(nb(cells), indent=1))
 full = [("markdown", "# Real vs AI-generated image detection on CIFAKE — full project code\n\nDIP course project (Hana, Habiba). Reproduces Bird & Lotfi (IEEE Access 2024) and extends it with frequency features and a JPEG-robustness test.\n\n"
-         "**This notebook contains every line of the project code**, stage by stage (so far: Setup, 1, 2, 3, 4, 5A, 6, 5B), each followed by the cells that run it.\n\n" + NOTE + "\n\n" + RULE)]
-full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s6"] + BLOCKS["s5b"] + BLOCKS["tests"]
+         "**This notebook contains every line of the project code**, stage by stage (so far: Setup, 1, 2, 3, 4, 5A, 6, 5B, 7), each followed by the cells that run it.\n\n" + NOTE + "\n\n" + RULE)]
+full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s6"] + BLOCKS["s5b"] + BLOCKS["s7"] + BLOCKS["tests"]
 (OUT_DIR / "full_project.ipynb").write_text(json.dumps(nb(full), indent=1))
 print({k: len(v) for k, v in BLOCKS.items()})
