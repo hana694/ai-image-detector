@@ -85,6 +85,11 @@
 | `rob@svm@clean@rec` | 90.74 | val_robustness.csv (svm_rbf_dip_features, clean) |
 | `rob@svm@clean@auc` | 0.958 | val_robustness.csv (svm_rbf_dip_features, clean) |
 | `rob@svm@clean@drop` | 0.00 | val_robustness.csv (svm_rbf_dip_features, clean) |
+| `rob@cnn@clean@acc` | 93.94 | val_robustness.csv (cnn_reference, clean) |
+| `rob@cnn@clean@prec` | 94.86 | val_robustness.csv (cnn_reference, clean) |
+| `rob@cnn@clean@rec` | 92.92 | val_robustness.csv (cnn_reference, clean) |
+| `rob@cnn@clean@auc` | 0.984 | val_robustness.csv (cnn_reference, clean) |
+| `rob@cnn@clean@drop` | 0.00 | val_robustness.csv (cnn_reference, clean) |
 | `rob@base@jpeg_q100@acc` | 67.01 | val_robustness.csv (baseline_logreg_pixels, jpeg_q100) |
 | `rob@base@jpeg_q100@prec` | 66.88 | val_robustness.csv (baseline_logreg_pixels, jpeg_q100) |
 | `rob@base@jpeg_q100@rec` | 67.40 | val_robustness.csv (baseline_logreg_pixels, jpeg_q100) |
@@ -97,6 +102,11 @@
 | `rob@svm@jpeg_q100@rec` | 90.84 | val_robustness.csv (svm_rbf_dip_features, jpeg_q100) |
 | `rob@svm@jpeg_q100@auc` | 0.958 | val_robustness.csv (svm_rbf_dip_features, jpeg_q100) |
 | `rob@svm@jpeg_q100@drop` | -0.06 | val_robustness.csv (svm_rbf_dip_features, jpeg_q100) |
+| `rob@cnn@jpeg_q100@acc` | 93.81 | val_robustness.csv (cnn_reference, jpeg_q100) |
+| `rob@cnn@jpeg_q100@prec` | 95.12 | val_robustness.csv (cnn_reference, jpeg_q100) |
+| `rob@cnn@jpeg_q100@rec` | 92.36 | val_robustness.csv (cnn_reference, jpeg_q100) |
+| `rob@cnn@jpeg_q100@auc` | 0.984 | val_robustness.csv (cnn_reference, jpeg_q100) |
+| `rob@cnn@jpeg_q100@drop` | 0.13 | val_robustness.csv (cnn_reference, jpeg_q100) |
 | `rob@base@jpeg_q95@acc` | 67.58 | val_robustness.csv (baseline_logreg_pixels, jpeg_q95) |
 | `rob@base@jpeg_q95@prec` | 68.34 | val_robustness.csv (baseline_logreg_pixels, jpeg_q95) |
 | `rob@base@jpeg_q95@rec` | 65.50 | val_robustness.csv (baseline_logreg_pixels, jpeg_q95) |
@@ -109,6 +119,11 @@
 | `rob@svm@jpeg_q95@rec` | 90.54 | val_robustness.csv (svm_rbf_dip_features, jpeg_q95) |
 | `rob@svm@jpeg_q95@auc` | 0.958 | val_robustness.csv (svm_rbf_dip_features, jpeg_q95) |
 | `rob@svm@jpeg_q95@drop` | 0.05 | val_robustness.csv (svm_rbf_dip_features, jpeg_q95) |
+| `rob@cnn@jpeg_q95@acc` | 93.76 | val_robustness.csv (cnn_reference, jpeg_q95) |
+| `rob@cnn@jpeg_q95@prec` | 95.13 | val_robustness.csv (cnn_reference, jpeg_q95) |
+| `rob@cnn@jpeg_q95@rec` | 92.24 | val_robustness.csv (cnn_reference, jpeg_q95) |
+| `rob@cnn@jpeg_q95@auc` | 0.984 | val_robustness.csv (cnn_reference, jpeg_q95) |
+| `rob@cnn@jpeg_q95@drop` | 0.18 | val_robustness.csv (cnn_reference, jpeg_q95) |
 | `rob@base@jpeg_q90@acc` | 67.36 | val_robustness.csv (baseline_logreg_pixels, jpeg_q90) |
 | `rob@base@jpeg_q90@prec` | 68.13 | val_robustness.csv (baseline_logreg_pixels, jpeg_q90) |
 | `rob@base@jpeg_q90@rec` | 65.24 | val_robustness.csv (baseline_logreg_pixels, jpeg_q90) |
@@ -121,6 +136,11 @@
 | `rob@svm@jpeg_q90@rec` | 91.54 | val_robustness.csv (svm_rbf_dip_features, jpeg_q90) |
 | `rob@svm@jpeg_q90@auc` | 0.956 | val_robustness.csv (svm_rbf_dip_features, jpeg_q90) |
 | `rob@svm@jpeg_q90@drop` | 0.31 | val_robustness.csv (svm_rbf_dip_features, jpeg_q90) |
+| `rob@cnn@jpeg_q90@acc` | 93.75 | val_robustness.csv (cnn_reference, jpeg_q90) |
+| `rob@cnn@jpeg_q90@prec` | 94.73 | val_robustness.csv (cnn_reference, jpeg_q90) |
+| `rob@cnn@jpeg_q90@rec` | 92.66 | val_robustness.csv (cnn_reference, jpeg_q90) |
+| `rob@cnn@jpeg_q90@auc` | 0.984 | val_robustness.csv (cnn_reference, jpeg_q90) |
+| `rob@cnn@jpeg_q90@drop` | 0.19 | val_robustness.csv (cnn_reference, jpeg_q90) |
 | `rob@base@jpeg_q75@acc` | 67.31 | val_robustness.csv (baseline_logreg_pixels, jpeg_q75) |
 | `rob@base@jpeg_q75@prec` | 68.06 | val_robustness.csv (baseline_logreg_pixels, jpeg_q75) |
 | `rob@base@jpeg_q75@rec` | 65.24 | val_robustness.csv (baseline_logreg_pixels, jpeg_q75) |
@@ -133,6 +153,11 @@
 | `rob@svm@jpeg_q75@rec` | 90.82 | val_robustness.csv (svm_rbf_dip_features, jpeg_q75) |
 | `rob@svm@jpeg_q75@auc` | 0.958 | val_robustness.csv (svm_rbf_dip_features, jpeg_q75) |
 | `rob@svm@jpeg_q75@drop` | -0.09 | val_robustness.csv (svm_rbf_dip_features, jpeg_q75) |
+| `rob@cnn@jpeg_q75@acc` | 93.86 | val_robustness.csv (cnn_reference, jpeg_q75) |
+| `rob@cnn@jpeg_q75@prec` | 94.90 | val_robustness.csv (cnn_reference, jpeg_q75) |
+| `rob@cnn@jpeg_q75@rec` | 92.70 | val_robustness.csv (cnn_reference, jpeg_q75) |
+| `rob@cnn@jpeg_q75@auc` | 0.984 | val_robustness.csv (cnn_reference, jpeg_q75) |
+| `rob@cnn@jpeg_q75@drop` | 0.08 | val_robustness.csv (cnn_reference, jpeg_q75) |
 | `rob@base@jpeg_q50@acc` | 65.58 | val_robustness.csv (baseline_logreg_pixels, jpeg_q50) |
 | `rob@base@jpeg_q50@prec` | 67.23 | val_robustness.csv (baseline_logreg_pixels, jpeg_q50) |
 | `rob@base@jpeg_q50@rec` | 60.78 | val_robustness.csv (baseline_logreg_pixels, jpeg_q50) |
@@ -145,6 +170,11 @@
 | `rob@svm@jpeg_q50@rec` | 92.92 | val_robustness.csv (svm_rbf_dip_features, jpeg_q50) |
 | `rob@svm@jpeg_q50@auc` | 0.922 | val_robustness.csv (svm_rbf_dip_features, jpeg_q50) |
 | `rob@svm@jpeg_q50@drop` | 5.83 | val_robustness.csv (svm_rbf_dip_features, jpeg_q50) |
+| `rob@cnn@jpeg_q50@acc` | 89.48 | val_robustness.csv (cnn_reference, jpeg_q50) |
+| `rob@cnn@jpeg_q50@prec` | 84.79 | val_robustness.csv (cnn_reference, jpeg_q50) |
+| `rob@cnn@jpeg_q50@rec` | 96.22 | val_robustness.csv (cnn_reference, jpeg_q50) |
+| `rob@cnn@jpeg_q50@auc` | 0.970 | val_robustness.csv (cnn_reference, jpeg_q50) |
+| `rob@cnn@jpeg_q50@drop` | 4.46 | val_robustness.csv (cnn_reference, jpeg_q50) |
 | `rob@base@resize_x0.75@acc` | 63.19 | val_robustness.csv (baseline_logreg_pixels, resize_x0.75) |
 | `rob@base@resize_x0.75@prec` | 59.21 | val_robustness.csv (baseline_logreg_pixels, resize_x0.75) |
 | `rob@base@resize_x0.75@rec` | 84.82 | val_robustness.csv (baseline_logreg_pixels, resize_x0.75) |
@@ -157,6 +187,11 @@
 | `rob@svm@resize_x0.75@rec` | 6.40 | val_robustness.csv (svm_rbf_dip_features, resize_x0.75) |
 | `rob@svm@resize_x0.75@auc` | 0.709 | val_robustness.csv (svm_rbf_dip_features, resize_x0.75) |
 | `rob@svm@resize_x0.75@drop` | 36.82 | val_robustness.csv (svm_rbf_dip_features, resize_x0.75) |
+| `rob@cnn@resize_x0.75@acc` | 67.34 | val_robustness.csv (cnn_reference, resize_x0.75) |
+| `rob@cnn@resize_x0.75@prec` | 97.27 | val_robustness.csv (cnn_reference, resize_x0.75) |
+| `rob@cnn@resize_x0.75@rec` | 35.68 | val_robustness.csv (cnn_reference, resize_x0.75) |
+| `rob@cnn@resize_x0.75@auc` | 0.886 | val_robustness.csv (cnn_reference, resize_x0.75) |
+| `rob@cnn@resize_x0.75@drop` | 26.60 | val_robustness.csv (cnn_reference, resize_x0.75) |
 | `rob@base@resize_x0.5@acc` | 62.96 | val_robustness.csv (baseline_logreg_pixels, resize_x0.5) |
 | `rob@base@resize_x0.5@prec` | 58.64 | val_robustness.csv (baseline_logreg_pixels, resize_x0.5) |
 | `rob@base@resize_x0.5@rec` | 87.98 | val_robustness.csv (baseline_logreg_pixels, resize_x0.5) |
@@ -169,6 +204,11 @@
 | `rob@svm@resize_x0.5@rec` | 2.68 | val_robustness.csv (svm_rbf_dip_features, resize_x0.5) |
 | `rob@svm@resize_x0.5@auc` | 0.469 | val_robustness.csv (svm_rbf_dip_features, resize_x0.5) |
 | `rob@svm@resize_x0.5@drop` | 38.95 | val_robustness.csv (svm_rbf_dip_features, resize_x0.5) |
+| `rob@cnn@resize_x0.5@acc` | 63.23 | val_robustness.csv (cnn_reference, resize_x0.5) |
+| `rob@cnn@resize_x0.5@prec` | 92.70 | val_robustness.csv (cnn_reference, resize_x0.5) |
+| `rob@cnn@resize_x0.5@rec` | 28.72 | val_robustness.csv (cnn_reference, resize_x0.5) |
+| `rob@cnn@resize_x0.5@auc` | 0.803 | val_robustness.csv (cnn_reference, resize_x0.5) |
+| `rob@cnn@resize_x0.5@drop` | 30.71 | val_robustness.csv (cnn_reference, resize_x0.5) |
 | `rob@base@blur_s0.5@acc` | 66.62 | val_robustness.csv (baseline_logreg_pixels, blur_s0.5) |
 | `rob@base@blur_s0.5@prec` | 63.97 | val_robustness.csv (baseline_logreg_pixels, blur_s0.5) |
 | `rob@base@blur_s0.5@rec` | 76.12 | val_robustness.csv (baseline_logreg_pixels, blur_s0.5) |
@@ -181,6 +221,11 @@
 | `rob@svm@blur_s0.5@rec` | 26.32 | val_robustness.csv (svm_rbf_dip_features, blur_s0.5) |
 | `rob@svm@blur_s0.5@auc` | 0.911 | val_robustness.csv (svm_rbf_dip_features, blur_s0.5) |
 | `rob@svm@blur_s0.5@drop` | 26.94 | val_robustness.csv (svm_rbf_dip_features, blur_s0.5) |
+| `rob@cnn@blur_s0.5@acc` | 77.58 | val_robustness.csv (cnn_reference, blur_s0.5) |
+| `rob@cnn@blur_s0.5@prec` | 98.39 | val_robustness.csv (cnn_reference, blur_s0.5) |
+| `rob@cnn@blur_s0.5@rec` | 56.08 | val_robustness.csv (cnn_reference, blur_s0.5) |
+| `rob@cnn@blur_s0.5@auc` | 0.957 | val_robustness.csv (cnn_reference, blur_s0.5) |
+| `rob@cnn@blur_s0.5@drop` | 16.36 | val_robustness.csv (cnn_reference, blur_s0.5) |
 | `rob@base@blur_s1.0@acc` | 62.72 | val_robustness.csv (baseline_logreg_pixels, blur_s1.0) |
 | `rob@base@blur_s1.0@prec` | 58.50 | val_robustness.csv (baseline_logreg_pixels, blur_s1.0) |
 | `rob@base@blur_s1.0@rec` | 87.52 | val_robustness.csv (baseline_logreg_pixels, blur_s1.0) |
@@ -193,6 +238,11 @@
 | `rob@svm@blur_s1.0@rec` | 2.98 | val_robustness.csv (svm_rbf_dip_features, blur_s1.0) |
 | `rob@svm@blur_s1.0@auc` | 0.469 | val_robustness.csv (svm_rbf_dip_features, blur_s1.0) |
 | `rob@svm@blur_s1.0@drop` | 38.84 | val_robustness.csv (svm_rbf_dip_features, blur_s1.0) |
+| `rob@cnn@blur_s1.0@acc` | 63.32 | val_robustness.csv (cnn_reference, blur_s1.0) |
+| `rob@cnn@blur_s1.0@prec` | 91.57 | val_robustness.csv (cnn_reference, blur_s1.0) |
+| `rob@cnn@blur_s1.0@rec` | 29.34 | val_robustness.csv (cnn_reference, blur_s1.0) |
+| `rob@cnn@blur_s1.0@auc` | 0.790 | val_robustness.csv (cnn_reference, blur_s1.0) |
+| `rob@cnn@blur_s1.0@drop` | 30.62 | val_robustness.csv (cnn_reference, blur_s1.0) |
 | `rob@base@noise_s2@acc` | 63.69 | val_robustness.csv (baseline_logreg_pixels, noise_s2) |
 | `rob@base@noise_s2@prec` | 64.41 | val_robustness.csv (baseline_logreg_pixels, noise_s2) |
 | `rob@base@noise_s2@rec` | 61.20 | val_robustness.csv (baseline_logreg_pixels, noise_s2) |
@@ -205,6 +255,11 @@
 | `rob@svm@noise_s2@rec` | 90.98 | val_robustness.csv (svm_rbf_dip_features, noise_s2) |
 | `rob@svm@noise_s2@auc` | 0.958 | val_robustness.csv (svm_rbf_dip_features, noise_s2) |
 | `rob@svm@noise_s2@drop` | 0.10 | val_robustness.csv (svm_rbf_dip_features, noise_s2) |
+| `rob@cnn@noise_s2@acc` | 93.67 | val_robustness.csv (cnn_reference, noise_s2) |
+| `rob@cnn@noise_s2@prec` | 95.07 | val_robustness.csv (cnn_reference, noise_s2) |
+| `rob@cnn@noise_s2@rec` | 92.12 | val_robustness.csv (cnn_reference, noise_s2) |
+| `rob@cnn@noise_s2@auc` | 0.984 | val_robustness.csv (cnn_reference, noise_s2) |
+| `rob@cnn@noise_s2@drop` | 0.27 | val_robustness.csv (cnn_reference, noise_s2) |
 | `rob@base@noise_s5@acc` | 58.71 | val_robustness.csv (baseline_logreg_pixels, noise_s5) |
 | `rob@base@noise_s5@prec` | 58.92 | val_robustness.csv (baseline_logreg_pixels, noise_s5) |
 | `rob@base@noise_s5@rec` | 57.54 | val_robustness.csv (baseline_logreg_pixels, noise_s5) |
@@ -217,6 +272,11 @@
 | `rob@svm@noise_s5@rec` | 91.86 | val_robustness.csv (svm_rbf_dip_features, noise_s5) |
 | `rob@svm@noise_s5@auc` | 0.952 | val_robustness.csv (svm_rbf_dip_features, noise_s5) |
 | `rob@svm@noise_s5@drop` | 1.27 | val_robustness.csv (svm_rbf_dip_features, noise_s5) |
+| `rob@cnn@noise_s5@acc` | 93.18 | val_robustness.csv (cnn_reference, noise_s5) |
+| `rob@cnn@noise_s5@prec` | 95.45 | val_robustness.csv (cnn_reference, noise_s5) |
+| `rob@cnn@noise_s5@rec` | 90.68 | val_robustness.csv (cnn_reference, noise_s5) |
+| `rob@cnn@noise_s5@auc` | 0.984 | val_robustness.csv (cnn_reference, noise_s5) |
+| `rob@cnn@noise_s5@drop` | 0.76 | val_robustness.csv (cnn_reference, noise_s5) |
 | `freq@image@d@0` | -0.28 | frequency_stats.csv (image, ring 0) |
 | `freq@image@d@1` | -0.15 | frequency_stats.csv (image, ring 1) |
 | `freq@image@d@2` | -0.01 | frequency_stats.csv (image, ring 2) |

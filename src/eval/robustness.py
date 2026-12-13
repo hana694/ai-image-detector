@@ -24,8 +24,13 @@ allow_test=True, which only the single Stage 8A run may pass.
 
 Run from the repo root (CPU, ~10-15 min for 10,000 val images x 12 attacks x 2 models):
     python -m src.eval.robustness
+
+Stage 6.6 (Habiba): main() now also scores the reference CNN (cnn_reference, D10) - the one-line
+change agreed in the Handoff. Agreed with Hana in P2-1 Q8: the 3 CNN seeds for the hypothesis go to a
+separate file via   python -m src.eval.robustness --cnn-seeds   (seed_drops_main, below).
 """
 import csv
+import json
 import time
 from pathlib import Path
 
@@ -36,6 +41,7 @@ import numpy as np
 
 from src.attacks import all_attacks, psnr
 from src.eval.metrics import compute_metrics, write_rows
+from src.models.cnn import CNN_MANIFEST, load_cnn_detector
 from src.models.common import load_images
 from src.models.train import WEIGHTS_DIR, load_detectors
 from src.split import load_split
@@ -154,7 +160,7 @@ def main(weights_dir: Path = WEIGHTS_DIR, root=None):
     items = load_split("val") if root is None else load_split("val", root=root)
     images = load_images(items)
     labels = np.array([l for _, l in items])
-    detectors = list(load_detectors(weights_dir))      # Stage 6.6: append CNNDetector(...) here
+    detectors = list(load_detectors(weights_dir)) + [load_cnn_detector(weights_dir, RESULTS)]   # Stage 6.6 (Habiba)
     print(f"val: {len(labels)} images; detectors: {[d.name for d in detectors]}")
     rows = run_robustness(detectors, images, labels)
     write_rows(RESULTS / "val_robustness.csv", rows, key=("model", "split", "attack"))
@@ -171,5 +177,55 @@ def main(weights_dir: Path = WEIGHTS_DIR, root=None):
     return rows
 
 
+SEED_FILE = "val_robustness_cnn_seeds.csv"
+
+
+def hypothesis_preview(svm_drop: float, cnn_drops) -> str:
+    """HYPOTHESIS.md: the prediction (the SVM loses accuracy faster under JPEG) is FALSIFIED if the
+    SVM's clean->Q50 drop is smaller than or equal to the CNN's drop (CNN = mean over its 3 seeds)."""
+    cnn_mean = float(np.mean(cnn_drops))
+    verdict = "supported" if svm_drop > cnn_mean else "falsified"
+    return (f"clean->JPEG Q50 accuracy drop: SVM {100 * svm_drop:.2f} points vs CNN mean {100 * cnn_mean:.2f} "
+            f"+/- {100 * float(np.std(cnn_drops, ddof=1)) if len(cnn_drops) > 1 else 0.0:.2f} points (3 seeds) "
+            f"-> prediction {verdict} on VALIDATION (preview only; the official answer is the Stage 8A test run)")
+
+
+def seed_drops_main(weights_dir: Path = WEIGHTS_DIR, root=None):
+    """Stage 6.6, agreed with Hana (P2-1 Q8): the hypothesis needs the CNN's drop as a MEAN over its
+    3 seeds, so all 3 seed models (cnn_seed0/1/2) also go through the same runner and attacks.
+    Written to a SEPARATE file, results/val_robustness_cnn_seeds.csv, so val_robustness.csv and the 4
+    figures keep exactly 3 models (baseline, SVM, cnn_reference). Validation only.
+    Run: python -m src.eval.robustness --cnn-seeds   (after the 3-model run, which provides the SVM row)"""
+    items = load_split("val") if root is None else load_split("val", root=root)
+    images = load_images(items)
+    labels = np.array([l for _, l in items])
+    info = json.loads((RESULTS / CNN_MANIFEST).read_text())
+    seeds = sorted(info["seeds"], key=int)
+    detectors = [load_cnn_detector(weights_dir, RESULTS, seed=int(s)) for s in seeds]
+    print(f"val: {len(labels)} images; CNN seeds: {[d.name for d in detectors]}")
+    rows = run_robustness(detectors, images, labels)
+    write_rows(RESULTS / SEED_FILE, rows, key=("model", "split", "attack"))
+    # sanity: each seed's clean accuracy = its row in cnn_val.csv (written in Stage 5B)
+    with open(RESULTS / "cnn_val.csv", newline="") as f:
+        cnn_val = {r["model"]: float(r["accuracy"]) for r in csv.DictReader(f)}
+    for r in rows:
+        if r["attack"] == "clean":
+            same = abs(round(r["accuracy"], 4) - cnn_val[r["model"]]) < 1e-9
+            print(f"clean == Stage 5B val accuracy for {r['model']}: {r['accuracy']:.4f} vs {cnn_val[r['model']]:.4f} "
+                  f"-> {'OK' if same else 'MISMATCH'}")
+            assert same, r["model"]
+    drops = [r["acc_drop_vs_clean"] for r in rows if r["attack"] == "jpeg_q50"]
+    with open(RESULTS / "val_robustness.csv", newline="") as f:
+        svm = [r for r in csv.DictReader(f) if r["model"] == "svm_rbf_dip_features" and r["attack"] == "jpeg_q50"]
+    print("\nAccuracy (%) per attack, CNN seeds:")
+    for atk in all_attacks():
+        rs = [r for r in rows if r["attack"] == atk.name]
+        print(f"  {atk.name:12s} " + "  ".join(f"{r['model']} {100 * r['accuracy']:6.2f}" for r in rs))
+    print("\n" + hypothesis_preview(float(svm[0]["acc_drop_vs_clean"]), drops))
+    print("wrote", RESULTS / SEED_FILE)
+    return rows
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    seed_drops_main() if "--cnn-seeds" in sys.argv[1:] else main()

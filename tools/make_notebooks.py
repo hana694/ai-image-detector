@@ -233,10 +233,17 @@ block('s6')
 md("---\n## Stage 6 — Robustness engine (validation only)")
 add("src/attacks.py")
 add("src/eval/robustness.py", [("main", "robustness_main")])
-code("""# 6.1-6.5 run: every attack on all 10,000 val images, both saved detectors (about 10-15 min on CPU)
+code("""# 6.1-6.5 + 6.6 run: every attack on all 10,000 val images, the 2 Stage 5A detectors + the reference CNN
+# (Stage 6.6; about 10-15 min, mostly the SVM features on CPU)
 robustness_main(Path(SHARED) / 'weights')
 for f in ['fig_jpeg_curve', 'fig_robustness_resize', 'fig_robustness_blur', 'fig_robustness_noise']:
     display(Show(str(RESULTS / f'{f}.png')))""")
+md("### Stage 6.6 — the 3 CNN seeds for the hypothesis (agreed with Hana, P2-1 Q8)\nSame runner and attacks; separate file `results/val_robustness_cnn_seeds.csv`, so the figures keep 3 models.")
+code("""# 6.6 run: cnn_seed0/1/2 through the runner, clean->Q50 drops, hypothesis preview on validation (a few min on a T4)
+seed_drops_main(Path(SHARED) / 'weights')
+import pandas as pd
+d = pd.read_csv(RESULTS / 'val_robustness_cnn_seeds.csv')
+print(d.pivot(index='attack', columns='model', values='accuracy').loc[[a.name for a in all_attacks()]].to_string())""")
 
 
 block('s5b')
@@ -293,7 +300,8 @@ DEP_MODULES = {
            ("src/features/fft.py", ()), ("src/features/residual.py", [("FEATURE_NAMES", "RES_NAMES")]),
            ("src/features/texture.py", [("FEATURE_NAMES", "GLCM_NAMES")]), ("src/features/build.py", ()),
            ("src/eval/metrics.py", ()), ("src/models/common.py", ()), ("src/models/baseline.py", ()),
-           ("src/models/classical.py", ()), ("src/models/train.py", [("main", "train_main")])],
+           ("src/models/classical.py", ()), ("src/models/train.py", [("main", "train_main")]),
+           ("src/models/cnn.py", ())],
     "s5b": [("src/data.py", ()), ("src/split.py", [("main", "split_main")]), ("src/eval/metrics.py", ()),
             ("src/models/common.py", ())],
     "s7": [("src/data.py", ()), ("src/split.py", [("main", "split_main")]), ("src/eval/metrics.py", ()),
@@ -324,7 +332,7 @@ for st in ["s1", "s2", "s3", "s4", "s5", "s6", "s5b", "s7"]:
     cells += BLOCKS["setup"] + dep_cells(st) + BLOCKS[st]
     (OUT_DIR / FILES[st]).write_text(json.dumps(nb(cells), indent=1))
 full = [("markdown", "# Real vs AI-generated image detection on CIFAKE — full project code\n\nDIP course project (Hana, Habiba). Reproduces Bird & Lotfi (IEEE Access 2024) and extends it with frequency features and a JPEG-robustness test.\n\n"
-         "**This notebook contains every line of the project code**, stage by stage (so far: Setup, 1, 2, 3, 4, 5A, 6, 5B, 7), each followed by the cells that run it.\n\n" + NOTE + "\n\n" + RULE)]
-full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s6"] + BLOCKS["s5b"] + BLOCKS["s7"] + BLOCKS["tests"]
+         "**This notebook contains every line of the project code**, stage by stage (so far: Setup, 1, 2, 3, 4, 5A, 5B, 6 incl. 6.6, 7; 5B comes before 6 because the robustness runner uses the CNN), each followed by the cells that run it.\n\n" + NOTE + "\n\n" + RULE)]
+full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s5b"] + BLOCKS["s6"] + BLOCKS["s7"] + BLOCKS["tests"]
 (OUT_DIR / "full_project.ipynb").write_text(json.dumps(nb(full), indent=1))
 print({k: len(v) for k, v in BLOCKS.items()})
