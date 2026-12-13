@@ -11,7 +11,6 @@ features) stay more accurate than the CIFAKE CNN (Bird & Lotfi, IEEE Access 2024
 as JPEG quality drops from 95 to 50?
 
 ## Prediction
-<!-- Hana: choose and justify in your own words before committing. Draft: -->
 No. We predict the frequency-feature SVM loses accuracy faster than the CNN as
 JPEG quality drops, because JPEG quantisation removes high-frequency DCT
 coefficients, which is where the spectral differences between real and generated
@@ -22,8 +21,11 @@ Known data property (Stage 1, not a model result): every CIFAKE file is already
 JPEG quality 75 with 4:2:0 subsampling in both classes. We therefore expect little
 change at quality 95 and 90, and the first clear drop at quality 50.
 
-The prediction is falsified if, at quality 50, the SVM's mean test accuracy is
-higher than the CNN's mean test accuracy (CNN = mean over its 3 seeds).
+The prediction is falsified if the SVM's accuracy drop from clean to quality 50 is
+smaller than or equal to the CNN's drop (CNN = mean over its 3 seeds). We also report
+which model is more accurate at each quality level, since that is the research
+question's "stays more accurate".
+
 
 ## Data and splits
 - CIFAKE (Kaggle `birdy654/cifake-real-and-ai-generated-synthetic-images`), 32x32 RGB.
