@@ -15,12 +15,13 @@ Environment: Google Colab CPU runtime, Python 3.13; code on GitHub (hana694/ai-i
 | 2026-12-13 | 6 (6.1-6.5) | src/attacks.py, src/eval/robustness.py, results/val_robustness.csv, results/fig_jpeg_curve.png, fig_robustness_{resize,blur,noise}.png | Hana (Claude-assisted) | tests/test_robustness.py (9); run sanity checks (clean = 5A exactly; Q100 within 0.3 points) | 8b98bc9 |
 | 2026-12-13 | 10B.2 draft | report/sec_experiments.tex (+ draft_10B2.tex wrapper, draft refs.bib), tools/report_numbers.py -> report/numbers.tex, numbers_list.md | Hana (Claude-assisted) | compiles; every number is a macro generated from results/ (missing = red ??) | see git log ("10B.2") |
 | 2026-12-13 | Docs | docs/stage1-4_viva_notes.md; notebooks 01-04 + full_project.ipynb with all code inline (generated from src/) | Hana (Claude-assisted) | full_project.ipynb "Run all" succeeded in Colab | 1dede65, fb1bbd3 + merge |
+| 2026-12-13 | P2-1 | Handoff 1 acceptance + cross-review of Stages 3, 5A, 6 (IMPLEMENTATION_LOG.md) | Habiba (Claude-assisted) | tools/check_handoff1.py 26/26 on a fresh T4 runtime; fingerprint identical; Q7 check 0/10,000 disagree | see git log ("P2-1") |
 
 Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 models + 9 robustness), all passing on 2026-12-13.
 
 ## Setup records
 - requirements.txt generated once on a fresh Colab runtime by tools/pin_requirements.py; every package pinned with `==` (numpy 2.4.6, opencv-python 5.1.0.95, scipy 1.16.3, scikit-image 0.25.2, scikit-learn 1.6.1, torch 2.14.1, torchvision 0.29.1, matplotlib 3.10.0, pandas 2.2.3, gradio 6.33.0, pillow 13.0.0, kaggle 2.0.2, pytest 9.2.0).
-- Smoke test (Setup step 6): seed fingerprint `python=0.6394267985 numpy=0.3745401188 torch=0.8822692633`; 8 tests passed at that point. Habiba must reproduce the same fingerprint (pending).
+- Smoke test (Setup step 6): seed fingerprint `python=0.6394267985 numpy=0.3745401188 torch=0.8822692633`; 8 tests passed at that point. Habiba reproduced the identical fingerprint on 2026-12-13 (fresh T4 runtime, see P2-1 records).
 - Kaggle authentication: new API token (`KGAT_...`) in Colab Secrets as `KAGGLE_API_TOKEN`; no kaggle.json. Secrets: GITHUB_TOKEN, KAGGLE_API_TOKEN.
 
 ## Stage 1 records — data acquisition and verification
@@ -70,6 +71,25 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Accuracy (%) baseline / SVM: clean 67.25 / 89.67; Q100 67.01 / 89.73; Q95 67.58 / 89.62; Q90 67.36 / 89.36; Q75 67.31 / 89.76; Q50 65.58 / 83.84; resize x0.75 63.19 / 52.85; resize x0.5 62.96 / 50.72; blur 0.5 66.62 / 62.73; blur 1.0 62.72 / 50.83; noise 2 63.69 / 89.57; noise 5 58.71 / 88.40.
 - Findings: re-encoding at Q>=75 changes nothing (images already Q75; Q75 re-encode PSNR 47.1 dB > Q90 40.8 dB, near-idempotent); first real effect at Q50 (SVM -5.83 points, baseline -1.67); low-pass attacks (resize, blur) push the SVM to chance; noise affects the SVM little (-1.27) but the baseline more (-8.54). SVM failure modes (precision/recall): resize/blur -> FAKE recall 0.03-0.26 (almost everything called REAL); JPEG Q50 -> recall 0.929, precision 0.786 (real images falsely flagged FAKE). SVM clean->Q50 drop 5.83 points is the value compared with the CNN's drop for HYPOTHESIS.md after Stage 6.6.
 
+## P2-1 records — Handoff 1 acceptance and cross-review of Hana's code (Habiba)
+- Handoff 1 check on a fresh Colab runtime (2026-12-13, T4 GPU 15,360 MiB, Python 3.13.18, torch 2.14.1+cu130 / CUDA 13.0, commit dd36966): `HANDOFF 1: 26/26 checks passed - READY for Habiba`; pytest 48 passed; seed fingerprint `python=0.6394267985 numpy=0.3745401188 torch=0.8822692633` (identical to Hana's); baseline and SVM reproduce val_results.csv (0.6725, 0.8967).
+- Read: Stage 3 (src/preprocess.py, src/features/*), Stage 5A (src/eval/metrics.py, src/models/*), Stage 6 (src/attacks.py, src/eval/robustness.py incl. the Detector interface).
+- Questions (Habiba) and answers (Hana):
+  - **Q1 FFT rings r >= 16 dropped (incl. the Nyquist row/column, 231 of 1,024 coefficients).** Deliberate (only complete rings). Stage 4's strongest residual difference lies on the excluded vertical Nyquist row, so the 23 features miss it. Features stay frozen (5A, 6, 10B.2 built on them); stated as a limitation in the report, linked to "radial average dilutes the directional signal". Optional validation-only ablation (r <= 16 or horizontal/vertical profiles) in the bonus window; never replaces the frozen SVM.
+  - **Q2 No window before the FFT (border leakage along the axes).** Fair for both classes, but the class difference near the vertical axis may partly come from different border discontinuities. Caveat sentence to be added to frequency_findings.md and the report; features unchanged. Optional Hann-windowed difference map in the bonus window.
+  - **Q3 res_mean near 0.** Kept because the guide's residual set is mean/variance/kurtosis; carries little information, costs nothing in the standardised SVM. No change.
+  - **Q4 Grayscale only (D2) vs RGB CNN.** The report states colour as a confound of the SVM-vs-CNN comparison (different inputs as well as models), not only as an explanation.
+  - **Q5 Selection and reporting on the same validation set.** One sentence in the report for all models (SVM grid, CNN early stopping, median seed): validation numbers are slightly optimistic; Stage 8A test numbers are the unbiased ones. Hana's 10B.2 covers the SVM, Habiba's 10B.1 the CNN.
+  - **Q6 SVM 20k vs CNN 90k training images.** Limitation when comparing accuracies; the hypothesis compares drops, which is less sensitive; the report says so.
+  - **Q7 Platt rule (P >= 0.5) vs decision value (>= 0).** Checked on validation (cached features, saved svm_rbf.joblib): 0 of 10,000 images disagree; accuracy 0.8967 (decision >= 0) vs 0.8967 (P >= 0.5). Every reported number uses the P >= 0.5 rule.
+  - **Q8 Hypothesis needs the CNN drop as a mean over 3 seeds.** Agreed: in 6.6 the two other seeds also run through run_robustness (all attacks) as `cnn_seed{s}`, written to a separate results/val_robustness_cnn_seeds.csv; val_robustness.csv and the 4 figures keep 3 models (baseline, SVM, cnn_reference). The hypothesis uses the mean of the 3 seeds' clean->Q50 drops; same at 8A on test. Approved change to robustness.py: append CNNDetector in main() + a small separate entry point for the seed file.
+  - **Q9 Order 5B -> 6.6; "exactly".** Exactly = equal at 4 decimals (as the code compares). cnn_reference row written to val_results.csv in 5B.4 first; identical predictions via model.eval(), torch.no_grad(), same normalisation and batch size, cuDNN deterministic (set_seed).
+  - **Q10 Test-guard gap (load_split("test") + common.load_images opened test pixels).** Hana will add the guard to src/models/common.load_images (allow_test=True only in Stage 8A) with a new test; not yet in the repo at the time of this entry. Habiba's CNN code keeps its own split="test" refusal as well.
+  - **H1 .gitignore blocks *.npz.** Intended. At 8A (Hana): large test arrays go to Drive results_8a/ with SHA-256 in results/TEST_SHA256SUMS.txt; small files only via an explicit exception added at 8A. No change now.
+  - **H2 Kaggle licence text.** Still open; Hana adds it to Stage 1 records before 10C.
+  - **H3 Two train.py files.** CNN trainer = src/train.py (as in the guide), docstring points to src/models/train.py (= Stage 5A runner).
+- Outcome: Handoff 1 accepted; Phase 2 continues with Stage 5B.
+
 ## Notebooks
 - notebooks/01_data … 06_robustness and full_project.ipynb contain all project code inline, generated from `src/`. `src/` is the reference: any code change is made in `src/` (tested by pytest) and the notebooks are regenerated, never edited by hand.
 - notebooks/00_start.ipynb: the start cell only.
@@ -83,11 +103,11 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 
 ## Handoff 1 records
 - tools/check_handoff1.py checks every item of the guide's Handoff 1 checklist (files, pins, fingerprint, split hashes vs README, caches = train/val only, weights vs SHA256SUMS, Detector docstring, HYPOTHESIS committed before the first result, full pytest, val_results.csv reproduced from the saved models). docs/handoff1.md = instructions for Habiba.
-- Hana's run (2026-12-13, fresh runtime): all checks passed. Habiba's run: (fill in)
+- Hana's run (2026-12-13, fresh runtime): all checks passed. Habiba's run (2026-12-13, fresh Colab T4 runtime, commit dd36966): HANDOFF 1: 26/26 checks passed - READY for Habiba; 48 tests passed; seed fingerprint identical.
 
 ## Incidents
 - 2026-12-13: commit 3a86cfa ("Created using Colab", via File > Save a copy in GitHub) overwrote notebooks/full_project.ipynb with an older version without Stage 5A. Fixed by merging with our version kept (-s ours). Rule: generated notebooks change only through regenerated files + push, never via "Save a copy in GitHub".
 
 ## Open items before Handoff 1
 - Licence text from the Kaggle page (Stage 1.1).
-- Habiba: Setup steps 5-6 (run 00_start, same seed fingerprint).
+- Habiba: Setup steps 5-6 (run 00_start, same seed fingerprint) - DONE 2026-12-13 (P2-1).
