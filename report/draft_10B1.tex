@@ -1,0 +1,19 @@
+% Stand-alone wrapper to compile the 10B.1 draft (related work + methods) together
+% with Hana's 10B.2 draft, so every \ref and \cite resolves (Overleaf or local).
+% Upload this folder (report/) and the figures from results/ to the same Overleaf project.
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../results/}{results/}{./}}
+\input{numbers}
+\title{Real vs AI-Generated Image Detection on CIFAKE\\\large Draft of Sections 10B.1 and 10B.2 (validation numbers)}
+\author{Habiba and Hana}
+\date{\today}
+\begin{document}
+\maketitle
+\input{sec_related_methods}
+\input{sec_experiments}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

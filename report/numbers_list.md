@@ -311,3 +311,198 @@
 | `freq@residual@d@15` | +0.85 | frequency_stats.csv (residual, ring 15) |
 | `freq@residual@dmin` | +0.35 | frequency_stats.csv (residual, rings 1-15, min d) |
 | `freq@residual@dmax` | +0.85 | frequency_stats.csv (residual, rings 1-15, max d) |
+| `paper@cnn@acc` | 92.98 | Bird & Lotfi 2024, Tables 2, 4-6 (constant in tools/report_numbers.py) |
+| `paper@cnn@prec` | 94.8 | Bird & Lotfi 2024, Tables 2, 4-6 (constant in tools/report_numbers.py) |
+| `paper@cnn@rec` | 90.9 | Bird & Lotfi 2024, Tables 2, 4-6 (constant in tools/report_numbers.py) |
+| `paper@cnn@f1` | 92.8 | Bird & Lotfi 2024, Tables 2, 4-6 (constant in tools/report_numbers.py) |
+| `cnnval@s0@acc` | 93.94 | cnn_val.csv (cnn_seed0) |
+| `cnnval@s0@prec` | 94.86 | cnn_val.csv (cnn_seed0) |
+| `cnnval@s0@rec` | 92.92 | cnn_val.csv (cnn_seed0) |
+| `cnnval@s0@f1` | 93.88 | cnn_val.csv (cnn_seed0) |
+| `cnnval@s0@auc` | 0.984 | cnn_val.csv (cnn_seed0) |
+| `cnnval@s0@bestepoch` | 7 | cnn_val.csv (cnn_seed0) |
+| `cnnval@s0@epochs` | 12 | cnn_val.csv (cnn_seed0) |
+| `cnnval@s1@acc` | 93.97 | cnn_val.csv (cnn_seed1) |
+| `cnnval@s1@prec` | 93.47 | cnn_val.csv (cnn_seed1) |
+| `cnnval@s1@rec` | 94.54 | cnn_val.csv (cnn_seed1) |
+| `cnnval@s1@f1` | 94.00 | cnn_val.csv (cnn_seed1) |
+| `cnnval@s1@auc` | 0.985 | cnn_val.csv (cnn_seed1) |
+| `cnnval@s1@bestepoch` | 8 | cnn_val.csv (cnn_seed1) |
+| `cnnval@s1@epochs` | 13 | cnn_val.csv (cnn_seed1) |
+| `cnnval@s2@acc` | 93.63 | cnn_val.csv (cnn_seed2) |
+| `cnnval@s2@prec` | 94.57 | cnn_val.csv (cnn_seed2) |
+| `cnnval@s2@rec` | 92.58 | cnn_val.csv (cnn_seed2) |
+| `cnnval@s2@f1` | 93.56 | cnn_val.csv (cnn_seed2) |
+| `cnnval@s2@auc` | 0.984 | cnn_val.csv (cnn_seed2) |
+| `cnnval@s2@bestepoch` | 8 | cnn_val.csv (cnn_seed2) |
+| `cnnval@s2@epochs` | 13 | cnn_val.csv (cnn_seed2) |
+| `cnnval@mean@acc` | 93.85 | cnn_val.csv (cnn_mean) |
+| `cnnval@mean@prec` | 94.30 | cnn_val.csv (cnn_mean) |
+| `cnnval@mean@rec` | 93.35 | cnn_val.csv (cnn_mean) |
+| `cnnval@mean@f1` | 93.81 | cnn_val.csv (cnn_mean) |
+| `cnnval@mean@auc` | 0.984 | cnn_val.csv (cnn_mean) |
+| `cnnval@std@acc` | 0.19 | cnn_val.csv (cnn_std) |
+| `cnnval@std@prec` | 0.73 | cnn_val.csv (cnn_std) |
+| `cnnval@std@rec` | 1.05 | cnn_val.csv (cnn_std) |
+| `cnnval@std@f1` | 0.23 | cnn_val.csv (cnn_std) |
+| `cnnval@std@auc` | 0.0002 | cnn_val.csv (cnn_std) |
+| `cnnval@gap` | +0.87 | cnn_val.csv (cnn_mean accuracy) minus paper 92.98 |
+| `cnn@params` | 155,777 | cnn_models.json |
+| `cnn@refseed` | 0 | cnn_models.json |
+| `cnn@batch` | 32 | cnn_models.json |
+| `cnn@lr` | 0.001 | cnn_models.json |
+| `cnn@eps` | \ensuremath{10^{-7}} | cnn_models.json |
+| `cnn@patience` | 5 | cnn_models.json |
+| `cnn@maxepochs` | 50 | cnn_models.json |
+| `cnn@nseeds` | 3 | cnn_models.json |
+| `gc@allreal@n` | 5,000 | gradcam_stats.csv (all_real) |
+| `gc@allreal@pfake` | 0.075 | gradcam_stats.csv (all_real) |
+| `gc@allreal@centre` | 0.257 | gradcam_stats.csv (all_real) |
+| `gc@allreal@centrepred` | 0.256 | gradcam_stats.csv (all_real) |
+| `gc@allreal@empty` | 0 | gradcam_stats.csv (all_real) |
+| `gc@allfake@n` | 5,000 | gradcam_stats.csv (all_fake) |
+| `gc@allfake@pfake` | 0.904 | gradcam_stats.csv (all_fake) |
+| `gc@allfake@centre` | 0.271 | gradcam_stats.csv (all_fake) |
+| `gc@allfake@centrepred` | 0.274 | gradcam_stats.csv (all_fake) |
+| `gc@allfake@empty` | 0 | gradcam_stats.csv (all_fake) |
+| `gc@correctreal@n` | 4,748 | gradcam_stats.csv (correct_real) |
+| `gc@correctreal@pfake` | 0.038 | gradcam_stats.csv (correct_real) |
+| `gc@correctreal@centre` | 0.256 | gradcam_stats.csv (correct_real) |
+| `gc@correctreal@centrepred` | 0.256 | gradcam_stats.csv (correct_real) |
+| `gc@correctreal@empty` | 0 | gradcam_stats.csv (correct_real) |
+| `gc@correctfake@n` | 4,646 | gradcam_stats.csv (correct_fake) |
+| `gc@correctfake@pfake` | 0.954 | gradcam_stats.csv (correct_fake) |
+| `gc@correctfake@centre` | 0.274 | gradcam_stats.csv (correct_fake) |
+| `gc@correctfake@centrepred` | 0.274 | gradcam_stats.csv (correct_fake) |
+| `gc@correctfake@empty` | 0 | gradcam_stats.csv (correct_fake) |
+| `gc@realcalledfake@n` | 252 | gradcam_stats.csv (real_called_fake) |
+| `gc@realcalledfake@pfake` | 0.770 | gradcam_stats.csv (real_called_fake) |
+| `gc@realcalledfake@centre` | 0.271 | gradcam_stats.csv (real_called_fake) |
+| `gc@realcalledfake@centrepred` | 0.258 | gradcam_stats.csv (real_called_fake) |
+| `gc@realcalledfake@empty` | 0 | gradcam_stats.csv (real_called_fake) |
+| `gc@fakecalledreal@n` | 354 | gradcam_stats.csv (fake_called_real) |
+| `gc@fakecalledreal@pfake` | 0.239 | gradcam_stats.csv (fake_called_real) |
+| `gc@fakecalledreal@centre` | 0.230 | gradcam_stats.csv (fake_called_real) |
+| `gc@fakecalledreal@centrepred` | 0.279 | gradcam_stats.csv (fake_called_real) |
+| `gc@fakecalledreal@empty` | 0 | gradcam_stats.csv (fake_called_real) |
+| `robseed@s0@clean@acc` | 93.94 | val_robustness_cnn_seeds.csv (cnn_seed0, clean) |
+| `robseed@s0@clean@drop` | 0.00 | val_robustness_cnn_seeds.csv (cnn_seed0, clean) |
+| `robseed@s1@clean@acc` | 93.97 | val_robustness_cnn_seeds.csv (cnn_seed1, clean) |
+| `robseed@s1@clean@drop` | 0.00 | val_robustness_cnn_seeds.csv (cnn_seed1, clean) |
+| `robseed@s2@clean@acc` | 93.63 | val_robustness_cnn_seeds.csv (cnn_seed2, clean) |
+| `robseed@s2@clean@drop` | 0.00 | val_robustness_cnn_seeds.csv (cnn_seed2, clean) |
+| `robseed@s0@jpeg_q100@acc` | 93.81 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q100) |
+| `robseed@s0@jpeg_q100@drop` | 0.13 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q100) |
+| `robseed@s1@jpeg_q100@acc` | 93.97 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q100) |
+| `robseed@s1@jpeg_q100@drop` | 0.00 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q100) |
+| `robseed@s2@jpeg_q100@acc` | 93.46 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q100) |
+| `robseed@s2@jpeg_q100@drop` | 0.17 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q100) |
+| `robseed@s0@jpeg_q95@acc` | 93.76 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q95) |
+| `robseed@s0@jpeg_q95@drop` | 0.18 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q95) |
+| `robseed@s1@jpeg_q95@acc` | 93.97 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q95) |
+| `robseed@s1@jpeg_q95@drop` | 0.00 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q95) |
+| `robseed@s2@jpeg_q95@acc` | 93.42 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q95) |
+| `robseed@s2@jpeg_q95@drop` | 0.21 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q95) |
+| `robseed@s0@jpeg_q90@acc` | 93.75 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q90) |
+| `robseed@s0@jpeg_q90@drop` | 0.19 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q90) |
+| `robseed@s1@jpeg_q90@acc` | 93.86 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q90) |
+| `robseed@s1@jpeg_q90@drop` | 0.11 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q90) |
+| `robseed@s2@jpeg_q90@acc` | 93.43 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q90) |
+| `robseed@s2@jpeg_q90@drop` | 0.20 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q90) |
+| `robseed@s0@jpeg_q75@acc` | 93.86 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q75) |
+| `robseed@s0@jpeg_q75@drop` | 0.08 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q75) |
+| `robseed@s1@jpeg_q75@acc` | 93.93 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q75) |
+| `robseed@s1@jpeg_q75@drop` | 0.04 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q75) |
+| `robseed@s2@jpeg_q75@acc` | 93.57 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q75) |
+| `robseed@s2@jpeg_q75@drop` | 0.06 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q75) |
+| `robseed@s0@jpeg_q50@acc` | 89.48 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q50) |
+| `robseed@s0@jpeg_q50@drop` | 4.46 | val_robustness_cnn_seeds.csv (cnn_seed0, jpeg_q50) |
+| `robseed@s1@jpeg_q50@acc` | 87.63 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q50) |
+| `robseed@s1@jpeg_q50@drop` | 6.34 | val_robustness_cnn_seeds.csv (cnn_seed1, jpeg_q50) |
+| `robseed@s2@jpeg_q50@acc` | 88.64 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q50) |
+| `robseed@s2@jpeg_q50@drop` | 4.99 | val_robustness_cnn_seeds.csv (cnn_seed2, jpeg_q50) |
+| `robseed@s0@resize_x0.75@acc` | 67.34 | val_robustness_cnn_seeds.csv (cnn_seed0, resize_x0.75) |
+| `robseed@s0@resize_x0.75@drop` | 26.60 | val_robustness_cnn_seeds.csv (cnn_seed0, resize_x0.75) |
+| `robseed@s1@resize_x0.75@acc` | 68.86 | val_robustness_cnn_seeds.csv (cnn_seed1, resize_x0.75) |
+| `robseed@s1@resize_x0.75@drop` | 25.11 | val_robustness_cnn_seeds.csv (cnn_seed1, resize_x0.75) |
+| `robseed@s2@resize_x0.75@acc` | 65.22 | val_robustness_cnn_seeds.csv (cnn_seed2, resize_x0.75) |
+| `robseed@s2@resize_x0.75@drop` | 28.41 | val_robustness_cnn_seeds.csv (cnn_seed2, resize_x0.75) |
+| `robseed@s0@resize_x0.5@acc` | 63.23 | val_robustness_cnn_seeds.csv (cnn_seed0, resize_x0.5) |
+| `robseed@s0@resize_x0.5@drop` | 30.71 | val_robustness_cnn_seeds.csv (cnn_seed0, resize_x0.5) |
+| `robseed@s1@resize_x0.5@acc` | 64.81 | val_robustness_cnn_seeds.csv (cnn_seed1, resize_x0.5) |
+| `robseed@s1@resize_x0.5@drop` | 29.16 | val_robustness_cnn_seeds.csv (cnn_seed1, resize_x0.5) |
+| `robseed@s2@resize_x0.5@acc` | 61.22 | val_robustness_cnn_seeds.csv (cnn_seed2, resize_x0.5) |
+| `robseed@s2@resize_x0.5@drop` | 32.41 | val_robustness_cnn_seeds.csv (cnn_seed2, resize_x0.5) |
+| `robseed@s0@blur_s0.5@acc` | 77.58 | val_robustness_cnn_seeds.csv (cnn_seed0, blur_s0.5) |
+| `robseed@s0@blur_s0.5@drop` | 16.36 | val_robustness_cnn_seeds.csv (cnn_seed0, blur_s0.5) |
+| `robseed@s1@blur_s0.5@acc` | 80.03 | val_robustness_cnn_seeds.csv (cnn_seed1, blur_s0.5) |
+| `robseed@s1@blur_s0.5@drop` | 13.94 | val_robustness_cnn_seeds.csv (cnn_seed1, blur_s0.5) |
+| `robseed@s2@blur_s0.5@acc` | 75.76 | val_robustness_cnn_seeds.csv (cnn_seed2, blur_s0.5) |
+| `robseed@s2@blur_s0.5@drop` | 17.87 | val_robustness_cnn_seeds.csv (cnn_seed2, blur_s0.5) |
+| `robseed@s0@blur_s1.0@acc` | 63.32 | val_robustness_cnn_seeds.csv (cnn_seed0, blur_s1.0) |
+| `robseed@s0@blur_s1.0@drop` | 30.62 | val_robustness_cnn_seeds.csv (cnn_seed0, blur_s1.0) |
+| `robseed@s1@blur_s1.0@acc` | 64.58 | val_robustness_cnn_seeds.csv (cnn_seed1, blur_s1.0) |
+| `robseed@s1@blur_s1.0@drop` | 29.39 | val_robustness_cnn_seeds.csv (cnn_seed1, blur_s1.0) |
+| `robseed@s2@blur_s1.0@acc` | 60.99 | val_robustness_cnn_seeds.csv (cnn_seed2, blur_s1.0) |
+| `robseed@s2@blur_s1.0@drop` | 32.64 | val_robustness_cnn_seeds.csv (cnn_seed2, blur_s1.0) |
+| `robseed@s0@noise_s2@acc` | 93.67 | val_robustness_cnn_seeds.csv (cnn_seed0, noise_s2) |
+| `robseed@s0@noise_s2@drop` | 0.27 | val_robustness_cnn_seeds.csv (cnn_seed0, noise_s2) |
+| `robseed@s1@noise_s2@acc` | 93.90 | val_robustness_cnn_seeds.csv (cnn_seed1, noise_s2) |
+| `robseed@s1@noise_s2@drop` | 0.07 | val_robustness_cnn_seeds.csv (cnn_seed1, noise_s2) |
+| `robseed@s2@noise_s2@acc` | 93.39 | val_robustness_cnn_seeds.csv (cnn_seed2, noise_s2) |
+| `robseed@s2@noise_s2@drop` | 0.24 | val_robustness_cnn_seeds.csv (cnn_seed2, noise_s2) |
+| `robseed@s0@noise_s5@acc` | 93.18 | val_robustness_cnn_seeds.csv (cnn_seed0, noise_s5) |
+| `robseed@s0@noise_s5@drop` | 0.76 | val_robustness_cnn_seeds.csv (cnn_seed0, noise_s5) |
+| `robseed@s1@noise_s5@acc` | 93.77 | val_robustness_cnn_seeds.csv (cnn_seed1, noise_s5) |
+| `robseed@s1@noise_s5@drop` | 0.20 | val_robustness_cnn_seeds.csv (cnn_seed1, noise_s5) |
+| `robseed@s2@noise_s5@acc` | 92.97 | val_robustness_cnn_seeds.csv (cnn_seed2, noise_s5) |
+| `robseed@s2@noise_s5@drop` | 0.66 | val_robustness_cnn_seeds.csv (cnn_seed2, noise_s5) |
+| `robseed@mean@clean@acc` | 93.85 | val_robustness_cnn_seeds.csv (clean, mean/std over 3 seeds) |
+| `robseed@std@clean@acc` | 0.19 | val_robustness_cnn_seeds.csv (clean, mean/std over 3 seeds) |
+| `robseed@mean@clean@drop` | 0.00 | val_robustness_cnn_seeds.csv (clean, mean/std over 3 seeds) |
+| `robseed@std@clean@drop` | 0.00 | val_robustness_cnn_seeds.csv (clean, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q100@acc` | 93.75 | val_robustness_cnn_seeds.csv (jpeg_q100, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q100@acc` | 0.26 | val_robustness_cnn_seeds.csv (jpeg_q100, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q100@drop` | 0.10 | val_robustness_cnn_seeds.csv (jpeg_q100, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q100@drop` | 0.09 | val_robustness_cnn_seeds.csv (jpeg_q100, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q95@acc` | 93.72 | val_robustness_cnn_seeds.csv (jpeg_q95, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q95@acc` | 0.28 | val_robustness_cnn_seeds.csv (jpeg_q95, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q95@drop` | 0.13 | val_robustness_cnn_seeds.csv (jpeg_q95, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q95@drop` | 0.11 | val_robustness_cnn_seeds.csv (jpeg_q95, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q90@acc` | 93.68 | val_robustness_cnn_seeds.csv (jpeg_q90, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q90@acc` | 0.22 | val_robustness_cnn_seeds.csv (jpeg_q90, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q90@drop` | 0.17 | val_robustness_cnn_seeds.csv (jpeg_q90, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q90@drop` | 0.05 | val_robustness_cnn_seeds.csv (jpeg_q90, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q75@acc` | 93.79 | val_robustness_cnn_seeds.csv (jpeg_q75, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q75@acc` | 0.19 | val_robustness_cnn_seeds.csv (jpeg_q75, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q75@drop` | 0.06 | val_robustness_cnn_seeds.csv (jpeg_q75, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q75@drop` | 0.02 | val_robustness_cnn_seeds.csv (jpeg_q75, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q50@acc` | 88.58 | val_robustness_cnn_seeds.csv (jpeg_q50, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q50@acc` | 0.93 | val_robustness_cnn_seeds.csv (jpeg_q50, mean/std over 3 seeds) |
+| `robseed@mean@jpeg_q50@drop` | 5.26 | val_robustness_cnn_seeds.csv (jpeg_q50, mean/std over 3 seeds) |
+| `robseed@std@jpeg_q50@drop` | 0.97 | val_robustness_cnn_seeds.csv (jpeg_q50, mean/std over 3 seeds) |
+| `robseed@mean@resize_x0.75@acc` | 67.14 | val_robustness_cnn_seeds.csv (resize_x0.75, mean/std over 3 seeds) |
+| `robseed@std@resize_x0.75@acc` | 1.83 | val_robustness_cnn_seeds.csv (resize_x0.75, mean/std over 3 seeds) |
+| `robseed@mean@resize_x0.75@drop` | 26.71 | val_robustness_cnn_seeds.csv (resize_x0.75, mean/std over 3 seeds) |
+| `robseed@std@resize_x0.75@drop` | 1.65 | val_robustness_cnn_seeds.csv (resize_x0.75, mean/std over 3 seeds) |
+| `robseed@mean@resize_x0.5@acc` | 63.09 | val_robustness_cnn_seeds.csv (resize_x0.5, mean/std over 3 seeds) |
+| `robseed@std@resize_x0.5@acc` | 1.80 | val_robustness_cnn_seeds.csv (resize_x0.5, mean/std over 3 seeds) |
+| `robseed@mean@resize_x0.5@drop` | 30.76 | val_robustness_cnn_seeds.csv (resize_x0.5, mean/std over 3 seeds) |
+| `robseed@std@resize_x0.5@drop` | 1.63 | val_robustness_cnn_seeds.csv (resize_x0.5, mean/std over 3 seeds) |
+| `robseed@mean@blur_s0.5@acc` | 77.79 | val_robustness_cnn_seeds.csv (blur_s0.5, mean/std over 3 seeds) |
+| `robseed@std@blur_s0.5@acc` | 2.14 | val_robustness_cnn_seeds.csv (blur_s0.5, mean/std over 3 seeds) |
+| `robseed@mean@blur_s0.5@drop` | 16.06 | val_robustness_cnn_seeds.csv (blur_s0.5, mean/std over 3 seeds) |
+| `robseed@std@blur_s0.5@drop` | 1.98 | val_robustness_cnn_seeds.csv (blur_s0.5, mean/std over 3 seeds) |
+| `robseed@mean@blur_s1.0@acc` | 62.96 | val_robustness_cnn_seeds.csv (blur_s1.0, mean/std over 3 seeds) |
+| `robseed@std@blur_s1.0@acc` | 1.82 | val_robustness_cnn_seeds.csv (blur_s1.0, mean/std over 3 seeds) |
+| `robseed@mean@blur_s1.0@drop` | 30.88 | val_robustness_cnn_seeds.csv (blur_s1.0, mean/std over 3 seeds) |
+| `robseed@std@blur_s1.0@drop` | 1.64 | val_robustness_cnn_seeds.csv (blur_s1.0, mean/std over 3 seeds) |
+| `robseed@mean@noise_s2@acc` | 93.65 | val_robustness_cnn_seeds.csv (noise_s2, mean/std over 3 seeds) |
+| `robseed@std@noise_s2@acc` | 0.26 | val_robustness_cnn_seeds.csv (noise_s2, mean/std over 3 seeds) |
+| `robseed@mean@noise_s2@drop` | 0.19 | val_robustness_cnn_seeds.csv (noise_s2, mean/std over 3 seeds) |
+| `robseed@std@noise_s2@drop` | 0.11 | val_robustness_cnn_seeds.csv (noise_s2, mean/std over 3 seeds) |
+| `robseed@mean@noise_s5@acc` | 93.31 | val_robustness_cnn_seeds.csv (noise_s5, mean/std over 3 seeds) |
+| `robseed@std@noise_s5@acc` | 0.41 | val_robustness_cnn_seeds.csv (noise_s5, mean/std over 3 seeds) |
+| `robseed@mean@noise_s5@drop` | 0.54 | val_robustness_cnn_seeds.csv (noise_s5, mean/std over 3 seeds) |
+| `robseed@std@noise_s5@drop` | 0.30 | val_robustness_cnn_seeds.csv (noise_s5, mean/std over 3 seeds) |
+| `hyp@val@q50@margin` | +0.57 | val_robustness.csv (SVM jpeg_q50 drop) minus mean CNN seed drop (val_robustness_cnn_seeds.csv) |
