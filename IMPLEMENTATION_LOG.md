@@ -23,3 +23,9 @@ AI-assistant use is declared here (D24): code drafted with Claude, reviewed and 
 |---|---|---|
 | Setup | 1.5 h | |
 | 1 | 1.5 h | |
+
+## Stage 3 records (2026-12-13, Colab CPU)
+- Code: src/preprocess.py, src/features/{fft,residual,texture,build}.py, tests/test_features.py (28 tests pass in total). Author: Hana (Claude-assisted).
+- Decisions: grayscale BT.601 on RGB, /255 (D2); FFT radial profile = 16 full rings (corner frequencies r>=16 excluded); residual = gray - 3x3 median (reflect border), kurtosis=0 if variance=0; GLCM quantised to 32 levels, distance 1, 4 angles averaged.
+- Caches in Drive cache/features/: train (90000, 23) and val (10000, 23), with idx SHA-256 in *_meta.json. No test cache. Build time 372 s + 42 s.
+- First look (train means, not a result): FAKE has higher high-frequency energy (fft_r15 0.72 vs 0.58), residual variance (0.0033 vs 0.0022) and GLCM contrast (17.2 vs 12.5) than REAL. Opposite of our visual guess; to explain in Stage 4.
