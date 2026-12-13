@@ -16,6 +16,7 @@ Environment: Google Colab CPU runtime, Python 3.13; code on GitHub (hana694/ai-i
 | 2026-12-13 | 10B.2 draft | report/sec_experiments.tex (+ draft_10B2.tex wrapper, draft refs.bib), tools/report_numbers.py -> report/numbers.tex, numbers_list.md | Hana (Claude-assisted) | compiles; every number is a macro generated from results/ (missing = red ??) | see git log ("10B.2") |
 | 2026-12-13 | Docs | docs/stage1-4_viva_notes.md; notebooks 01-04 + full_project.ipynb with all code inline (generated from src/) | Hana (Claude-assisted) | full_project.ipynb "Run all" succeeded in Colab | 1dede65, fb1bbd3 + merge |
 | 2026-12-13 | P2-1 | Handoff 1 acceptance + cross-review of Stages 3, 5A, 6 (IMPLEMENTATION_LOG.md) | Habiba (Claude-assisted) | tools/check_handoff1.py 26/26 on a fresh T4 runtime; fingerprint identical; Q7 check 0/10,000 disagree | see git log ("P2-1") |
+| 2026-12-13 | 5B (code) | docs/paper_settings.md, src/models/cnn.py (CifakeCNN + CNNDetector), src/train.py, tests/test_cnn.py, tools/make_notebooks.py -> notebooks/05b_cnn.ipynb + full_project.ipynb, docs/stage5b_viva_notes.md | Habiba (Claude-assisted) | tests/test_cnn.py (10), 58 tests pass on T4; smoke run on T4 (2k/1k images, 2 epochs) | see git log ("Stage 5B code") |
 
 Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 models + 9 robustness), all passing on 2026-12-13.
 
@@ -106,6 +107,7 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Hana's run (2026-12-13, fresh runtime): all checks passed. Habiba's run (2026-12-13, fresh Colab T4 runtime, commit dd36966): HANDOFF 1: 26/26 checks passed - READY for Habiba; 48 tests passed; seed fingerprint identical.
 
 ## Incidents
+- 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.
 - 2026-12-13: commit 3a86cfa ("Created using Colab", via File > Save a copy in GitHub) overwrote notebooks/full_project.ipynb with an older version without Stage 5A. Fixed by merging with our version kept (-s ours). Rule: generated notebooks change only through regenerated files + push, never via "Save a copy in GitHub".
 
 ## Open items before Handoff 1
