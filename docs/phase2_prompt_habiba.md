@@ -15,7 +15,7 @@ Real vs AI-generated image detection on **CIFAKE** (32×32 RGB; 50k real CIFAR-1
 - Code: private GitHub repo **`hana694/ai-image-detector`** (I am a collaborator). Token in Colab Secrets as `GITHUB_TOKEN` (never print, type or commit a secret).
 - Shared Google Drive folder **`/content/drive/MyDrive/ai-image-detector-shared/`**: `data/cifake.zip`, `cache/features/` (train/val only), `weights/` (models + `SHA256SUMS.txt`). The dataset is unzipped to `/content/data/cifake` by the start cell.
 - `requirements.txt` pins every package with `==` (torch 2.14.1, torchvision 0.29.1, numpy 2.4.6, scikit-learn 1.6.1, …). Never upgrade a package; `src/check_env.py` must pass. The pins have no `+cpu/+cuXX` label, so they match the T4 runtime too.
-- Every session starts by running the start cell of `notebooks/00_start.ipynb` (mount Drive, clone/pull, install pins, unzip data, check_env, seed fingerprint).
+- Every session starts by running the start cell of `notebooks/00_start.ipynb` (mount Drive, check the shared folder, clone/pull, set my git identity from my token, install pins, check_env, unzip data, seed). First time: open it in Colab via *File → Open notebook → GitHub* (tick "Include private repos", repo `hana694/ai-image-detector`) or upload the file Hana sent me. One-time preparation (in the notebook's first text cell): Colab secret `GITHUB_TOKEN` with notebook access, and a shortcut to the shared Drive folder in *My Drive*. `KAGGLE_API_TOKEN` is not needed.
 - Seed fingerprint must be `python=0.6394267985 numpy=0.3745401188 torch=0.8822692633`.
 
 ## 3. What Phase 1 (Hana) already did — DO NOT redo or change without asking Hana

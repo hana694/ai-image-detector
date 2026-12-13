@@ -4,7 +4,7 @@
 1. Hana has shared the Drive folder `ai-image-detector-shared` with you (Editor) and added you to the GitHub repo `hana694/ai-image-detector`.
    In "Shared with me", right-click the folder → *Organise → Add shortcut* → *My Drive*, so it appears at `/content/drive/MyDrive/ai-image-detector-shared`.
 2. Add your own Colab secrets: `GITHUB_TOKEN` (your token, repo access). `KAGGLE_API_TOKEN` is not needed: the dataset zip is already in Drive.
-3. Run the start cell of `notebooks/00_start.ipynb`, then:
+3. Run the start cell of `notebooks/00_start.ipynb` (it also sets your git name from your token, so commits work), then its last cell:
    ```
    !python tools/check_handoff1.py
    ```
