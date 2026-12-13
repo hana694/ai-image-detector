@@ -1,0 +1,48 @@
+{
+ "sklearn_version": "1.6.1",
+ "train_subsample": {
+  "n": 20000,
+  "seed": 42,
+  "sha256": "7af5cb59b5ea444f71b3c3ffc25030f8100b35032236f4df75d388c7c142d58c",
+  "train_idx_sha256": "449802414daffea72fef33ef4c4f59fd759dccd7ad3ebde6b1ca97b7c05e11ed"
+ },
+ "baseline": {
+  "file": "baseline_logreg.joblib",
+  "sha256": "025b231ff02a69a457bcad9ef44b57868795b364071368338399cc8c4ca276af",
+  "C": 1.0,
+  "val_accuracy": 0.6725
+ },
+ "svm": {
+  "file": "svm_rbf.joblib",
+  "sha256": "fc92216b16488897fc386c22fae3b674749af1bd56bddfaa50b4e6e16163fd6c",
+  "C": 100.0,
+  "gamma": 0.01,
+  "probability": true,
+  "features": [
+   "fft_r00",
+   "fft_r01",
+   "fft_r02",
+   "fft_r03",
+   "fft_r04",
+   "fft_r05",
+   "fft_r06",
+   "fft_r07",
+   "fft_r08",
+   "fft_r09",
+   "fft_r10",
+   "fft_r11",
+   "fft_r12",
+   "fft_r13",
+   "fft_r14",
+   "fft_r15",
+   "res_mean",
+   "res_var",
+   "res_kurtosis",
+   "glcm_contrast",
+   "glcm_homogeneity",
+   "glcm_energy",
+   "glcm_correlation"
+  ],
+  "val_accuracy": 0.8967
+ }
+}

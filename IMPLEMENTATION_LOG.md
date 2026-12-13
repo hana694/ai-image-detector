@@ -11,9 +11,10 @@ Environment: Google Colab CPU runtime, Python 3.13; code on GitHub (hana694/ai-i
 | 2026-12-13 | 2 | src/split.py, data/splits/*.idx, README hashes, HYPOTHESIS.md | Hana (Claude-assisted) | tests/test_split.py (8) | b5823bf, 2513015 |
 | 2026-12-13 | 3 | src/preprocess.py, src/features/{fft,residual,texture,build}.py | Hana (Claude-assisted) | tests/test_features.py (12) | b5c8e3b, 83f89ba |
 | 2026-12-13 | 4 | src/analysis/frequency.py, results/fig_*.png, frequency_stats.csv, frequency_findings.md | Hana (Claude-assisted) | tests/test_analysis.py (2); findings checked against the figures | b5a6ca5 |
+| 2026-12-13 | 5A | src/eval/metrics.py, src/models/{common,baseline,classical,train}.py, results/{svm_grid,feature_ablation,baseline_grid,val_results}.csv, stage5a_models.json; Drive weights/ | Hana (Claude-assisted) | tests/test_models.py (9); detector check + reload check in the run | see git log ("Stage 5A") |
 | 2026-12-13 | Docs | docs/stage1-4_viva_notes.md; notebooks 01-04 + full_project.ipynb with all code inline (generated from src/) | Hana (Claude-assisted) | full_project.ipynb "Run all" succeeded in Colab | 1dede65, fb1bbd3 + merge |
 
-Full test suite: 30 tests (8 data + 8 split + 12 features + 2 analysis), all passing on 2026-12-13.
+Full test suite: 39 tests (8 data + 8 split + 12 features + 2 analysis + 9 models), all passing on 2026-12-13.
 
 ## Setup records
 - requirements.txt generated once on a fresh Colab runtime by tools/pin_requirements.py; every package pinned with `==` (numpy 2.4.6, opencv-python 5.1.0.95, scipy 1.16.3, scikit-image 0.25.2, scikit-learn 1.6.1, torch 2.14.1, torchvision 0.29.1, matplotlib 3.10.0, pandas 2.2.3, gradio 6.33.0, pillow 13.0.0, kaggle 2.0.2, pytest 9.2.0).
@@ -50,8 +51,18 @@ Full test suite: 30 tests (8 data + 8 split + 12 features + 2 analysis), all pas
 - Effects are moderate (d < 1): no single frequency separates the classes. The radial average dilutes the directional signal; separate horizontal/vertical profiles are a possible ablation (Stage 5A). Hypothesis (untested): resizing of high-resolution Stable Diffusion outputs to 32x32 vs smoothed downsampling of CIFAR-10.
 - Full text: results/frequency_findings.md.
 
+## Stage 5A records — baseline and classical detector (train/val only)
+- Training data for BOTH models: fixed stratified subsample of train, 20,000 images (10k/10k), seed 42 (D3) -> results/train_subsample_20k.idx (SHA-256 in results/stage5a_models.json). Validation: all 10,000 val images. No test data used.
+- Baseline (D8): Pipeline(StandardScaler, LogisticRegression) on 3,072 raw pixel values in [0, 1]; C grid {0.001, 0.01, 0.1, 1} on validation -> C = 1.0 (grid flat, 0.668-0.673).
+- SVM: Pipeline(StandardScaler, SVC RBF) on the 23 cached features; scaler fitted on training rows only (inside the pipeline). Grid C {1, 10, 100} x gamma {0.01, 0.03, 0.1}, selected by validation accuracy (ties: AUC) -> C = 100, gamma = 0.01 (val 0.8967). Best value at the grid edge; not extended because the top settings differ by <= 0.4 points (~1 standard error). Final model refitted with probability=True (Platt scaling) so it outputs P(fake).
+- Validation results (threshold 0.5 on P(fake), positive = FAKE; results/val_results.csv):
+  - Baseline: acc 0.6725, precision 0.6792, recall 0.6538, F1 0.6663, ROC-AUC 0.7354 (train subsample acc 0.7501).
+  - SVM: acc 0.8967, precision 0.8884, recall 0.9074, F1 0.8978, ROC-AUC 0.9582 (train subsample acc 0.9105).
+- Feature-group ablation (tuned C, gamma = 'scale'; results/feature_ablation.csv): FFT only 0.7851, residual only 0.7842, GLCM only 0.8001, all 0.8838 -> the three families are complementary.
+- Models saved to Drive weights/: baseline_logreg.joblib (025b231ff02a...), svm_rbf.joblib (fc92216b1648...); full SHA-256 in weights/SHA256SUMS.txt and results/stage5a_models.json; reload verified (identical predictions). Detector interface (name + predict_proba(uint8 images) -> P(fake)) ready for Stage 6; wrapper vs cached-feature path difference 0 (SVM), 1e-13 (baseline).
+
 ## Notebooks
-- notebooks/01_data … 04_frequency and full_project.ipynb contain all project code inline, generated from `src/`. `src/` is the reference: any code change is made in `src/` (tested by pytest) and the notebooks are regenerated, never edited by hand.
+- notebooks/01_data … 05_models and full_project.ipynb contain all project code inline, generated from `src/`. `src/` is the reference: any code change is made in `src/` (tested by pytest) and the notebooks are regenerated, never edited by hand.
 - notebooks/00_start.ipynb: the start cell only.
 
 ## Pin changes

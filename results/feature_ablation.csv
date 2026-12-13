@@ -1,0 +1,5 @@
+group,n_features,C,gamma,fit_seconds,n_support_vectors,val_accuracy,val_f1,val_roc_auc
+fft_only,16,100.0000,scale,71.0000,9705,0.7851,0.7891,0.8580
+residual_only,3,100.0000,scale,41.3000,9636,0.7842,0.7832,0.8539
+glcm_only,4,100.0000,scale,35.7000,9564,0.8001,0.8008,0.8735
+all,23,100.0000,scale,39.7000,5612,0.8838,0.8843,0.9489

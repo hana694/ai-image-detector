@@ -1,0 +1,5 @@
+model,split,n,accuracy,precision,recall,f1,roc_auc,tn,fp,fn,tp
+baseline_logreg_pixels,val,10000,0.6725,0.6792,0.6538,0.6663,0.7354,3456,1544,1731,3269
+svm_rbf_dip_features,val,10000,0.8967,0.8884,0.9074,0.8978,0.9582,4430,570,463,4537
+baseline_logreg_pixels,train_sub20k,20000,0.7501,0.7502,0.7499,0.7501,0.8310,7503,2497,2501,7499
+svm_rbf_dip_features,train_sub20k,20000,0.9105,0.9049,0.9175,0.9112,0.9675,9036,964,825,9175
