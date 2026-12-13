@@ -1,0 +1,17 @@
+# Data never goes to git: the dataset lives as a zip in the shared Drive folder.
+# "data/*" (not "data/") so that the exception below can re-include data/splits/.
+data/*
+!data/splits/
+
+# Large / binary artefacts live in Drive, not git
+*.npy
+*.npz
+*.pt
+*.joblib
+*.zip
+
+# Python / Jupyter noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
