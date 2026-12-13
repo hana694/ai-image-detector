@@ -81,6 +81,10 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Experiments section drafted with validation numbers right after Stage 6 (guide P1-8). No number is typed by hand: tools/report_numbers.py reads results/*.csv + stage5a_models.json and writes report/numbers.tex (macro \RN{key}) and report/numbers_list.md (key, value, source file). Re-run it whenever results/ changes.
 - Open placeholders (red ??): CNN rows (Stage 5B / 6.6) and all test numbers (Stage 8A, filled at P3-7). Wording in [brackets] = interpretation for Hana to confirm. refs.bib is a draft; 10B.1 (Habiba) owns the final references.
 
+## Handoff 1 records
+- tools/check_handoff1.py checks every item of the guide's Handoff 1 checklist (files, pins, fingerprint, split hashes vs README, caches = train/val only, weights vs SHA256SUMS, Detector docstring, HYPOTHESIS committed before the first result, full pytest, val_results.csv reproduced from the saved models). docs/handoff1.md = instructions for Habiba.
+- Hana's run (2026-12-13, fresh runtime): all checks passed. Habiba's run: (fill in)
+
 ## Incidents
 - 2026-12-13: commit 3a86cfa ("Created using Colab", via File > Save a copy in GitHub) overwrote notebooks/full_project.ipynb with an older version without Stage 5A. Fixed by merging with our version kept (-s ours). Rule: generated notebooks change only through regenerated files + push, never via "Save a copy in GitHub".
 
