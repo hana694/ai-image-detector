@@ -78,8 +78,9 @@ def load_image(path: Path) -> np.ndarray:
 
 
 def _check_allowed(split: str, allow_test: bool) -> None:
-    if split not in SPLITS:
-        raise ValueError(f"split must be one of {SPLITS}, got {split!r}")
+    # "val" is a part of CIFAKE's train folder (Stage 2), so it is allowed like train
+    if split not in SPLITS + ("val",):
+        raise ValueError(f"split must be one of {SPLITS + ('val',)}, got {split!r}")
     if split == "test" and not allow_test:
         raise PermissionError(
             "Test images may only be opened in Stage 8A (single official test run). "
