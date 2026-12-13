@@ -42,6 +42,16 @@
 | `trainsub@svm@fn` | 825 | val_results.csv (svm_rbf_dip_features, train_sub20k) |
 | `trainsub@svm@tp` | 9,175 | val_results.csv (svm_rbf_dip_features, train_sub20k) |
 | `trainsub@svm@n` | 20,000 | val_results.csv (svm_rbf_dip_features, train_sub20k) |
+| `val@cnn@acc` | 93.94 | val_results.csv (cnn_reference, val) |
+| `val@cnn@prec` | 94.86 | val_results.csv (cnn_reference, val) |
+| `val@cnn@rec` | 92.92 | val_results.csv (cnn_reference, val) |
+| `val@cnn@f1` | 93.88 | val_results.csv (cnn_reference, val) |
+| `val@cnn@auc` | 0.984 | val_results.csv (cnn_reference, val) |
+| `val@cnn@tn` | 4,748 | val_results.csv (cnn_reference, val) |
+| `val@cnn@fp` | 252 | val_results.csv (cnn_reference, val) |
+| `val@cnn@fn` | 354 | val_results.csv (cnn_reference, val) |
+| `val@cnn@tp` | 4,646 | val_results.csv (cnn_reference, val) |
+| `val@cnn@n` | 10,000 | val_results.csv (cnn_reference, val) |
 | `grid@svm@accmin` | 86.20 | svm_grid.csv (min val_accuracy) |
 | `grid@svm@accmax` | 89.67 | svm_grid.csv (max val_accuracy) |
 | `grid@svm@n` | 9 | svm_grid.csv (rows) |

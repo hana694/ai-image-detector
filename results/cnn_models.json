@@ -1,0 +1,56 @@
+{
+ "torch_version": "2.14.1+cu130",
+ "device": "cuda",
+ "architecture": {
+  "conv_filters": [
+   128,
+   128
+  ],
+  "dense_units": [],
+  "in_size": 32
+ },
+ "parameters": 155777,
+ "settings": {
+  "batch_size": 32,
+  "adam": {
+   "lr": 0.001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "eps": 1e-07
+  },
+  "loss": "BCEWithLogitsLoss",
+  "init": "glorot_uniform / zeros (Keras)",
+  "normalisation": "x / 255",
+  "max_epochs": 50,
+  "patience": 5,
+  "early_stopping_on": "val_loss",
+  "eval_batch": 1000,
+  "subset": null
+ },
+ "seeds": {
+  "0": {
+   "file": "cnn_seed0.pt",
+   "sha256": "acf7ce9c864412532c7cd569915b83c5ec3211331b0db02b59e58058706b0649",
+   "best_epoch": 7,
+   "epochs_run": 12,
+   "val_accuracy": 0.9394
+  },
+  "1": {
+   "file": "cnn_seed1.pt",
+   "sha256": "dd06f23cd1f3dcdfd5e4c911c7ef0d0ce41b49f5438e107d4c3b112b488bb9c5",
+   "best_epoch": 8,
+   "epochs_run": 13,
+   "val_accuracy": 0.9397
+  },
+  "2": {
+   "file": "cnn_seed2.pt",
+   "sha256": "8758f4154411015082a9a172344aea4cc16afea1d5c6e565b5b168709818b13d",
+   "best_epoch": 8,
+   "epochs_run": 13,
+   "val_accuracy": 0.9363
+  }
+ },
+ "reference_seed": 0
+}

@@ -45,15 +45,23 @@ A network's result depends on its random start and the batch order. One run coul
 ## 7. Test-set rule
 `load_split_images` refuses `test`; the training and the results use train and validation only. Early stopping and the median-seed choice use validation, so the validation numbers are slightly optimistic (Q5 in P2-1); the unbiased number is the Stage 8A test run.
 
-## 8. Our actual results (filled in after the run)
-| Seed | Val acc | Precision | Recall | F1 | ROC-AUC | Best epoch | Epochs run |
-|---|---|---|---|---|---|---|---|
-| 0 | | | | | | | |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| mean ± std | | | | | | | |
+## 8. Our actual results (run on 2026-12-13, Colab T4, validation = 10,000 images)
+| Seed | Val acc | Precision | Recall | F1 | ROC-AUC | Best epoch | Epochs run | Best val loss |
+|---|---|---|---|---|---|---|---|---|
+| 0 (**reference**) | 0.9394 | 0.9486 | 0.9292 | 0.9388 | 0.9844 | 7 | 12 | 0.1627 |
+| 1 | 0.9397 | 0.9347 | 0.9454 | 0.9400 | 0.9845 | 8 | 13 | 0.1680 |
+| 2 | 0.9363 | 0.9457 | 0.9258 | 0.9356 | 0.9841 | 8 | 13 | 0.1662 |
+| **mean ± std** | **0.9385 ± 0.0019** | 0.9430 ± 0.0073 | 0.9335 ± 0.0105 | 0.9381 ± 0.0023 | 0.9843 ± 0.0002 | | | |
+| paper (2 × Conv128) | 0.9298 | 0.948 | 0.909 | 0.928 | — | | | 0.221 |
 
-Reference checkpoint: seed ?. 5B.5: mean ? vs 92.98% → D9: ?
+- **5B.5 / D9:** mean validation accuracy **93.85 ± 0.19%** vs the paper's 92.98% → **0.87 points above** the paper → **reproduced** (D9: within 3 points). The 3 seeds lie within 0.34 points of each other, so the result does not depend on a lucky seed.
+- **Why slightly above the paper, not a better model:** (1) our number is on validation, which also chose the epoch (early stopping) and the reference seed, so it is slightly optimistic (P2-1 Q5); (2) the paper does not say whether 92.98% is a validation or a test number; (3) the unstated settings (epochs, batch size, optimiser) are our Keras-default assumptions; the paper may have trained for a fixed number of epochs without early stopping. The fair comparison is the test run in Stage 8A.
+- **Same error pattern as the paper:** precision > recall for seeds 0 and 2 and the paper (0.948 / 0.909): the CNN misses some fakes more often than it falsely flags real photos. Seed 1 is the opposite, so the balance between the two error types is the least stable part of the result (std 0.007-0.010 vs 0.002 for accuracy).
+- **Over-fitting and early stopping:** training accuracy keeps rising to about 96.7% while validation loss is lowest at epochs 7-8 and then rises (e.g. seed 0: 0.163 → 0.229 at epoch 12). Without early stopping the network would memorise the training set. Validation accuracy jumps by up to 3 points between neighbouring epochs (e.g. seed 1 epoch 9: 90.3%), so the epoch choice matters and is why it is made by loss on validation, never on test.
+- **Reference checkpoint (D10):** seed 0 (median of 93.63 / 93.94 / 93.97), `weights/cnn_seed0.pt`; its `cnn_reference` row in `val_results.csv` was computed through `CNNDetector` after reloading the file from Drive and matches the seed row exactly.
+- **Compared with Stage 5A (validation, not final):** CNN reference 93.94% / AUC 0.984 vs SVM 89.67% / AUC 0.958 vs pixel baseline 67.25%. Note the CNN saw 90k training images and colour, the SVM 20k images and grayscale features (P2-1 Q4, Q6).
+- **Cost:** about 11 s per epoch on a T4, 12-13 epochs per seed, about 2.5 min per seed; weights 626 KB each.
+- SHA-256: cnn_seed0.pt `acf7ce9c864412532c7cd569915b83c5ec3211331b0db02b59e58058706b0649`, cnn_seed1.pt `dd06f23cd1f3dcdfd5e4c911c7ef0d0ce41b49f5438e107d4c3b112b488bb9c5`, cnn_seed2.pt `8758f4154411015082a9a172344aea4cc16afea1d5c6e565b5b168709818b13d` (Drive `weights/SHA256SUMS.txt`, `results/cnn_models.json`).
 
 ## Likely viva questions
 1. *Why this network and not Figure 5?* — Section 1: it is the network behind 92.98%, the number in the abstract and our pre-registered target.
