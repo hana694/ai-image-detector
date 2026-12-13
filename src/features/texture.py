@@ -12,7 +12,7 @@ import numpy as np
 from skimage.feature import graycomatrix, graycoprops
 
 FEATURE_NAMES = ["glcm_contrast", "glcm_homogeneity", "glcm_energy", "glcm_correlation"]
-LEVELS = 32  # quantise 256 grey levels to 32: a 32x32 image has only ~4k pixel pairs per
+LEVELS = 32  # quantise 256 grey levels to 32: a 32x32 image has only ~1k pixel pairs per
              # direction, far too few to fill a 256x256 matrix; 32x32 bins gives stable counts
 ANGLES = [0, np.pi / 4, np.pi / 2, 3 * np.pi / 4]  # 0, 45, 90, 135 degrees
 
