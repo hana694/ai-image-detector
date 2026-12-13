@@ -11,8 +11,9 @@ Environment: Google Colab CPU runtime, Python 3.13; code on GitHub (hana694/ai-i
 | 2026-12-13 | 2 | src/split.py, data/splits/*.idx, README hashes, HYPOTHESIS.md | Hana (Claude-assisted) | tests/test_split.py (8) | b5823bf, 2513015 |
 | 2026-12-13 | 3 | src/preprocess.py, src/features/{fft,residual,texture,build}.py | Hana (Claude-assisted) | tests/test_features.py (12) | b5c8e3b, 83f89ba |
 | 2026-12-13 | 4 | src/analysis/frequency.py, results/fig_*.png, frequency_stats.csv, frequency_findings.md | Hana (Claude-assisted) | tests/test_analysis.py (2); findings checked against the figures | b5a6ca5 |
-| 2026-12-13 | 5A | src/eval/metrics.py, src/models/{common,baseline,classical,train}.py, results/{svm_grid,feature_ablation,baseline_grid,val_results}.csv, stage5a_models.json; Drive weights/ | Hana (Claude-assisted) | tests/test_models.py (9); detector check + reload check in the run | see git log ("Stage 5A") |
-| 2026-12-13 | 6 (6.1-6.5) | src/attacks.py, src/eval/robustness.py, results/val_robustness.csv, results/fig_jpeg_curve.png, fig_robustness_{resize,blur,noise}.png | Hana (Claude-assisted) | tests/test_robustness.py (9); run sanity checks (clean = 5A exactly; Q100 within 0.3 points) | see git log ("Stage 6") |
+| 2026-12-13 | 5A | src/eval/metrics.py, src/models/{common,baseline,classical,train}.py, results/{svm_grid,feature_ablation,baseline_grid,val_results}.csv, stage5a_models.json; Drive weights/ | Hana (Claude-assisted) | tests/test_models.py (9); detector check + reload check in the run | ee111d5 |
+| 2026-12-13 | 6 (6.1-6.5) | src/attacks.py, src/eval/robustness.py, results/val_robustness.csv, results/fig_jpeg_curve.png, fig_robustness_{resize,blur,noise}.png | Hana (Claude-assisted) | tests/test_robustness.py (9); run sanity checks (clean = 5A exactly; Q100 within 0.3 points) | 8b98bc9 |
+| 2026-12-13 | 10B.2 draft | report/sec_experiments.tex (+ draft_10B2.tex wrapper, draft refs.bib), tools/report_numbers.py -> report/numbers.tex, numbers_list.md | Hana (Claude-assisted) | compiles; every number is a macro generated from results/ (missing = red ??) | see git log ("10B.2") |
 | 2026-12-13 | Docs | docs/stage1-4_viva_notes.md; notebooks 01-04 + full_project.ipynb with all code inline (generated from src/) | Hana (Claude-assisted) | full_project.ipynb "Run all" succeeded in Colab | 1dede65, fb1bbd3 + merge |
 
 Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 models + 9 robustness), all passing on 2026-12-13.
@@ -67,7 +68,7 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Runner (src/eval/robustness.py): Detector interface only; every detector recomputes its input from the degraded pixels (no cached features). All 10,000 val images, both Stage 5A models; writes results/val_robustness.csv (metrics, drop vs clean, PSNR RGB + luma) and 4 figures.
 - Sanity checks on the real run: clean row = Stage 5A val accuracy exactly (baseline 0.6725, SVM 0.8967); JPEG Q100 vs clean |diff| 0.0024 (baseline), 0.0006 (SVM).
 - Accuracy (%) baseline / SVM: clean 67.25 / 89.67; Q100 67.01 / 89.73; Q95 67.58 / 89.62; Q90 67.36 / 89.36; Q75 67.31 / 89.76; Q50 65.58 / 83.84; resize x0.75 63.19 / 52.85; resize x0.5 62.96 / 50.72; blur 0.5 66.62 / 62.73; blur 1.0 62.72 / 50.83; noise 2 63.69 / 89.57; noise 5 58.71 / 88.40.
-- Findings: re-encoding at Q>=75 changes nothing (images already Q75; Q75 re-encode PSNR 47.1 dB > Q90 40.8 dB, near-idempotent); first real effect at Q50 (SVM -5.83 points, baseline -1.67); low-pass attacks (resize, blur) push the SVM to chance; noise affects the SVM little (-1.27) but the baseline more (-8.54). SVM clean->Q50 drop 5.83 points is the value compared with the CNN's drop for HYPOTHESIS.md after Stage 6.6.
+- Findings: re-encoding at Q>=75 changes nothing (images already Q75; Q75 re-encode PSNR 47.1 dB > Q90 40.8 dB, near-idempotent); first real effect at Q50 (SVM -5.83 points, baseline -1.67); low-pass attacks (resize, blur) push the SVM to chance; noise affects the SVM little (-1.27) but the baseline more (-8.54). SVM failure modes (precision/recall): resize/blur -> FAKE recall 0.03-0.26 (almost everything called REAL); JPEG Q50 -> recall 0.929, precision 0.786 (real images falsely flagged FAKE). SVM clean->Q50 drop 5.83 points is the value compared with the CNN's drop for HYPOTHESIS.md after Stage 6.6.
 
 ## Notebooks
 - notebooks/01_data … 06_robustness and full_project.ipynb contain all project code inline, generated from `src/`. `src/` is the reference: any code change is made in `src/` (tested by pytest) and the notebooks are regenerated, never edited by hand.
@@ -75,6 +76,10 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 
 ## Pin changes
 - 2026-12-13: torch/torchvision pins written without the local build label (2.14.1, 0.29.1) so CPU and T4 runtimes both match; check_env compares public versions only.
+
+## 10B.2 draft records
+- Experiments section drafted with validation numbers right after Stage 6 (guide P1-8). No number is typed by hand: tools/report_numbers.py reads results/*.csv + stage5a_models.json and writes report/numbers.tex (macro \RN{key}) and report/numbers_list.md (key, value, source file). Re-run it whenever results/ changes.
+- Open placeholders (red ??): CNN rows (Stage 5B / 6.6) and all test numbers (Stage 8A, filled at P3-7). Wording in [brackets] = interpretation for Hana to confirm. refs.bib is a draft; 10B.1 (Habiba) owns the final references.
 
 ## Incidents
 - 2026-12-13: commit 3a86cfa ("Created using Colab", via File > Save a copy in GitHub) overwrote notebooks/full_project.ipynb with an older version without Stage 5A. Fixed by merging with our version kept (-s ours). Rule: generated notebooks change only through regenerated files + push, never via "Save a copy in GitHub".
