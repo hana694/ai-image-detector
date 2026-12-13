@@ -32,7 +32,7 @@ def main() -> int:
         except PackageNotFoundError:
             problems.append(f"{name}: not installed (pinned {pinned})")
             continue
-        if installed != pinned:
+        if installed.split("+")[0] != pinned.split("+")[0]:
             problems.append(f"{name}: installed {installed}, pinned {pinned}")
     if problems:
         print("ENVIRONMENT MISMATCH - restart the runtime and re-run the start cell:")
