@@ -142,7 +142,7 @@ def train_reference(cache_dir: Path, results_dir: Path, root) -> dict:
     hf = hf_energy(X)
     ref["hf_q_fake_low"] = float(np.percentile(hf[y == 1], TEXTURE_Q))
     ref["hf_q_real_high"] = float(np.percentile(hf[y == 0], 100 - TEXTURE_Q))
-    base = dataset_base(root)
+    base = dataset_base(root if root is not None else DATA_ROOT)
     sub = [(base / rel, lab) for rel, lab in (ln.split("\t") for ln in
            (Path(results_dir) / "train_subsample_20k.idx").read_text().splitlines() if ln.strip())]
     sub = [(p, int(l)) for p, l in sub]
