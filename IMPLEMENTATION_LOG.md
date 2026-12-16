@@ -200,6 +200,14 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Result (results/bonus_b3/b3_findings.md): all images SVM 59.7 / CNN 50.3 +/- 1.4 (AUC ~0.56, chance). SD 1.5 and Wukong detected (SVM 92.4/88.0, CNN 82.4/83.5, AUC 0.76-0.82); ADM, BigGAN, GLIDE, Midjourney, VQDM AUC 0.42-0.52 for every model. Frequency trace generator-specific: top-band d SD 1.5 +0.34, Wukong +0.65 (CIFAKE +0.87); others -0.17 to -1.00.
 - BONUS B3 COMPLETE.
 
+## Bonus B5 records — hybrid CNN with an FFT channel (Hana; VALIDATION ONLY, never the test set)
+- Code: src/bonus/b5_hybrid_fft.py, tests/test_b5.py (5 -> 106 tests), notebooks/bonus_b5_hybrid_fft.ipynb + full_project section, docs/bonus_b5_viva_notes.md.
+- Design: CifakeCNN with a 4-channel first conv (+1,152 weights); channel 4 = log(1+|fftshift(fft2(BT.601 grey/255))|) (= Stage 3 log_spectrum, grey via OpenCV lookup table), standardised per position with TRAIN mean/std stored in the model. Training = Stage 5B settings, seeds 0-2, same shuffle order. Decision rule fixed before the run (viva notes section 4).
+- Outputs: Drive weights/bonus_b5/ (hybrid_fft_seed0-2.pt, SHA256SUMS.txt); results/bonus_b5/ (b5_models.json, b5_cnn_history.csv, b5_val_robustness.csv, b5_summary.csv/.md, fig_b5_jpeg_curve.png).
+- Smoke OK. Real run (Hana, 2026-12-16, T4): hybrid seeds stopped at 10/9/10 epochs (best 5/4/5, ~11 s/epoch); spectrum stats from train (DC mean 6.13); parameters 155,777 -> 156,929. Sanity: 36 Core rows identical to val_robustness_cnn_seeds.csv. Weight SHA-256 in Drive weights/bonus_b5/SHA256SUMS.txt and results/bonus_b5/b5_models.json.
+- Result (results/bonus_b5/b5_findings.md): clean 93.85 +/- 0.19 -> 92.73 +/- 0.17 (worse, > seed std); Q50 drop 5.26 -> 5.23 (no change); resize/blur -7.5 to -10.8 points (AUC ~0.62 vs ~0.80). Hybrid overfits sooner. Verdict: this hybrid does not help.
+- BONUS B5 COMPLETE. Bonus window (B4 -> B3 -> B5) closed.
+
 ## Incidents
 - 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.
 - 2026-12-13: commit 3a86cfa ("Created using Colab", via File > Save a copy in GitHub) overwrote notebooks/full_project.ipynb with an older version without Stage 5A. Fixed by merging with our version kept (-s ours). Rule: generated notebooks change only through regenerated files + push, never via "Save a copy in GitHub".
