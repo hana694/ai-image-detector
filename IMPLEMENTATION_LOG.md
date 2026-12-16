@@ -183,6 +183,12 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Groups (results/errors_findings.md): texture supported for SVM (53.0% / 48.5% vs 25%) and CNN (40.1% / 43.9%), at chance for the baseline; fools_all 5-6x above independence; category: bird and ship hardest, frog/deer easiest for SVM and CNN, baseline flat 28-37%; colour NOT supported (0.75-1.16x). Degraded: low-pass attacks -> almost only FAKE->REAL, JPEG Q50 -> mostly REAL->FAKE (both learned detectors read high-frequency energy).
 - STAGE 8B COMPLETE.
 
+## Bonus B4 records — JPEG-augmented training (Hana; VALIDATION ONLY, never the test set)
+- Code: src/bonus/b4_jpeg_aug.py, tests/test_b4.py (8 -> 94 tests), notebooks/bonus_b4_jpeg_aug.ipynb + full_project section, docs/bonus_b4_viva_notes.md.
+- Design: CNN = Stage 5B settings + per-epoch random JPEG quality 50-100 per image (src/attacks.jpeg; same init seed and shuffle order as Core seeds 0-2); SVM = Stage 5A 20k subsample, one random-quality copy per image (seed 4044), frozen C=100 gamma=0.01. Early stopping on CLEAN val loss. Decision rule fixed before the run (viva notes section 7).
+- Outputs: Drive weights/bonus_b4/ (cnn_jpegaug_seed0-2.pt, svm_jpegaug.joblib, SHA256SUMS.txt); results/bonus_b4/ (b4_models.json, b4_cnn_history.csv, b4_val_robustness.csv, b4_summary.csv/.md, fig_b4_jpeg_curve.png). Core weights and 8A files untouched.
+- Run: (fill in after the run - smoke, sanity "48 Core rows identical", timings, commit)
+
 ## Incidents
 - 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.
 - 2026-12-13: commit 3a86cfa ("Created using Colab", via File > Save a copy in GitHub) overwrote notebooks/full_project.ipynb with an older version without Stage 5A. Fixed by merging with our version kept (-s ours). Rule: generated notebooks change only through regenerated files + push, never via "Save a copy in GitHub".
