@@ -41,5 +41,18 @@ For a rate k/n the Wilson interval stays inside [0, 1] and is reliable for small
 4. *Are these label errors?* — We cannot verify the generation source, so images that fool all models are reported as "fools all", not as label noise (`errors.md` §6).
 5. *Why is the CNN the reference seed and not all seeds?* — Grad-CAM exists for that seed only; seed-level accuracies are in Stage 8A.
 
-## 8. Our actual results
-(filled in after the run)
+## 8. Our actual results (run 2026-12-16; full text `results/errors_findings.md`)
+| | Baseline | SVM | CNN (ref.) |
+|---|---|---|---|
+| Clean errors (FAKE→REAL / REAL→FAKE) | 6,516 (3,457 / 3,059) | 2,115 (959 / 1,156) | 1,305 (813 / 492) |
+| Texture flag, FAKE→REAL / REAL→FAKE (25% by chance) | 26.3% / 23.3% | **53.0% / 48.5%** | **40.1% / 43.9%** |
+| Fools all three (share of errors vs independence) | 3.9% / 3.6% (0.8 / 0.6%) | 14.1% / 9.6% (2.8 / 1.5%) | 16.6% / 22.6% (3.3 / 3.5%) |
+| Colour flag (10% by chance) | 7.5% / 11.6% | 9.5% / 8.2% | 10.0% / 11.6% |
+
+- **Main message:** the SVM and the CNN both treat fine detail (high-frequency energy) as the sign of FAKE. Smooth fakes pass as real; highly textured reals are flagged. The baseline does not measure texture, so its errors do not follow this pattern.
+- **Same mechanism under attacks:** blur/resize remove detail → almost all errors become FAKE→REAL (SVM 9,372 of 9,438 at resize ×0.75); JPEG Q50 adds block artefacts → mostly REAL→FAKE (SVM 2,542 of 3,249; CNN 1,773 of 2,112).
+- **Categories:** bird and ship hardest (SVM 16.5 / 16.6%, CNN 11.3 / 10.2%), frog easiest (3.4 / 2.5%); baseline uniformly 28–37%.
+- **246 images fool all three models** — reported as hard images, not label noise (no generation records to check).
+- **Colour is not a cause** (at chance for every model) — we say so instead of keeping a weak group.
+
+Viva tip: the strongest single sentence of 8B is the error *direction* under attacks — it explains the robustness results of Stage 6/8A and the texture group with one mechanism.

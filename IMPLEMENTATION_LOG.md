@@ -177,8 +177,11 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 ## Stage 8B records — failure analysis (Hana; from the saved 8A files only)
 - Code: src/analysis/failures.py, tests/test_failures.py (3 -> 86 tests), notebooks/08b_failures.ipynb + full_project section, docs/stage8b_viva_notes.md.
 - Inputs: test_predictions.csv.gz, Drive results_8a/test_explain.npz + gradcam_test.npz (all hashes checked against TEST_SHA256SUMS.txt), train feature cache and the 20k training images as reference. No model run on test, no test feature computed.
-- 8B.0 category names (suffix -> CIFAR-10 class, assumption): (fill in: confirmed / corrected after looking at fig_category_check.png).
-- Results: (fill in: errors per model, groups with enrichment, worst categories, degraded summary).
+- 8B.0 category names: fig_category_check.png (8 training REAL images per suffix) checked 2026-12-16 - every row shows its class (none = airplane, (2) automobile ... (10) truck) -> mapping confirmed.
+- Incident: first run (b8f5fbb) crashed before writing results - train_reference passed root=None to dataset_base (tests always passed a root). Fixed (default DATA_ROOT), re-run 379869c.
+- Run (Hana, 2026-12-16, Colab): 8A hashes verified; training reference HF q25 FAKE 0.677, q75 REAL 0.747; saturation 5-95% REAL 0.078-0.556, FAKE 0.019-0.723. Clean errors: baseline 6,516 (3,457 FAKE->REAL / 3,059 REAL->FAKE), SVM 2,115 (959/1,156), CNN 1,305 (813/492); 246 images fool all three.
+- Groups (results/errors_findings.md): texture supported for SVM (53.0% / 48.5% vs 25%) and CNN (40.1% / 43.9%), at chance for the baseline; fools_all 5-6x above independence; category: bird and ship hardest, frog/deer easiest for SVM and CNN, baseline flat 28-37%; colour NOT supported (0.75-1.16x). Degraded: low-pass attacks -> almost only FAKE->REAL, JPEG Q50 -> mostly REAL->FAKE (both learned detectors read high-frequency energy).
+- STAGE 8B COMPLETE.
 
 ## Incidents
 - 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.
