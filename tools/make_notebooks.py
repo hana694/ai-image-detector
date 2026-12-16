@@ -342,6 +342,19 @@ p = B4_RESULTS / 'b4_findings.md'
 display(Markdown(p.read_text()) if p.exists() else Markdown('*b4_findings.md not written yet*'))""")
 
 
+block('b3')
+md("---\n## Bonus B3 — Cross-generator test (external data; the CIFAKE test set is not used)\n\n2,500 images from Tiny-GenImage (validation part, pinned revision): 500 real ImageNet photos + 250 each from ADM, BigGAN, GLIDE, Midjourney, SD 1.4, SD 1.5, VQDM, Wukong. Every image goes through the same steps into CIFAKE's format (centre crop, 32×32 area resize, JPEG Q75 4:2:0). The frozen Core models are scored per generator; the FFT radial profile of each generator is compared with the CIFAKE trace. The converted slice is kept in Drive `external/bonus_b3/`. CPU is fine (~10 min incl. a 1.7 GB download).")
+add("src/bonus/b3_cross_generator.py", [("main", "b3_main")])
+code("""# B3 run (re-running reuses the frozen slice in Drive, after checking its content hash)
+rows_b3, freq_b3 = b3_main()""")
+code("""# B3 result: THE per-generator table + figures (read from the saved files)
+display(Markdown((B3_RESULTS / 'b3_summary.md').read_text()))
+for f in ['fig_b3_detection', 'fig_b3_radial_d']:
+    display(Show(str(B3_RESULTS / f'{f}.png')))
+p = B3_RESULTS / 'b3_findings.md'
+display(Markdown(p.read_text()) if p.exists() else Markdown('*b3_findings.md not written yet*'))""")
+
+
 block('tests')
 md("---\n## Full test suite (the repository's tests/)")
 code("!python -m pytest tests -q", colab=True)
@@ -386,14 +399,22 @@ DEP_MODULES["b4"] = [("src/data.py", ()), ("src/split.py", [("main", "split_main
       ("src/models/classical.py", ()), ("src/models/train.py", [("main", "train_main")]),
       ("src/models/cnn.py", ()), ("src/train.py", [("main", "cnn_train_main")]), ("src/attacks.py", ()),
       ("src/eval/robustness.py", [("main", "robustness_main")])]
+DEP_MODULES["b3"] = [("src/data.py", ()), ("src/split.py", [("main", "split_main")]), ("src/preprocess.py", ()),
+      ("src/features/fft.py", ()), ("src/features/residual.py", [("FEATURE_NAMES", "RES_NAMES")]),
+      ("src/features/texture.py", [("FEATURE_NAMES", "GLCM_NAMES")]), ("src/features/build.py", ()),
+      ("src/eval/metrics.py", ()), ("src/models/common.py", ()), ("src/models/baseline.py", ()),
+      ("src/models/classical.py", ()), ("src/models/train.py", [("main", "train_main")]),
+      ("src/models/cnn.py", ()), ("src/train.py", [("main", "cnn_train_main")]),
+      ("src/analysis/frequency.py", [("main", "frequency_main")])]
 TITLES = {"s1": "01 — Stage 1: Data acquisition and verification", "s2": "02 — Stage 2: Splits and pre-registration",
           "s3": "03 — Stage 3: Preprocessing and feature extraction", "s4": "04 — Stage 4: Frequency analysis",
           "s5": "05 — Stage 5A: Baseline and classical detector",
           "s6": "06 — Stage 6: Robustness engine",
           "s5b": "05b — Stage 5B: Reproduce the CIFAKE CNN", "s7": "07 — Stage 7: Grad-CAM explainability",
           "s8a": "08a — Stage 8A: Code freeze and the single test run",
-          "s8b": "08b — Stage 8B: Failure analysis", "b4": "B4 — Bonus B4: JPEG-augmented training (validation only)"}
-FILES = {"s1": "01_data.ipynb", "s2": "02_splits.ipynb", "s3": "03_features.ipynb", "s4": "04_frequency.ipynb", "s5": "05_models.ipynb", "s6": "06_robustness.ipynb", "s5b": "05b_cnn.ipynb", "s7": "07_gradcam.ipynb", "s8a": "08a_test_run.ipynb", "s8b": "08b_failures.ipynb", "b4": "bonus_b4_jpeg_aug.ipynb"}
+          "s8b": "08b — Stage 8B: Failure analysis", "b4": "B4 — Bonus B4: JPEG-augmented training (validation only)",
+          "b3": "B3 — Bonus B3: Cross-generator test (external data)"}
+FILES = {"s1": "01_data.ipynb", "s2": "02_splits.ipynb", "s3": "03_features.ipynb", "s4": "04_frequency.ipynb", "s5": "05_models.ipynb", "s6": "06_robustness.ipynb", "s5b": "05b_cnn.ipynb", "s7": "07_gradcam.ipynb", "s8a": "08a_test_run.ipynb", "s8b": "08b_failures.ipynb", "b4": "bonus_b4_jpeg_aug.ipynb", "b3": "bonus_b3_cross_generator.ipynb"}
 RULE = "**Test-set rule:** before Stage 8A test images are only counted and listed, never opened; no test features exist."
 NOTE = ("All code is written out in this notebook (generated from the repository's `src/` files, so it is identical to them). "
         "Changes needed to fit modules into one notebook: `from src...` imports removed, `if __name__ == \"__main__\"` blocks replaced by explicit run cells, "
@@ -408,12 +429,12 @@ def dep_cells(stage):
                 out.append((kind, s) if kind == "markdown" else (kind, s, False))
     return out
 
-for st in ["s1", "s2", "s3", "s4", "s5", "s6", "s5b", "s7", "s8a", "s8b", "b4"]:
+for st in ["s1", "s2", "s3", "s4", "s5", "s6", "s5b", "s7", "s8a", "s8b", "b4", "b3"]:
     cells = [("markdown", f"# {TITLES[st]}\n\nCIFAKE real vs AI-generated image detection (DIP course project).\n\n{NOTE}\n\n{RULE}")]
     cells += BLOCKS["setup"] + dep_cells(st) + BLOCKS[st]
     (OUT_DIR / FILES[st]).write_text(json.dumps(nb(cells), indent=1))
 full = [("markdown", "# Real vs AI-generated image detection on CIFAKE — full project code\n\nDIP course project (Hana, Habiba). Reproduces Bird & Lotfi (IEEE Access 2024) and extends it with frequency features and a JPEG-robustness test.\n\n"
-         "**This notebook contains every line of the project code**, stage by stage (so far: Setup, 1, 2, 3, 4, 5A, 5B, 6 incl. 6.6, 7, 8A, 8B, Bonus B4; 5B comes before 6 because the robustness runner uses the CNN), each followed by the cells that run it.\n\n" + NOTE + "\n\n" + RULE)]
-full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s5b"] + BLOCKS["s6"] + BLOCKS["s7"] + BLOCKS["s8a"] + BLOCKS["s8b"] + BLOCKS["b4"] + BLOCKS["tests"]
+         "**This notebook contains every line of the project code**, stage by stage (so far: Setup, 1, 2, 3, 4, 5A, 5B, 6 incl. 6.6, 7, 8A, 8B, Bonus B4, Bonus B3; 5B comes before 6 because the robustness runner uses the CNN), each followed by the cells that run it.\n\n" + NOTE + "\n\n" + RULE)]
+full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s5b"] + BLOCKS["s6"] + BLOCKS["s7"] + BLOCKS["s8a"] + BLOCKS["s8b"] + BLOCKS["b4"] + BLOCKS["b3"] + BLOCKS["tests"]
 (OUT_DIR / "full_project.ipynb").write_text(json.dumps(nb(full), indent=1))
 print({k: len(v) for k, v in BLOCKS.items()})
