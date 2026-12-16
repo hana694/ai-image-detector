@@ -59,4 +59,13 @@ Efficiency detail: both SVMs use the same 23 features, so `FeatureMemo` computes
 - *Why is Q100 in the plot?* It is the "re-encode without real loss" control. It should sit on top of clean for every model.
 
 ## 8. Our actual results
-*(Filled in after the run: Core vs B4 accuracy at each quality, Q50 drop, clean cost, side effects, verdict per the rule in section 7.)*
+Run 2026-12-16 on a T4, validation only. Code and results were pushed in 5751a56; the full text is in `results/bonus_b4/b4_findings.md`. Sanity check: all 48 Core rows were identical to the stored Stage 6 / 6.6 rows.
+- **Training:** the B4 CNN seeds stopped early after 12, 11 and 12 epochs, with best epochs 7, 6 and 7 (about 35 s per epoch). The B4 SVM needed 51 s for features and 89 s for the fit.
+- **CNN:** clean 93.85 → 93.21; Q50 88.58 ± 0.93 → **92.10 ± 0.19**; drop 5.26 → **1.11**. Every seed improves at Q50 (+2.81 / +4.47 / +3.28). **Verdict: improves**, since the change is about 4 times the seed std.
+- **SVM:** clean 89.67 → 89.24; Q50 83.84 → **86.91**; drop 5.83 → **2.33**. **Verdict: improves**, from one model.
+- **Mechanism:** at Q50 the Core models made mostly false alarms (REAL called FAKE): the CNN about 986 false positives vs 156 misses, the SVM 1,262 vs 354. B4 cuts the false positives to about 413 (CNN) and 811 (SVM), so it learned that JPEG artefacts are not a sign of generation.
+- **Side effect:**
+  - The B4 CNN is also better under resize (+4.7 to +5.5) and blur (+3.8 to +5.3), with every seed improving but by very different amounts (+0.6 to +9.0). It is still 20–26 points below clean.
+  - The SVM barely changes under these attacks, because its fixed features cannot change what they measure.
+- **One-line answer for the viva:** "Training on JPEG copies cut the CNN's Q50 drop from 5.3 to 1.1 points, and the SVM's from 5.8 to 2.3, on validation. It cost about half a point of clean accuracy, and it worked mainly by stopping false alarms on compressed real photos."
+- **What it does not show:** robustness to other encoders, and any test-set number. Stage 8A stays the only test result.
