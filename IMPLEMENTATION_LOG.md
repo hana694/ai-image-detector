@@ -174,6 +174,12 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Other test findings: same failure pattern as validation - resize/blur push the SVM to chance (50.7-52.8%) and the CNN to 63-67% (blur 0.5: 77.3%); noise barely affects SVM/CNN but hurts the baseline (59.6% at sigma 5); JPEG >= Q75 changes nothing (files are already Q75). The CNN is the most accurate model under every condition.
 - After 8A: tools/check_handoff2.py's "no test-set result exists yet" check fails by design (it was a pre-8A check).
 
+## Stage 8B records — failure analysis (Hana; from the saved 8A files only)
+- Code: src/analysis/failures.py, tests/test_failures.py (3 -> 86 tests), notebooks/08b_failures.ipynb + full_project section, docs/stage8b_viva_notes.md.
+- Inputs: test_predictions.csv.gz, Drive results_8a/test_explain.npz + gradcam_test.npz (all hashes checked against TEST_SHA256SUMS.txt), train feature cache and the 20k training images as reference. No model run on test, no test feature computed.
+- 8B.0 category names (suffix -> CIFAR-10 class, assumption): (fill in: confirmed / corrected after looking at fig_category_check.png).
+- Results: (fill in: errors per model, groups with enrichment, worst categories, degraded summary).
+
 ## Incidents
 - 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.
 - 2026-12-13: commit 3a86cfa ("Created using Colab", via File > Save a copy in GitHub) overwrote notebooks/full_project.ipynb with an older version without Stage 5A. Fixed by merging with our version kept (-s ours). Rule: generated notebooks change only through regenerated files + push, never via "Save a copy in GitHub".
