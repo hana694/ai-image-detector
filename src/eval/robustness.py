@@ -65,8 +65,10 @@ def check_detector_output(det, p: np.ndarray, n: int) -> np.ndarray:
 
 
 def run_robustness(detectors, images: np.ndarray, labels: np.ndarray, attacks=None,
-                   split: str = "val", allow_test: bool = False, log=print):
-    """Score every detector on every degraded copy of `images`. Returns result rows."""
+                   split: str = "val", allow_test: bool = False, log=print, on_scores=None):
+    """Score every detector on every degraded copy of `images`. Returns result rows.
+    on_scores(model_name, attack, p, degraded): optional callback with every per-image P(fake) and
+    the degraded pixels it was computed from (Stage 8A keeps them as per-image predictions)."""
     if split == "test" and not allow_test:
         raise PermissionError("Robustness on the test set runs only inside Stage 8A (allow_test=True).")
     attacks = all_attacks() if attacks is None else attacks
@@ -82,6 +84,8 @@ def run_robustness(detectors, images: np.ndarray, labels: np.ndarray, attacks=No
         quality, quality_y = psnr(images, degraded), psnr(images, degraded, luma=True)
         for det in detectors:
             p = check_detector_output(det, det.predict_proba(degraded), len(labels))
+            if on_scores is not None:
+                on_scores(det.name, atk, p, degraded)
             m = compute_metrics(labels, p)
             if atk.family == "clean":
                 clean_acc[det.name] = m["accuracy"]
