@@ -7,8 +7,10 @@ after the second conv, 128 maps of 13x13 - `CifakeCNN.gradcam_layer`):
   2. backward pass from the class score; a tensor hook stores dScore/dA_k
   3. weight of map k  alpha_k = mean over the 13x13 positions of dScore/dA_k
      (global average pooling of the gradient = "how much does this map matter for the class")
-  4. CAM = ReLU( sum_k alpha_k * A_k )  -> 13x13, upsampled (bilinear) to 32x32,
-     divided by its maximum so each map lies in [0, 1]
+  4. CAM = ReLU( sum_k alpha_k * A_k )  -> 13x13, upsampled to 32x32 with each cell placed at
+     the centre of its receptive field (src/explain/geometry.py: cell j -> pixel 2j + 3.5, linear
+     in between, nearest cell outside 3.5..27.5), divided by its maximum so each map lies in [0, 1].
+     P3-1 fix: plain bilinear resizing (F.interpolate) stretched the map ~3 px outward per side.
 The ReLU keeps only regions that push the score UP for the chosen class.
 
 Class score = the LOGIT, not the probability (7.1): the network has one output z = logit of
@@ -21,7 +23,8 @@ class, over all 10,000 validation images.
 
 RESOLUTION LIMIT: the last conv map is 13x13, so one CAM cell covers about 2.5 x 2.5 input
 pixels and overlaps its neighbours (receptive field 8x8). Details finer than that cannot be
-located; the upsampling only smooths, it adds no detail.
+located; the upsampling only smooths, it adds no detail. Pixels 0-3 and 28-31 lie outside every
+cell centre and simply repeat the nearest cell.
 
 Writes (validation only):
   results/fig_gradcam.png        7.2 16 correct REAL, 16 correct FAKE, 16 misclassified, image + overlay
@@ -38,6 +41,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from src.explain.geometry import cell_centres, resize_matrix
 from src.eval.metrics import write_rows
 from src.models.cnn import CifakeCNN, check_images, load_cnn_detector, to_input
 from src.models.common import load_images
@@ -59,6 +63,10 @@ class GradCAM:
         self.device = next(model.parameters()).device
         self._acts = None
         self._grads = None
+        cfg = getattr(model, "config", {"conv_filters": [128, 128], "in_size": 32})
+        # (32, 13) receptive-field-aligned resize matrix (see src/explain/geometry.py)
+        self._resize = torch.from_numpy(resize_matrix(cell_centres(len(cfg["conv_filters"]), cfg["in_size"]),
+                                                      cfg["in_size"])).float().to(self.device)
 
     def _forward_hook(self, module, inputs, output):
         self._acts = output                                         # (N, 128, 13, 13)
@@ -95,9 +103,9 @@ class GradCAM:
                 A, G = self._acts.detach(), self._grads.detach()
                 alpha = G.mean(dim=(2, 3), keepdim=True)            # (n, 128, 1, 1)
                 cam = F.relu((alpha * A).sum(dim=1, keepdim=True))  # (n, 1, 13, 13)
-                if upsample:
-                    cam = F.interpolate(cam, size=images.shape[1:3], mode="bilinear", align_corners=False)
-                cam = cam[:, 0]
+                cam = cam[:, 0]                                     # (n, 13, 13)
+                if upsample:                                        # each cell at its receptive-field centre
+                    cam = torch.einsum("xi,nij,yj->nxy", self._resize, cam, self._resize)
                 peak = cam.flatten(1).max(dim=1).values.clamp_min(1e-12)[:, None, None]
                 cams.append((cam / peak).cpu().numpy())
                 logits.append(z.detach().cpu().numpy())

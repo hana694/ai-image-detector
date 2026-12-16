@@ -357,33 +357,33 @@
 | `cnn@nseeds` | 3 | cnn_models.json |
 | `gc@allreal@n` | 5,000 | gradcam_stats.csv (all_real) |
 | `gc@allreal@pfake` | 0.075 | gradcam_stats.csv (all_real) |
-| `gc@allreal@centre` | 0.257 | gradcam_stats.csv (all_real) |
-| `gc@allreal@centrepred` | 0.256 | gradcam_stats.csv (all_real) |
+| `gc@allreal@centre` | 0.256 | gradcam_stats.csv (all_real) |
+| `gc@allreal@centrepred` | 0.257 | gradcam_stats.csv (all_real) |
 | `gc@allreal@empty` | 0 | gradcam_stats.csv (all_real) |
 | `gc@allfake@n` | 5,000 | gradcam_stats.csv (all_fake) |
 | `gc@allfake@pfake` | 0.904 | gradcam_stats.csv (all_fake) |
-| `gc@allfake@centre` | 0.271 | gradcam_stats.csv (all_fake) |
-| `gc@allfake@centrepred` | 0.274 | gradcam_stats.csv (all_fake) |
+| `gc@allfake@centre` | 0.304 | gradcam_stats.csv (all_fake) |
+| `gc@allfake@centrepred` | 0.306 | gradcam_stats.csv (all_fake) |
 | `gc@allfake@empty` | 0 | gradcam_stats.csv (all_fake) |
 | `gc@correctreal@n` | 4,748 | gradcam_stats.csv (correct_real) |
 | `gc@correctreal@pfake` | 0.038 | gradcam_stats.csv (correct_real) |
-| `gc@correctreal@centre` | 0.256 | gradcam_stats.csv (correct_real) |
-| `gc@correctreal@centrepred` | 0.256 | gradcam_stats.csv (correct_real) |
+| `gc@correctreal@centre` | 0.255 | gradcam_stats.csv (correct_real) |
+| `gc@correctreal@centrepred` | 0.255 | gradcam_stats.csv (correct_real) |
 | `gc@correctreal@empty` | 0 | gradcam_stats.csv (correct_real) |
 | `gc@correctfake@n` | 4,646 | gradcam_stats.csv (correct_fake) |
 | `gc@correctfake@pfake` | 0.954 | gradcam_stats.csv (correct_fake) |
-| `gc@correctfake@centre` | 0.274 | gradcam_stats.csv (correct_fake) |
-| `gc@correctfake@centrepred` | 0.274 | gradcam_stats.csv (correct_fake) |
+| `gc@correctfake@centre` | 0.308 | gradcam_stats.csv (correct_fake) |
+| `gc@correctfake@centrepred` | 0.308 | gradcam_stats.csv (correct_fake) |
 | `gc@correctfake@empty` | 0 | gradcam_stats.csv (correct_fake) |
 | `gc@realcalledfake@n` | 252 | gradcam_stats.csv (real_called_fake) |
 | `gc@realcalledfake@pfake` | 0.770 | gradcam_stats.csv (real_called_fake) |
-| `gc@realcalledfake@centre` | 0.271 | gradcam_stats.csv (real_called_fake) |
-| `gc@realcalledfake@centrepred` | 0.258 | gradcam_stats.csv (real_called_fake) |
+| `gc@realcalledfake@centre` | 0.276 | gradcam_stats.csv (real_called_fake) |
+| `gc@realcalledfake@centrepred` | 0.295 | gradcam_stats.csv (real_called_fake) |
 | `gc@realcalledfake@empty` | 0 | gradcam_stats.csv (real_called_fake) |
 | `gc@fakecalledreal@n` | 354 | gradcam_stats.csv (fake_called_real) |
 | `gc@fakecalledreal@pfake` | 0.239 | gradcam_stats.csv (fake_called_real) |
-| `gc@fakecalledreal@centre` | 0.230 | gradcam_stats.csv (fake_called_real) |
-| `gc@fakecalledreal@centrepred` | 0.279 | gradcam_stats.csv (fake_called_real) |
+| `gc@fakecalledreal@centre` | 0.254 | gradcam_stats.csv (fake_called_real) |
+| `gc@fakecalledreal@centrepred` | 0.287 | gradcam_stats.csv (fake_called_real) |
 | `gc@fakecalledreal@empty` | 0 | gradcam_stats.csv (fake_called_real) |
 | `robseed@s0@clean@acc` | 93.94 | val_robustness_cnn_seeds.csv (cnn_seed0, clean) |
 | `robseed@s0@clean@drop` | 0.00 | val_robustness_cnn_seeds.csv (cnn_seed0, clean) |

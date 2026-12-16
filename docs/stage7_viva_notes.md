@@ -14,7 +14,7 @@
 2. **Backward pass from the class score.** A *tensor hook* stores the gradient ∂score/∂A_k, i.e. how much the score would change if each position of each map grew a little.
 3. **Channel weights.** α_k = the mean of that gradient over the 13×13 positions (global average pooling). α_k says how important map k is for the class.
 4. **Weighted sum + ReLU.** CAM = ReLU(Σ_k α_k A_k), a 13×13 map. The ReLU keeps only regions that *increase* the class score.
-5. **Upsample and normalise.** Bilinear upsampling to 32×32 to lay it over the image; divided by its maximum so every map lies in [0, 1].
+5. **Upsample and normalise.** Each 13×13 cell is put back over the pixels it looks at (`src/explain/geometry.py`, P3-1 fix): cell j sees pixels 2j … 2j+7, centre 2j + 3.5, so centres run 3.5 … 27.5; pixels in between are linearly interpolated, pixels 0–3 and 28–31 take the nearest cell. Then divided by the maximum so every map lies in [0, 1].
 
 **Hooks** are functions PyTorch calls automatically during the forward/backward pass; they let us read internal activations and gradients without changing the network. We remove the hook after every call (`try/finally`), so the model is left exactly as it was (tested).
 
@@ -35,20 +35,20 @@ The last conv map is **13×13** for a 32×32 input (32 → 30 → 15 → 13). On
 ## 7. Centre share (a number for the paper's claim)
 The paper says the model "focuses on small visual imperfections in the background" and that for several classes "the object within the image has little to no class activation". CIFAR-10 objects are usually centred, so we measure the share of each map's mass in the central 16×16 (25% of the area): 0.25 = spread evenly, more = centre/object, less = border/background. This is a coarse proxy (we have no object masks) and is stated as such.
 
-## 8. Our actual results (run on 2026-12-13, Colab T4, reference CNN seed 0, 10,000 validation images)
+## 8. Our actual results (re-run on 2026-12-16 after the P3-1 alignment fix, Colab, reference CNN seed 0, 10,000 validation images; first run 2026-12-13)
 | Group | n | mean P(fake) | centre share (true class) | centre share (predicted class) |
 |---|---|---|---|---|
-| all REAL | 5,000 | 0.075 | 0.257 | 0.256 |
-| all FAKE | 5,000 | 0.904 | 0.271 | 0.274 |
-| correct REAL | 4,748 | 0.038 | 0.256 | 0.256 |
-| correct FAKE | 4,646 | 0.954 | 0.274 | 0.274 |
-| REAL called FAKE | 252 | 0.770 | 0.271 | 0.258 |
-| FAKE called REAL | 354 | 0.239 | 0.230 | 0.279 |
+| all REAL | 5,000 | 0.075 | 0.256 | 0.257 |
+| all FAKE | 5,000 | 0.904 | 0.304 | 0.306 |
+| correct REAL | 4,748 | 0.038 | 0.255 | 0.255 |
+| correct FAKE | 4,646 | 0.954 | 0.308 | 0.308 |
+| REAL called FAKE | 252 | 0.770 | 0.276 | 0.295 |
+| FAKE called REAL | 354 | 0.239 | 0.254 | 0.287 |
 
 - Model check: accuracy 0.9394 on these images = `cnn_reference` in `val_results.csv` (same checkpoint, same path).
 - **Single maps are sparse and local** (a few 1-3 cell hot spots), often on edges and high-contrast boundaries, sometimes on the object, sometimes beside it.
 - **REAL evidence is diffuse** (mean map 0.18-0.22, strongest along the top border, peak at the top-left cell); **FAKE evidence is concentrated** (mean 0.09-0.14) and avoids the outer border; FAKE - REAL is negative everywhere, most at the border.
-- **Centre share** 0.256 (REAL) vs 0.274 (FAKE): FAKE evidence is slightly more central, not shifted to the background.
+- **Centre share** 0.256 (REAL) vs 0.304 (FAKE): FAKE evidence is more central, not shifted to the background. Before the alignment fix FAKE was 0.274: the stretched overlay had moved evidence ~3 px outward, which mainly hid how central the FAKE evidence is. The 13×13 statistics (peak cell, row/column means) did not change, because the fix only affects the 32×32 resize.
 - **Against the paper:** agrees that real-image evidence uses most of the image and fake-image evidence sits in select regions; only partly supports "imperfections in the background" (we have no object masks; centre share is a coarse proxy). Full text: `results/gradcam_findings.md`.
 - No true-class map is empty, even for misclassified images.
 
@@ -64,3 +64,4 @@ Viva tip: if asked "does the network look at the background?" — answer with th
 7. *How do you know your hand-written version is correct?* — `test_matches_direct_autograd` recomputes it with `torch.autograd.grad` and matches to 1e-5; hooks are removed after use.
 8. *Does Grad-CAM prove what the network "looks at"?* — No: it shows correlation with the class score at a coarse resolution; it is a diagnostic, not a proof. We say so in the findings.
 9. *Why validation images and not test?* — Test is untouched until Stage 8A; Grad-CAM on test happens there (Hana's 8A outputs).
+10. *Why not just `F.interpolate(..., mode="bilinear")`?* — It spreads the 13 cells evenly over 32 pixels (cell 0 at pixel ≈ 0.7, cell 12 at ≈ 30.3), but their receptive fields are centred at 3.5 … 27.5, so the overlay would be stretched ~3 px outward per side (~10% of the image) and border evidence would look more "on the border" than it is. Found in Hana's P3-1 review; fixed before 8A. How the centre is found: follow (start, jump) through the layers: a valid 3×3 conv adds 1·jump to start, a 2×2 pool adds 0.5·jump and doubles jump → conv1 (1, 1), pool1 (1.5, 2), conv2 (3.5, 2). Tested in `tests/test_gradcam_geometry.py`.

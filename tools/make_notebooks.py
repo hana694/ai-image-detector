@@ -270,6 +270,7 @@ display(Show(str(RESULTS / 'fig_cnn_training.png')))""")
 
 block('s7')
 md("---\n## Stage 7 — Grad-CAM on the reference CNN (validation only)\n\nHand-written Grad-CAM with hooks on the last conv layer (13x13x128), gradients of the class LOGIT. Uses the reference checkpoint (seed 0, D10).")
+add("src/explain/geometry.py", ())
 add("src/explain/gradcam.py", [("main", "gradcam_main")])
 code("""# 7.2-7.3 run: grid of 16/16/16 validation images, mean map per class, statistics (about 1 min on a T4)
 gradcam_main(Path(SHARED) / 'weights', RESULTS)

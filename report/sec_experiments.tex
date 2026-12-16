@@ -79,7 +79,7 @@ pixels can solve.
 \paragraph{Classical DIP detector.} An RBF-kernel SVM on 23 hand-crafted
 features computed from the grayscale image: a 16-ring radial FFT profile,
 three statistics of the noise residual (mean, variance, kurtosis) and four
-GLCM texture measures (contrast, homogeneity, energy, correlation). Features
+GLCM texture measures~\cite{haralick1973textural} (contrast, homogeneity, energy, correlation). Features
 are standardised with statistics from the training data only. Because kernel
 SVM training scales at least quadratically with the number of samples, the
 SVM is trained on a fixed, class-balanced subsample of \RN{trainsub@size}
@@ -90,7 +90,7 @@ and \RN{grid@svm@accmax}\% validation accuracy, and the best was
 $C=\RN{svm@C}$, $\gamma=\RN{svm@gamma}$. This value lies at the edge of the
 grid, but the best settings differ by less than half a point (about one
 standard error), so we did not extend the search. The final SVM outputs
-probabilities through Platt scaling.
+probabilities through Platt scaling~\cite{platt2000probabilistic}.
 
 \begin{table}[t]
   \centering
@@ -118,7 +118,8 @@ while the baseline partly memorises pixel positions (\RN{trainsub@base@acc}\%
 on its training images); its validation accuracy hardly changes with $C$
 (\RN{grid@base@accmin}--\RN{grid@base@accmax}\%), so the limit is the linear
 model on pixels, not the regularisation. For reference, the original paper
-reports 92.98\% test accuracy for its best CNN~\cite{bird2024cifake}; our SVM
+reports 92.98\% accuracy for its best CNN~\cite{bird2024cifake} (its tables
+are labelled validation, but it describes only a train/test split); our SVM
 number is a validation number and is compared on the test set in
 Section~\ref{sec:test}.
 
@@ -283,8 +284,11 @@ accurate than the CNN as JPEG quality drops from 95 to 50. The prediction
 (\texttt{HYPOTHESIS.md}) is that the SVM loses accuracy faster; it is
 falsified if the SVM's drop from clean to quality~50 is smaller than or equal
 to the CNN's. On validation the SVM's drop is
-\RN{rob@svm@jpeg_q50@drop} points; the CNN's drop (Stage~6.6) is
-\RN{rob@cnn@jpeg_q50@drop} points. On the test set: SVM
+\RN{rob@svm@jpeg_q50@drop} points; the CNN's drop (Stage~6.6, mean $\pm$ std over 3 seeds, the quantity used by
+the pre-registered rule) is \RN{robseed@mean@jpeg_q50@drop} $\pm$
+\RN{robseed@std@jpeg_q50@drop} points (reference seed alone:
+\RN{rob@cnn@jpeg_q50@drop}). The margin is smaller than the CNN seed spread,
+so the validation evidence is weak. On the test set: SVM
 \RN{test@rob@svm@jpeg_q50@drop}, CNN \RN{test@rob@cnn@jpeg_q50@drop} points.
 [Verdict: supported / falsified - write after 8A.]
 

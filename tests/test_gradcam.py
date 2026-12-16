@@ -85,3 +85,15 @@ def test_select_groups():
     assert len(mis) == 7 and np.all(labels[mis] != pred[mis])   # only 3 fake->real exist: 4 + 3
     again = select_groups(labels, pred, n=8)
     assert all(np.array_equal(g[k], again[k]) for k in g)       # fixed seed -> same images
+
+
+def test_upsampled_map_uses_receptive_field_geometry():
+    """P3-1 fix: the 32x32 map = the 13x13 map resized with cells at pixel 2j + 3.5 (not plain bilinear)."""
+    from src.explain.geometry import cell_centres, resize_matrix, upsample
+    cam = GradCAM(model(5))
+    imgs = images(3, seed=6)
+    native, _ = cam.maps(imgs, target="fake", upsample=False)
+    full, _ = cam.maps(imgs, target="fake", upsample=True)
+    ref = upsample(native, resize_matrix(cell_centres(2, 32), 32))
+    peak = ref.max(axis=(1, 2), keepdims=True)
+    np.testing.assert_allclose(full, ref / np.maximum(peak, 1e-12), atol=1e-5)

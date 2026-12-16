@@ -13,7 +13,7 @@ from src.features.build import FEATURE_NAMES
 from src.models.baseline import BaselineDetector, make_baseline, pixels_to_vectors
 from src.models.classical import (FEATURE_GROUPS, SVMDetector, images_to_features, make_svm,
                                   tune_svm)
-from src.models.common import load_model, save_model, stratified_subsample, update_sha256sums
+from src.models.common import load_images, load_model, save_model, stratified_subsample, update_sha256sums
 
 
 def test_metrics_hand_computed():
@@ -117,3 +117,15 @@ def test_sha256sums_keeps_other_files(tmp_path):
     update_sha256sums(tmp_path, {"svm_rbf.joblib": "new", "baseline_logreg.joblib": "def"})
     lines = (tmp_path / "SHA256SUMS.txt").read_text().splitlines()
     assert lines == ["def  baseline_logreg.joblib", "abc  cnn_seed0.pt", "new  svm_rbf.joblib"]
+
+
+def test_load_images_refuses_test_folder(tmp_path):
+    from PIL import Image
+    for split in ("train", "test"):
+        d = tmp_path / split / "REAL"
+        d.mkdir(parents=True)
+        Image.fromarray(np.zeros((32, 32, 3), np.uint8)).save(d / "0.jpg")
+    assert load_images([(tmp_path / "train" / "REAL" / "0.jpg", 0)]).shape == (1, 32, 32, 3)
+    with pytest.raises(PermissionError):
+        load_images([(tmp_path / "test" / "REAL" / "0.jpg", 0)])
+    assert load_images([(tmp_path / "test" / "REAL" / "0.jpg", 0)], allow_test=True).shape == (1, 32, 32, 3)

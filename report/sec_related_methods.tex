@@ -211,8 +211,13 @@ $13\times13$), the last layer that still has a spatial layout. The network
 has one output $z$ (the logit before the sigmoid), so the score for FAKE is
 $y=z$ and the score for REAL is $y=-z$. We take the gradient of the logit
 rather than of the probability because the sigmoid flattens the gradient for
-confident predictions. Each $13\times13$ map is enlarged to $32\times32$ by
-bilinear interpolation and divided by its maximum.
+confident predictions. Each $13\times13$ map is enlarged to $32\times32$ with every cell placed
+at the centre of its receptive field: cell $j$ sees input pixels $2j$ to
+$2j+7$, so its centre is pixel $2j+3.5$; pixels in between are linearly
+interpolated and pixels outside the first and last centre take the nearest
+cell. Plain bilinear resizing would spread the 13 cells over all 32 pixels
+and stretch the map by about 3 pixels on each side. The map is then divided
+by its maximum.
 
 \paragraph{What we analyse.} We apply Grad-CAM to the reference CNN on
 validation images only. A grid of 16 correctly classified real images,
@@ -236,7 +241,7 @@ and \RN{gc@allfake@centre} for generated images. This agrees with the paper's
 contrast between diffuse evidence for real images and concentrated evidence
 for generated ones, but it does not support the stronger claim that the
 evidence for generated images lies mainly in the background: on average it is
-slightly \emph{more} central than for real images. For the
+\emph{more} central than for real images. For the
 \RN{gc@realcalledfake@n} real images classified as generated and the
 \RN{gc@fakecalledreal@n} generated images classified as real, the map for
 the true class is never empty (\RN{gc@realcalledfake@empty} and

@@ -37,8 +37,15 @@ def stratified_subsample(y: np.ndarray, n: int = SUBSAMPLE_N, seed: int = SUBSAM
     return np.sort(np.concatenate(parts))
 
 
-def load_images(items: List[Tuple[Path, int]], log_every: int = 10_000) -> np.ndarray:
-    """uint8 array (N, 32, 32, 3) for a list of (path, label) from a train/val split."""
+def load_images(items: List[Tuple[Path, int]], log_every: int = 10_000, allow_test: bool = False) -> np.ndarray:
+    """uint8 array (N, 32, 32, 3) for a list of (path, label) from a train/val split.
+    TEST RULE: refuses any file inside the dataset's test/ folder unless allow_test=True
+    (only the single Stage 8A run passes it), like src/data.py does for its own loaders."""
+    if not allow_test:
+        test_files = [p for p, _ in items if Path(p).parent.parent.name == "test"]   # <base>/test/<CLASS>/<file>
+        if test_files:
+            raise PermissionError(f"{len(test_files)} test images requested; test pixels may only be opened "
+                                  "in Stage 8A (allow_test=True).")
     out = np.empty((len(items), 32, 32, 3), dtype=np.uint8)
     for i, (path, _) in enumerate(items):
         out[i] = load_image(path)
