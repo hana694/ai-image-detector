@@ -54,5 +54,21 @@ Falsified if SVM drop (clean → Q50) ≤ CNN drop (mean of 3 seeds). `tables.md
 6. *Could GPU vs CPU change the result?* — The CNN can differ in the last float digits; the run records the device, and the predictions file is the reference from now on.
 7. *Why test − validation per model in Table 1?* — Validation was used for choices (C/γ, early stopping, median seed), so it is slightly optimistic; the gap shows by how much.
 
-## 8. Our actual results
-(filled in after the official run: commit, device, clean test accuracy per model, D9 check, Q50 drops, verdict, bootstrap interval)
+## 8. Our actual results (official run 2026-12-16, commit bb0c2e8, Colab Tesla T4, 13.2 min, 20,000 test images)
+| Model | Clean test acc. | Validation acc. | Test − val. | JPEG Q50 acc. | Drop clean→Q50 |
+|---|---|---|---|---|---|
+| Baseline (pixels) | 67.42 | 67.25 | +0.17 | 65.43 | 1.99 |
+| SVM (DIP features) | 89.42 | 89.67 | −0.25 | 83.76 | 5.67 |
+| CNN mean ± std (3 seeds) | 93.47 ± 0.06 | 93.85 | −0.38 | 88.41 ± 1.04 | 5.06 ± 1.06 |
+
+(Drops are exact values from the per-image predictions; `tables.md` Table 4 shows 5.66 / 5.06 ± 1.07 because it subtracts 4-decimal accuracies. Same verdict.)
+
+- **Smoke test first:** the identical code on validation reproduced every recorded validation number (6 checks OK).
+- **Reproduction (D9):** CNN 93.47 ± 0.06% vs the paper's 92.98% → +0.49 points → reproduced.
+- **Validation was not over-used:** every model is within 0.5 points of its validation accuracy.
+- **Hypothesis:** SVM drops 5.67, CNN 5.06 ± 1.06 (seeds 4.03 / 6.16 / 4.98) → by the pre-registered rule the prediction is **supported**. Honest size: the margin is 0.6 points; the image bootstrap interval [+0.06, +1.13] just excludes 0, but the margin is smaller than the seed std and one seed drops more than the SVM. Say: "the SVM loses slightly more under strong JPEG; the difference is small and within seed variation".
+- **Research question:** No — the SVM never stays more accurate; the CNN is 3.9–4.7 points ahead at every JPEG quality.
+- **Other degradations:** resize and blur push the SVM to chance (≈ 50.7–52.8%) and the CNN to 63–67% (77% at blur 0.5); noise barely affects SVM and CNN but hurts the pixel baseline (59.6% at σ = 5). JPEG ≥ Q75 changes nothing because the files already are Q75.
+- **Files for later stages:** Grad-CAM for 1,337 test images (all 1,305 reference-CNN errors + 32 correct), explanation bundle for 8,211 images misclassified by at least one model.
+
+Viva tip: lead with the pre-registered rule and its verdict, then immediately give the size and the seed caveat — examiners trust a small honest effect more than a big claim.
