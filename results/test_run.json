@@ -1,0 +1,45 @@
+{
+ "stage": "8A",
+ "split": "test",
+ "official": true,
+ "commit": "bb0c2e861111b28986a3f8e5d528a0ad46357229",
+ "started_utc": "2026-12-16T16:32:56+00:00",
+ "device": "Tesla T4",
+ "python": "3.13.18",
+ "torch": "2.14.1+cu130",
+ "numpy": "2.4.6",
+ "n_images": 20000,
+ "n_real": 10000,
+ "n_fake": 10000,
+ "idx_file": "data/splits/test.idx",
+ "idx_sha256": "e98e00e5a7219bd7a92efcdaede16ee71b292198d381dcaea2e6db19e935d87c",
+ "models": {
+  "baseline_logreg_pixels": "025b231ff02a69a457bcad9ef44b57868795b364071368338399cc8c4ca276af",
+  "svm_rbf_dip_features": "fc92216b16488897fc386c22fae3b674749af1bd56bddfaa50b4e6e16163fd6c",
+  "cnn_seed0": "acf7ce9c864412532c7cd569915b83c5ec3211331b0db02b59e58058706b0649",
+  "cnn_seed1": "dd06f23cd1f3dcdfd5e4c911c7ef0d0ce41b49f5438e107d4c3b112b488bb9c5",
+  "cnn_seed2": "8758f4154411015082a9a172344aea4cc16afea1d5c6e565b5b168709818b13d"
+ },
+ "cnn_reference": "cnn_seed0",
+ "attacks": [
+  "clean",
+  "jpeg_q100",
+  "jpeg_q95",
+  "jpeg_q90",
+  "jpeg_q75",
+  "jpeg_q50",
+  "resize_x0.75",
+  "resize_x0.5",
+  "blur_s0.5",
+  "blur_s1.0",
+  "noise_s2",
+  "noise_s5"
+ ],
+ "attack_seconds": 741,
+ "gradcam_images": 1337,
+ "explain_images": 8211,
+ "drive_files": [
+  "results_8a/gradcam_test.npz",
+  "results_8a/test_explain.npz"
+ ]
+}
