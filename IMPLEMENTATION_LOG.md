@@ -208,6 +208,16 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Result (results/bonus_b5/b5_findings.md): clean 93.85 +/- 0.19 -> 92.73 +/- 0.17 (worse, > seed std); Q50 drop 5.26 -> 5.23 (no change); resize/blur -7.5 to -10.8 points (AUC ~0.62 vs ~0.80). Hybrid overfits sooner. Verdict: this hybrid does not help.
 - BONUS B5 COMPLETE. Bonus window (B4 -> B3 -> B5) closed.
 
+## Stage 9 records — Gradio demo with B1 JPEG slider (Hana)
+- Code: app.py (launcher), src/demo/app.py, tests/test_demo.py (13 -> 119 tests), notebooks/09_demo.ipynb + full_project section, README "Run the demo", docs/stage9_viva_notes.md.
+- Design: any upload -> EXIF rotation, alpha on white, grayscale/16-bit/palette -> RGB, centre crop, BOX resize to 32x32. Core models: baseline, SVM, CNN reference seed 0 (SHA-256 checked); threshold 0.5. Spectrum = Stage 3 log_spectrum; Grad-CAM = Stage 7 class (CNN only). B1: JPEG via src.attacks.jpeg (the Stage 6 attack), quality 30-100, plus a per-image quality sweep chart. Final results tab built from test_results.csv / test_robustness.csv (tests check it equals tables.md Tables 1-2) + fig_jpeg_curve_test.png + 3 Stage 8B error figures. B4 CNN only in its own tab "Bonus B4 — validation-only experiment". Examples = 6 validation images (never test).
+- Run (Hana, 2026-12-20, Colab): 119 tests passed; `python app.py` launched, gradio.live link opened. Pipeline check: 200 random validation images through the demo's upload path -> baseline 62.5%, SVM 92.0%, CNN 96.5% (expected levels; 200 images only).
+- 9.3 slider (gallery examples, validation): fake "dog" Q100 SVM 88.2% / CNN 84.1% P(AI) -> Q40 about 6% / about 45% (both flip to Real; read from the sweep chart); fake "deer" Q100 98.9% / 100% -> stays AI-generated down to Q30 (SVM dips to about 88% at Q40); real "airplane" stays Real at every quality (P(AI) <= about 6%). Single-image observations, not results; Q40/Q30 are harsher than the tested range (Q50).
+- 9.6: Final results tab matches results/tables.md Tables 1-2 cell for cell (checked on screen; also test_final_results_match_tables_md). B4 tab shows the validation curve.
+- Outside images (photos not from CIFAKE) are often misclassified: expected domain-shift limit, the same one Bonus B3 measured; demo caveat line says so.
+- After the run: gallery label changed to "first 3 = REAL, last 3 = AI-generated".
+- STAGE 9 COMPLETE.
+
 ## Incidents
 - 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.
 - 2026-12-13: commit 3a86cfa ("Created using Colab", via File > Save a copy in GitHub) overwrote notebooks/full_project.ipynb with an older version without Stage 5A. Fixed by merging with our version kept (-s ours). Rule: generated notebooks change only through regenerated files + push, never via "Save a copy in GitHub".
