@@ -385,6 +385,16 @@ demo = build_demo(models_demo, DEMO_RESULTS, pick_demo_examples())
 demo.launch(share=True, debug=True, allowed_paths=[str(DEMO_DATA)])""")
 
 
+block('s10a')
+md("---\n## Stage 10A — Clean-clone reproduction\n\nMakes a clean clone of the committed code into an empty folder, deletes its results, re-runs every stage on train/validation (1–7, 8B and the bonuses) into new, empty weight and cache folders, checks the Stage 8A test outputs against `results/TEST_SHA256SUMS.txt` (the test set is **not** evaluated again), rebuilds the 8A tables and figures from the saved files, and compares every regenerated file with the committed one → `results/reproduction_10a.md`. **T4 GPU**, about 2 hours; if the cell is interrupted, run it again: finished steps are skipped.")
+add("src/reproduce.py", [("main", "reproduce_main")])
+code("""# 10A: the whole reproduction in one call (same as `bash reproduce.sh`). Each step runs in its own process inside the clone.
+CORE_ONLY = False        # True = skip the bonus experiments B4, B3, B5 (~1 hour less)
+reproduce_main(['--core-only'] if CORE_ONLY else [])""")
+code("""# 10A result
+display(Markdown((REPO / 'results' / 'reproduction_10a.md').read_text()))""")
+
+
 block('tests')
 md("---\n## Full test suite (the repository's tests/)")
 code("!python -m pytest tests -q", colab=True)
@@ -451,6 +461,7 @@ DEP_MODULES["s9"] = [("src/data.py", ()), ("src/split.py", [("main", "split_main
       ("src/models/cnn.py", ()), ("src/attacks.py", ()), ("src/eval/robustness.py", [("main", "robustness_main")]),
       ("src/eval/test_report.py", [("plot_family", "plot_family_test")]),
       ("src/explain/geometry.py", ()), ("src/explain/gradcam.py", [("main", "gradcam_main")])]
+DEP_MODULES["s10a"] = []
 TITLES = {"s1": "01 — Stage 1: Data acquisition and verification", "s2": "02 — Stage 2: Splits and pre-registration",
           "s3": "03 — Stage 3: Preprocessing and feature extraction", "s4": "04 — Stage 4: Frequency analysis",
           "s5": "05 — Stage 5A: Baseline and classical detector",
@@ -460,8 +471,9 @@ TITLES = {"s1": "01 — Stage 1: Data acquisition and verification", "s2": "02 �
           "s8b": "08b — Stage 8B: Failure analysis", "b4": "B4 — Bonus B4: JPEG-augmented training (validation only)",
           "b3": "B3 — Bonus B3: Cross-generator test (external data)",
           "b5": "B5 — Bonus B5: Hybrid CNN with an FFT channel (validation only)",
-          "s9": "09 — Stage 9: Demo (Gradio app + B1 JPEG slider)"}
-FILES = {"s1": "01_data.ipynb", "s2": "02_splits.ipynb", "s3": "03_features.ipynb", "s4": "04_frequency.ipynb", "s5": "05_models.ipynb", "s6": "06_robustness.ipynb", "s5b": "05b_cnn.ipynb", "s7": "07_gradcam.ipynb", "s8a": "08a_test_run.ipynb", "s8b": "08b_failures.ipynb", "b4": "bonus_b4_jpeg_aug.ipynb", "b3": "bonus_b3_cross_generator.ipynb", "b5": "bonus_b5_hybrid_fft.ipynb", "s9": "09_demo.ipynb"}
+          "s9": "09 — Stage 9: Demo (Gradio app + B1 JPEG slider)",
+          "s10a": "10A — Stage 10A: Clean-clone reproduction"}
+FILES = {"s1": "01_data.ipynb", "s2": "02_splits.ipynb", "s3": "03_features.ipynb", "s4": "04_frequency.ipynb", "s5": "05_models.ipynb", "s6": "06_robustness.ipynb", "s5b": "05b_cnn.ipynb", "s7": "07_gradcam.ipynb", "s8a": "08a_test_run.ipynb", "s8b": "08b_failures.ipynb", "b4": "bonus_b4_jpeg_aug.ipynb", "b3": "bonus_b3_cross_generator.ipynb", "b5": "bonus_b5_hybrid_fft.ipynb", "s9": "09_demo.ipynb", "s10a": "reproduce.ipynb"}
 RULE = "**Test-set rule:** before Stage 8A test images are only counted and listed, never opened; no test features exist."
 NOTE = ("All code is written out in this notebook (generated from the repository's `src/` files, so it is identical to them). "
         "Changes needed to fit modules into one notebook: `from src...` imports removed, `if __name__ == \"__main__\"` blocks replaced by explicit run cells, "
@@ -476,12 +488,12 @@ def dep_cells(stage):
                 out.append((kind, s) if kind == "markdown" else (kind, s, False))
     return out
 
-for st in ["s1", "s2", "s3", "s4", "s5", "s6", "s5b", "s7", "s8a", "s8b", "b4", "b3", "b5", "s9"]:
+for st in ["s1", "s2", "s3", "s4", "s5", "s6", "s5b", "s7", "s8a", "s8b", "b4", "b3", "b5", "s9", "s10a"]:
     cells = [("markdown", f"# {TITLES[st]}\n\nCIFAKE real vs AI-generated image detection (DIP course project).\n\n{NOTE}\n\n{RULE}")]
     cells += BLOCKS["setup"] + dep_cells(st) + BLOCKS[st]
     (OUT_DIR / FILES[st]).write_text(json.dumps(nb(cells), indent=1))
 full = [("markdown", "# Real vs AI-generated image detection on CIFAKE — full project code\n\nDIP course project (Hana, Habiba). Reproduces Bird & Lotfi (IEEE Access 2024) and extends it with frequency features and a JPEG-robustness test.\n\n"
-         "**This notebook contains every line of the project code**, stage by stage (so far: Setup, 1, 2, 3, 4, 5A, 5B, 6 incl. 6.6, 7, 8A, 8B, Bonus B4, Bonus B3, Bonus B5, 9 Demo; 5B comes before 6 because the robustness runner uses the CNN), each followed by the cells that run it.\n\n" + NOTE + "\n\n" + RULE)]
-full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s5b"] + BLOCKS["s6"] + BLOCKS["s7"] + BLOCKS["s8a"] + BLOCKS["s8b"] + BLOCKS["b4"] + BLOCKS["b3"] + BLOCKS["b5"] + BLOCKS["s9"] + BLOCKS["tests"]
+         "**This notebook contains every line of the project code**, stage by stage (so far: Setup, 1, 2, 3, 4, 5A, 5B, 6 incl. 6.6, 7, 8A, 8B, Bonus B4, Bonus B3, Bonus B5, 9 Demo, 10A Reproduction; 5B comes before 6 because the robustness runner uses the CNN), each followed by the cells that run it.\n\n" + NOTE + "\n\n" + RULE)]
+full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s5b"] + BLOCKS["s6"] + BLOCKS["s7"] + BLOCKS["s8a"] + BLOCKS["s8b"] + BLOCKS["b4"] + BLOCKS["b3"] + BLOCKS["b5"] + BLOCKS["s9"] + BLOCKS["s10a"] + BLOCKS["tests"]
 (OUT_DIR / "full_project.ipynb").write_text(json.dumps(nb(full), indent=1))
 print({k: len(v) for k, v in BLOCKS.items()})

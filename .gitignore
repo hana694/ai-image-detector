@@ -21,3 +21,6 @@ report/*.out
 report/*.bbl
 report/*.blg
 report/*.pdf
+
+# Gradio cache (created when the demo runs)
+.gradio/

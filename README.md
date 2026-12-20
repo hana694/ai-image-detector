@@ -1,21 +1,79 @@
 # ai-image-detector
 
-Real vs AI-generated image detection on CIFAKE (DIP course project), reproducing Bird & Lotfi, IEEE Access 2024.
-Runs in Google Colab; data and weights live in the shared Drive folder `ai-image-detector-shared/`, never in git.
+**Real vs AI-generated image detection on CIFAKE** — DIP course project (Hana, Habiba).
 
-Start every notebook with the cell in `notebooks/00_start.ipynb`.
-Label convention: 0 = REAL, 1 = FAKE.
+We reproduce the CNN of Bird & Lotfi (IEEE Access 2024) on the CIFAKE dataset (32 × 32 real CIFAR-10 photos vs
+Stable Diffusion 1.4 images) and extend it with classical digital-image-processing features (Fourier spectrum rings,
+noise residual statistics, GLCM texture) in an SVM, a pre-registered JPEG-robustness hypothesis, Grad-CAM explanations,
+a failure analysis, three bonus experiments and a live demo.
 
-## Split hashes
+Label convention: 0 = REAL, 1 = FAKE. Positive class = FAKE.
 
-Created by `python -m src.split` (seed 42, 10% validation, stratified).
-Verify with `sha256sum data/splits/*.idx`.
+## Results (official test set, n = 20,000, evaluated once in Stage 8A)
 
-| File | Images | SHA-256 |
-|---|---|---|
-| data/splits/train.idx | 90000 | `449802414daffea72fef33ef4c4f59fd759dccd7ad3ebde6b1ca97b7c05e11ed` |
-| data/splits/val.idx | 10000 | `b378a37add35e24513c7a266a3dd5f55f214ca6ae55c6a253e3c9adf8345f4be` |
-| data/splits/test.idx | 20000 | `e98e00e5a7219bd7a92efcdaede16ee71b292198d381dcaea2e6db19e935d87c` |
+Accuracy in %. Copied from [`results/tables.md`](results/tables.md), which is generated from `results/test_results.csv`
+and `results/test_robustness.csv`; all 12 degradations, the hypothesis test and the per-quality comparison are there.
+
+| Model | Clean accuracy | ROC-AUC | Accuracy at JPEG Q50 | Accuracy after resize ×0.5 |
+|---|---|---|---|---|
+| Baseline (logistic regression on pixels) | 67.42 | 73.42 | 65.43 | 62.51 |
+| SVM (RBF) on 23 DIP features | 89.42 | 95.82 | 83.76 | 50.66 |
+| CNN (Bird & Lotfi, reproduced), mean ± std of 3 seeds | 93.47 ± 0.06 | 98.29 ± 0.08 | 88.41 ± 1.04 | 63.13 ± 1.80 |
+
+- **Reproduction:** CNN 93.47 ± 0.06% vs the paper's 92.98% (+0.49 points, within the ±3-point criterion).
+- **Pre-registered hypothesis** ([`HYPOTHESIS.md`](HYPOTHESIS.md)): the SVM loses more accuracy under JPEG Q50 than the CNN
+  -> supported on the test set, by a small margin (Table 4 in `results/tables.md`).
+- **Bonus experiments** (validation or external data only, never the test set): B4 JPEG-augmented training
+  ([`results/bonus_b4/`](results/bonus_b4/)), B3 cross-generator test ([`results/bonus_b3/`](results/bonus_b3/)),
+  B5 hybrid CNN with an FFT channel ([`results/bonus_b5/`](results/bonus_b5/)).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/` | all code, one module per stage (`data`, `split`, `features/`, `analysis/`, `models/`, `train.py`, `attacks.py`, `eval/`, `explain/`, `bonus/`, `demo/`, `reproduce.py`) |
+| `tests/` | pytest suite (`python -m pytest tests -q`) |
+| `notebooks/` | `00_start` + one notebook per stage with all code inline, `full_project.ipynb` (everything), `reproduce.ipynb` |
+| `results/` | every table, CSV and figure; Stage 8A test outputs with `TEST_SHA256SUMS.txt` and `TEST_RUN.lock` |
+| `data/splits/` | the frozen train / val / test index files (hashes below) |
+| `docs/` | per-stage viva notes, handoff and review records |
+| `report/` | LaTeX report sources; `numbers.tex` is generated from `results/` by `tools/report_numbers.py` |
+| `app.py` | the demo launcher (Stage 9) |
+| `reproduce.sh` | clean-clone reproduction of everything (Stage 10A) |
+| `IMPLEMENTATION_LOG.md` | what was run, when, on which hardware, with which result |
+
+## How to run (Google Colab)
+
+Data and weights live in the shared Drive folder `ai-image-detector-shared/` (`data/cifake.zip`, `cache/`, `weights/`,
+`results_8a/`, `external/`), never in git.
+
+1. **Colab Secrets** (key icon): `GITHUB_TOKEN` (a token with access to this repository), Notebook access on.
+   `KAGGLE_API_TOKEN` is only needed to download CIFAKE again (Stage 1 or `reproduce.sh --kaggle`).
+2. **Drive:** `ai-image-detector-shared` must be in *My Drive* (for a shared folder: *Organise → Add shortcut*).
+3. **Start cell:** run the first cell of `notebooks/00_start.ipynb`. It mounts Drive, clones/pulls the repository,
+   installs the pinned `requirements.txt`, checks the versions and unzips CIFAKE to `/content/data/cifake`.
+4. **Run order:** `01_data` → `02_splits` → `03_features` → `04_frequency` → `05_models` (5A) → `05b_cnn` →
+   `06_robustness` → `07_gradcam` → `08a_test_run` (done once; locked) → `08b_failures` → `bonus_b4` → `bonus_b3` →
+   `bonus_b5` → `09_demo`. CPU is enough except 5B, B4 and B5 (T4 GPU).
+
+**Test-set rule.** The CIFAKE test images were evaluated exactly once, in Stage 8A (`results/TEST_RUN.lock`).
+Every later stage reads the saved 8A files; nothing evaluates the test set again.
+
+## Reproduce everything (Stage 10A)
+
+On a **T4 GPU** runtime, after the start cell:
+
+```
+%cd /content/ai-image-detector
+!bash reproduce.sh
+```
+
+`reproduce.sh` makes a clean clone of the committed code into an empty folder (`/content/repro_10a`), deletes its
+results, retrains and re-evaluates every stage on train/validation (1, 2, 3, 4, 5A, 5B, 6, 6.6, 7, 8B and the bonuses),
+checks the Stage 8A test outputs against `results/TEST_SHA256SUMS.txt`, rebuilds the 8A tables and figures from the
+saved files, regenerates `report/numbers.tex`, and compares every file with the committed one. The verdict and a
+per-file table are written to [`results/reproduction_10a.md`](results/reproduction_10a.md). About 2 hours;
+`--core-only` skips the bonuses. It never runs the 8A test script. `notebooks/reproduce.ipynb` does the same.
 
 ## Run the demo (Stage 9)
 
@@ -39,3 +97,25 @@ the B1 JPEG-quality slider (100 → 30, live); a *Final results* tab read from t
 *Bonus B4 — validation-only experiment* tab. Weights come from Drive `ai-image-detector-shared/weights/` and are refused if
 their SHA-256 differs from `results/stage5a_models.json`, `results/cnn_models.json` or `results/bonus_b4/b4_models.json`.
 Options: `python app.py --no-share` (local link only), `--no-b4` (skip the bonus model).
+
+## Split hashes
+
+Created by `python -m src.split` (seed 42, 10% validation, stratified).
+Verify with `sha256sum data/splits/*.idx`.
+
+| File | Images | SHA-256 |
+|---|---|---|
+| data/splits/train.idx | 90000 | `449802414daffea72fef33ef4c4f59fd759dccd7ad3ebde6b1ca97b7c05e11ed` |
+| data/splits/val.idx | 10000 | `b378a37add35e24513c7a266a3dd5f55f214ca6ae55c6a253e3c9adf8345f4be` |
+| data/splits/test.idx | 20000 | `e98e00e5a7219bd7a92efcdaede16ee71b292198d381dcaea2e6db19e935d87c` |
+
+## Citation, data and licences
+
+- Paper reproduced: J. J. Bird and A. Lotfi, "CIFAKE: Image Classification and Explainable Identification of
+  AI-Generated Synthetic Images," *IEEE Access*, vol. 12, pp. 15642–15650, 2024, doi:10.1109/ACCESS.2024.3356122.
+- Dataset: CIFAKE, Kaggle `birdy654/cifake-real-and-ai-generated-synthetic-images` (zip SHA-256 `1839206c1462…`,
+  Stage 1). Real images come from CIFAR-10 (Krizhevsky, 2009). See the Kaggle page for the dataset's licence.
+- Bonus B3 data: Tiny-GenImage (`TheKernel01/Tiny-GenImage`, pinned revision in `results/bonus_b3/b3_manifest.json`),
+  CC BY-NC-SA 4.0; the images are kept in Drive only, never in git.
+- AI assistance: code, documents and reviews were prepared with the help of an AI assistant (Claude); every result was
+  produced by our own runs, recorded in `IMPLEMENTATION_LOG.md`.
