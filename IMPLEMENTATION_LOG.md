@@ -255,6 +255,7 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - report/report.pdf is now tracked (.gitignore exception) so the submitted PDF is in the repository.
 - check_submission (Colab, Drive mounted, 22b9e1a): 13 PASS, 3 WARN, 0 FAIL; demo weights and the 8A Drive files match their SHA-256. The WARNs were the paper PDF (downloaded by Hana, submitted with the deliverables, not committed), the open log lines and the open people-step boxes.
 - Team decision (Hana, 2026-12-21): the timed run-throughs and the recorded viva drills (12.1-12.3) were not carried out as recorded steps; the question bank is kept for viva preparation. The README checklist was reduced to what is delivered.
+- full_project.ipynb made safe for Runtime -> Run all: 5B retraining, the 8A smoke run, the demo server and the 10A reproduction are behind flags (default off; the stage notebooks are unchanged), and a new cell restores the committed results/ report/ data/ after the re-run stages. The executed copy with outputs is saved as notebooks/full_project_executed.ipynb.
 - STAGE 12 COMPLETE (2026-12-21). PROJECT COMPLETE.
 
 ## Incidents

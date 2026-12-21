@@ -524,8 +524,62 @@ for st in ["s1", "s2", "s3", "s4", "s5", "s6", "s5b", "s7", "s8a", "s8b", "b4", 
     cells = [("markdown", f"# {TITLES[st]}\n\nCIFAKE real vs AI-generated image detection (DIP course project).\n\n{NOTE}\n\n{RULE}")]
     cells += BLOCKS["setup"] + dep_cells(st) + BLOCKS[st]
     (OUT_DIR / FILES[st]).write_text(json.dumps(nb(cells), indent=1))
+
+# ---- full_project only: "Runtime -> Run all" must never retrain, start the demo server (it blocks), repeat the 8A
+# smoke run or the 2-hour 10A reproduction. The stage notebooks keep the plain run cells.
+RUN_ALL_GUARDS = {
+    "cnn_train_main(SEEDS, Path(SHARED) / 'weights', RESULTS)":
+        "RETRAIN_CNN = False      # True only to train the 3 seeds again (T4, ~1 h); Run all shows the saved results\n"
+        "if (RESULTS / 'cnn_models.json').exists() and not RETRAIN_CNN:\n"
+        "    print('5B has already run -> saved weights and results are used (set RETRAIN_CNN = True to repeat it).')\n"
+        "else:\n"
+        "    cnn_train_main(SEEDS, Path(SHARED) / 'weights', RESULTS)",
+    "test_run_main(split='val', check_git=False)\ndisplay(Markdown((SMOKE_DIR / 'results' / 'tables.md').read_text()))":
+        "RUN_SMOKE_8A = False     # True to repeat the smoke test (~15-20 min on a T4); it never touches the test set\n"
+        "if RUN_SMOKE_8A:\n"
+        "    test_run_main(split='val', check_git=False)\n"
+        "    display(Markdown((SMOKE_DIR / 'results' / 'tables.md').read_text()))\n"
+        "else:\n"
+        "    print('8A smoke test skipped (it passed before the official run; set RUN_SMOKE_8A = True to repeat it).')",
+    "demo = build_demo(models_demo, DEMO_RESULTS, pick_demo_examples())\ndemo.launch(share=True, debug=True, allowed_paths=[str(DEMO_DATA)])":
+        "demo = build_demo(models_demo, DEMO_RESULTS, pick_demo_examples())\n"
+        "RUN_DEMO = False         # True to start the demo here; the cell then keeps running until you press Stop\n"
+        "if RUN_DEMO:\n"
+        "    demo.launch(share=True, debug=True, allowed_paths=[str(DEMO_DATA)])\n"
+        "else:\n"
+        "    print('Demo built, not launched (set RUN_DEMO = True, or run !python app.py in a separate notebook).')",
+    "reproduce_main(['--core-only'] if CORE_ONLY else [])":
+        "RUN_10A = False          # True to repeat the full reproduction (T4, ~2 h); Run all shows the saved report below\n"
+        "if RUN_10A:\n"
+        "    reproduce_main(['--core-only'] if CORE_ONLY else [])\n"
+        "else:\n"
+        "    print('10A reproduction skipped -> the saved results/reproduction_10a.md is shown below.')",
+}
+
+
+def guard_for_run_all(cells):
+    out, used = [], set()
+    for c in cells:
+        if c[0] == "code":
+            s = c[1]
+            for old, new in RUN_ALL_GUARDS.items():
+                if old in s:
+                    s = s.replace(old, new)
+                    used.add(old)
+            c = (c[0], s) + tuple(c[2:])
+        out.append(c)
+    assert used == set(RUN_ALL_GUARDS), set(RUN_ALL_GUARDS) - used
+    return out
+
+
+RESTORE_CELLS = [
+    ("markdown", "---\n## Keep the committed results\n\nRe-running the stages above rewrites files in `results/` and `report/` (the same numbers when run on the same hardware; a CPU run can differ in the last digits, and the manifests record the device). The submitted results are the committed ones, so this cell lists what changed and then restores the committed versions. The locked Stage 8A test files are only read, never rewritten."),
+    ("code", "!git status --short\n!git diff --stat -- results report data | tail -3\n!git checkout -- results report data\nprint('committed results restored; git status now:')\n!git status --short", False),
+]
+
 full = [("markdown", "# Real vs AI-generated image detection on CIFAKE — full project code\n\nDIP course project (Hana, Habiba). Reproduces Bird & Lotfi (IEEE Access 2024) and extends it with frequency features and a JPEG-robustness test.\n\n"
          "**This notebook contains every line of the project code**, stage by stage (so far: Setup, 1, 2, 3, 4, 5A, 5B, 6 incl. 6.6, 7, 8A, 8B, Bonus B4, Bonus B3, Bonus B5, 9 Demo, 10A Reproduction, 10B Report numbers, 12 Submission check; 5B comes before 6 because the robustness runner uses the CNN), each followed by the cells that run it.\n\n" + NOTE + "\n\n" + RULE)]
-full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s5b"] + BLOCKS["s6"] + BLOCKS["s7"] + BLOCKS["s8a"] + BLOCKS["s8b"] + BLOCKS["b4"] + BLOCKS["b3"] + BLOCKS["b5"] + BLOCKS["s9"] + BLOCKS["s10a"] + BLOCKS["s10b"] + BLOCKS["s12"] + BLOCKS["tests"]
+full += BLOCKS["setup"] + BLOCKS["s1"] + BLOCKS["s2"] + BLOCKS["s3"] + BLOCKS["s4"] + BLOCKS["s5"] + BLOCKS["s5b"] + BLOCKS["s6"] + BLOCKS["s7"] + BLOCKS["s8a"] + BLOCKS["s8b"] + BLOCKS["b4"] + BLOCKS["b3"] + BLOCKS["b5"] + BLOCKS["s9"] + BLOCKS["s10a"] + BLOCKS["s10b"] + RESTORE_CELLS + BLOCKS["s12"] + BLOCKS["tests"]
+full = guard_for_run_all(full)
 (OUT_DIR / "full_project.ipynb").write_text(json.dumps(nb(full), indent=1))
 print({k: len(v) for k, v in BLOCKS.items()})
