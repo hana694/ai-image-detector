@@ -239,7 +239,14 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Corrected while merging: "every CIFAKE file is Q75" -> "all 200 sampled files" (Stage 1.5 checked a sample of 100 per class).
 - report_numbers.py: Stage 1 keys (file counts, format check: 200/200 Q75 4:2:0 32x32, mean 924 vs 933 bytes) -> 1,773 numbers. tests/test_report_numbers.py: every section included once, every \RN key exists in all parts, every \ref has one \label -> 139 tests. Notebook 10b_report_numbers checks every section file.
 - Local compile (TeX Live): 22 pages, 0 undefined refs, 0 "??". report_overleaf.zip (sources + the 20 figures used) compiles standalone. Approximate prose numbers (0.3 / 8-10 / 4-5 points / 3x) checked by hand against the CSVs.
-- STAGE 10C: (fill in) after Hana's review and push (Overleaf compile).
+- STAGE 10C: pushed 46e6ff9 (2026-12-21). Overleaf compile and Hana's read of intro/data/conclusion: (fill in).
+
+## Stage 11 records — slides (Hana)
+- slides/CIFAKE_slides.pptx: 11 slides (16:9, imports into Google Slides, D22). It follows guide tasks 1-9, plus one slide for B4/B3/B5. Speaker notes carry timings (~9:50 total) and the 7-minute cut.
+- All numbers come from the report_numbers keys (exported to JSON at build time). Charts are native (test accuracy bars, JPEG curve, Cohen's d per ring), not table screenshots. Images: tiles cut from results/fig_samples.png (training images), fig_spectrum_diff, the Grad-CAM mean panel, and demo screenshot 2 as the backup.
+- Built with pptxgenjs (generator kept at /mnt/project-files/code/build_tools/make_slides.js). Package validation passed; every slide rendered and checked (no overflow). Unverified wording removed from the notes ("people usually get half right").
+- Open: backup GIF of the JPEG slider (record during demo run, insert on slide 11); 2 timed run-throughs (12.1).
+- STAGE 11: (fill in) after Hana's review and push.
 
 ## Incidents
 - 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.
