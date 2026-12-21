@@ -23,7 +23,7 @@ Accuracy for a generator is the share of its fakes called FAKE; for real images 
 - **The CIFAKE detectors do not generalise across generators.** Over all images, both learned detectors are at chance (SVM 59.7%, CNN 50.3%, AUC about 0.56).
 - **The Stable Diffusion family is still detected.**
   - SD 1.5 and Wukong are recognised by both learned models (detection 82–92%, AUC 0.76–0.82).
-  - Wukong is, to our understanding, also a latent-diffusion model of the Stable Diffusion type. *(Check the GenImage paper's generator list before stating this in the report.)*
+  - Wukong: the GenImage paper (Zhu et al., 2023) describes it only as a diffusion-based text-to-image model, and reports that detectors trained on Stable Diffusion transfer well to it. It does not say Wukong uses Stable Diffusion's architecture, so we call it "closely related", not "SD-based" (checked at Stage 10B).
 - **The other five are not detected at all.**
   - For ADM, BigGAN, GLIDE, Midjourney and VQDM, every AUC lies between 0.42 and 0.52. The models cannot rank these fakes above real photos, whatever threshold is used.
   - For the CNN the AUC is even slightly below 0.5: these fakes look *more real* to it than the ImageNet photos do.
@@ -34,7 +34,7 @@ Accuracy for a generator is the share of its fakes called FAKE; for real images 
   - So the failure is mainly **generator-specific**, which is the result Corvi et al. (ICASSP 2023) report for larger detectors.
 
 ## 2. Are the frequency traces generator-specific? (the paragraph the guide asks for)
-Yes. In CIFAKE, fakes carry *more* high-frequency energy than real images: Cohen's d rises with frequency to +0.87 in rings 13–15 (Stage 4). On the external images, only the two Stable-Diffusion-type generators show this trace (`fig_b3_radial_d.png`, top band rings 13–15):
+Yes. In CIFAKE, fakes carry *more* high-frequency energy than real images: Cohen's d rises with frequency to +0.87 in rings 13–15 (Stage 4). On the external images, only SD 1.5 and the closely related Wukong show this trace (`fig_b3_radial_d.png`, top band rings 13–15):
 - **Same trace as CIFAKE:** SD 1.5 (d = +0.34) and Wukong (+0.65). Their curves rise with frequency, like CIFAKE's.
 - **The opposite trace:** ADM −0.41, BigGAN −0.50, GLIDE −0.32, Midjourney −0.17 and VQDM −1.00. These fakes have *less* fine detail than the real photos.
 

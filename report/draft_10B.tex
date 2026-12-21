@@ -1,0 +1,20 @@
+% Stage 10B: compiles the two FINAL report sections (10B.1 related work + methods,
+% 10B.2 experiments + results) together, so every \ref and \cite resolves.
+% Stage 10C adds the introduction, data section and conclusion around them (report.tex).
+% Overleaf: upload report/ and results/ (with its bonus_b3/ and bonus_b4/ folders).
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../results/}{results/}{./}}
+\input{numbers}
+\title{Real vs AI-Generated Image Detection on CIFAKE\\\large Sections 10B.1 and 10B.2 (final)}
+\author{Hana and Habiba}
+\date{\today}
+\begin{document}
+\maketitle
+\input{sec_related_methods}
+\input{sec_experiments}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

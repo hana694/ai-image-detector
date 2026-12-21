@@ -1,9 +1,10 @@
 """P2-5 (Habiba): checks for tools/report_numbers.py and the report sources.
 
 1. The Stage 5B / 6.6 / 7 numbers are recomputed from the CSVs and must agree.
-2. Every \\RN{key} in the 10B.1 section exists (no red ?? in Habiba's section);
-   in 10B.2 only the test@... keys (Stage 8A) may still be missing.
+2. Every \\RN{key} in both final sections exists (no red ?? anywhere; Stage 10B).
 3. Every \\cite key used in report/*.tex is defined in report/refs.bib.
+4. Stage 10B: the test-set, hypothesis, 8B, bonus and 10A numbers are recomputed
+   from their result files and must agree.
 """
 import csv
 import importlib.util
@@ -63,9 +64,43 @@ def test_every_number_in_10B1_exists():
     assert not missing, missing
 
 
-def test_10B2_only_misses_test_numbers():
+def test_every_number_in_10B2_exists():
     missing = used_keys("sec_experiments.tex") - set(numbers())
-    assert all(k.startswith("test@") for k in missing), missing
+    assert not missing, missing
+
+
+def test_test_set_numbers_and_hypothesis_verdict():
+    nums = numbers()
+    res = {r["model"]: r for r in rows("test_results.csv")}
+    assert nums["test@cnn@acc"] == f"{100 * float(res['cnn_mean']['accuracy']):.2f}"
+    assert nums["test@svm@acc"] == f"{100 * float(res['svm_rbf_dip_features']['accuracy']):.2f}"
+    q50 = {r["model"]: 100 * float(r["acc_drop_vs_clean"])
+           for r in rows("test_robustness.csv") if r["attack"] == "jpeg_q50"}
+    cnn = statistics.mean(q50[f"cnn_seed{i}"] for i in range(3))
+    svm = q50["svm_rbf_dip_features"]
+    assert abs(float(nums["hyp@test@margin"]) - (svm - cnn)) < 0.006
+    assert nums["hyp@test@verdict"] == ("supported" if svm > cnn else "falsified")
+    # the bootstrap interval is copied from the hashed 8A tables, not recomputed
+    assert float(nums["hyp@test@cilo"]) < float(nums["hyp@test@cihi"])
+
+
+def test_failure_bonus_and_reproduction_numbers():
+    nums = numbers()
+    groups = [r for r in rows("error_groups.csv") if r["model"] == "svm_rbf_dip_features"
+              and r["error_type"] == "fake_called_real"]
+    share = 100 * statistics.mean(int(r["flag_texture"]) for r in groups)
+    assert nums["err@svm@f2r@texture@share"] == f"{share:.1f}"
+    b4 = {(r["family"], r["variant"], r["attack"]): r for r in rows("bonus_b4/b4_summary.csv")}
+    assert nums["b4@cnn@b4@jpeg_q50@drop"] == f"{100 * float(b4[('cnn', 'b4', 'jpeg_q50')]['drop_mean']):.2f}"
+    b3 = {(r["model"], r["generator"]): r for r in rows("bonus_b3/b3_results.csv")}
+    assert nums["b3@cnn@sd15@auc"] == f"{float(b3[('cnn_mean', 'sd15')]['auc_vs_real']):.2f}"
+    assert nums["repro@verdict"] in ("reproduced", "not reproduced")
+    # the verdict-line counts must add up to the per-file table of the same report
+    text = (REPO / "results" / "reproduction_10a.md").read_text(encoding="utf-8")
+    table = re.findall(r"^\| `[^`]+` \| ([A-Z]+) \|", text, flags=re.M)
+    total = sum(int(v) for k, v in nums.items() if k.startswith("repro@") and k.count("@") == 1
+                and k != "repro@verdict")
+    assert total == len(table)
 
 
 def test_every_citation_is_in_refs_bib():

@@ -56,9 +56,9 @@ Run on 2026-12-16; the full text is in `results/bonus_b3/b3_findings.md`. The sl
 - **Overall: no generalisation.** On all images, the SVM reaches 59.7% (AUC 0.57) and the CNN 50.3 ± 1.4% (AUC 0.56). That is chance level.
 - **The SD family is still detected.**
   - SD 1.5: SVM 92.4% (AUC 0.78), CNN 82.4% (AUC 0.79).
-  - Wukong, a Stable-Diffusion-type model (check the GenImage paper before stating this): SVM 88.0%, CNN 83.5% (AUC 0.76 / 0.82).
+  - Wukong (GenImage calls it diffusion-based and reports that SD-trained detectors transfer to it; it does not say SD-based, so we say "closely related"): SVM 88.0%, CNN 83.5% (AUC 0.76 / 0.82).
 - **Other generators: nothing.** For ADM, BigGAN, GLIDE, Midjourney and VQDM, every AUC is between 0.42 and 0.52, and the CNN detects only 26–39% of them.
   - The SVM's 50–64% is not detection: it calls 59% of the real photos FAKE too.
 - **Frequency trace: generator-specific.** In the top band (rings 13–15), d is +0.34 for SD 1.5 and +0.65 for Wukong, the same direction as CIFAKE's +0.87. For all other generators it is negative, from −0.17 to −1.00: those fakes have *less* fine detail than real photos. The trace our models learned is a Stable Diffusion fingerprint, not a general sign of AI images.
-- **Why it is not only the domain change.** Real ImageNet photos are harder for the models (CNN real accuracy 58.8%), but SD-type fakes in the same domain still get AUC of about 0.8. So the failure on the other generators is about the generator. This matches Corvi et al. (2023).
-- **One-line answer for the viva:** "Our detectors recognise Stable-Diffusion-type fakes even on new images, but they are at chance on the other five generators. The high-frequency trace they rely on is specific to the SD family, and some generators show the opposite trace."
+- **Why it is not only the domain change.** Real ImageNet photos are harder for the models (CNN real accuracy 58.8%), but SD 1.5 and Wukong fakes in the same domain still get AUC of about 0.8. So the failure on the other generators is about the generator. This matches Corvi et al. (2023).
+- **One-line answer for the viva:** "Our detectors recognise SD 1.5 fakes and the closely related Wukong even on new images, but they are at chance on the other five generators. The high-frequency trace they rely on is specific to the SD family, and some generators show the opposite trace."
