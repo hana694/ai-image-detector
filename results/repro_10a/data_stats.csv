@@ -1,0 +1,5 @@
+split,class,label,n_files,expected,match
+train,REAL,0,50000,50000,True
+train,FAKE,1,50000,50000,True
+test,REAL,0,10000,10000,True
+test,FAKE,1,10000,10000,True

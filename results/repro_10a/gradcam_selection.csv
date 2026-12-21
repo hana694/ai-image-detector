@@ -1,0 +1,49 @@
+group,index,path,label,p_fake
+correct_real,437,train/REAL/0452 (5).jpg,0,0.0535
+correct_real,453,train/REAL/0467 (3).jpg,0,0.0019
+correct_real,479,train/REAL/0485 (7).jpg,0,0.0077
+correct_real,1027,train/REAL/1048.jpg,0,0.0037
+correct_real,2169,train/REAL/2150 (4).jpg,0,0.0080
+correct_real,2201,train/REAL/2182 (10).jpg,0,0.0158
+correct_real,2634,train/REAL/2644 (10).jpg,0,0.0130
+correct_real,3261,train/REAL/3278 (5).jpg,0,0.0012
+correct_real,3482,train/REAL/3519 (8).jpg,0,0.0004
+correct_real,3585,train/REAL/3607 (2).jpg,0,0.0147
+correct_real,3678,train/REAL/3710 (7).jpg,0,0.0009
+correct_real,3808,train/REAL/3817 (8).jpg,0,0.0251
+correct_real,3865,train/REAL/3866 (5).jpg,0,0.0129
+correct_real,3935,train/REAL/3943 (9).jpg,0,0.0027
+correct_real,4291,train/REAL/4274 (10).jpg,0,0.0001
+correct_real,4875,train/REAL/4874 (8).jpg,0,0.0395
+correct_fake,5313,train/FAKE/1303 (9).jpg,1,1.0000
+correct_fake,5333,train/FAKE/1326 (2).jpg,1,0.9972
+correct_fake,5456,train/FAKE/1465 (5).jpg,1,0.9988
+correct_fake,5825,train/FAKE/1847 (6).jpg,1,0.9998
+correct_fake,6131,train/FAKE/2152 (4).jpg,1,0.9998
+correct_fake,6384,train/FAKE/2413 (6).jpg,1,0.9987
+correct_fake,6773,train/FAKE/2810 (4).jpg,1,0.9951
+correct_fake,7223,train/FAKE/3236 (3).jpg,1,0.9533
+correct_fake,7765,train/FAKE/3775 (2).jpg,1,1.0000
+correct_fake,8148,train/FAKE/4160 (10).jpg,1,0.9954
+correct_fake,8501,train/FAKE/4508.jpg,1,0.9495
+correct_fake,8795,train/FAKE/4788.jpg,1,1.0000
+correct_fake,9133,train/FAKE/5119 (9).jpg,1,0.5176
+correct_fake,9287,train/FAKE/5278 (8).jpg,1,0.9999
+correct_fake,9431,train/FAKE/5415 (3).jpg,1,0.9985
+correct_fake,9847,train/FAKE/5860 (4).jpg,1,0.9998
+misclassified,356,train/REAL/0367 (5).jpg,0,0.5838
+misclassified,1364,train/REAL/1357 (7).jpg,0,0.8736
+misclassified,1504,train/REAL/1494 (10).jpg,0,0.9999
+misclassified,1627,train/REAL/1610 (2).jpg,0,0.5324
+misclassified,1786,train/REAL/1763 (7).jpg,0,0.6369
+misclassified,2191,train/REAL/2171 (9).jpg,0,0.9618
+misclassified,4452,train/REAL/4441 (9).jpg,0,0.6803
+misclassified,4660,train/REAL/4667.jpg,0,0.8822
+misclassified,5816,train/FAKE/1838.jpg,1,0.0586
+misclassified,6113,train/FAKE/2129 (10).jpg,1,0.1757
+misclassified,7236,train/FAKE/3248 (9).jpg,1,0.0816
+misclassified,7724,train/FAKE/3731 (10).jpg,1,0.2559
+misclassified,8227,train/FAKE/4233 (10).jpg,1,0.3911
+misclassified,8288,train/FAKE/4299 (3).jpg,1,0.3314
+misclassified,8955,train/FAKE/4953 (8).jpg,1,0.2757
+misclassified,9671,train/FAKE/5668.jpg,1,0.2386

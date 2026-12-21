@@ -1,0 +1,52 @@
+{
+ "experiment": "Bonus B4 \u2014 validation-only experiment",
+ "split": "val",
+ "n_val": 10000,
+ "test_set_used": false,
+ "augmentation": {
+  "quality_range": [
+   50,
+   100
+  ],
+  "jpeg": "src/attacks.jpeg (Pillow, 4:2:0)",
+  "cnn": "new random quality per image and epoch, generator seed [4, seed, epoch]",
+  "svm": "one random quality per subsample image, seed 4044"
+ },
+ "cnn": {
+  "settings": "identical to Stage 5B (src/train.py)",
+  "max_epochs": 50,
+  "patience": 5,
+  "seeds": {
+   "0": {
+    "file": "cnn_jpegaug_seed0.pt",
+    "sha256": "641327dc3af2cdb5a94ab344aee6846a3a203c2e82aed9901d2fce26f7622da6",
+    "best_epoch": 5,
+    "epochs_run": 10,
+    "best_val_loss": 0.18107023162841798
+   },
+   "1": {
+    "file": "cnn_jpegaug_seed1.pt",
+    "sha256": "d4b70cf1d78e2cd2ba6a2b5bd7ba33bde38d15e05bb32fc80421a04baa6fcb51",
+    "best_epoch": 10,
+    "epochs_run": 15,
+    "best_val_loss": 0.17986201782226563
+   },
+   "2": {
+    "file": "cnn_jpegaug_seed2.pt",
+    "sha256": "15c9e5a38abad982d55734fb5201e926ad7902b713d62d24248897be2cc2f3a9",
+    "best_epoch": 12,
+    "epochs_run": 17,
+    "best_val_loss": 0.1723402847290039
+   }
+  }
+ },
+ "svm": {
+  "file": "svm_jpegaug.joblib",
+  "sha256": "9b6c86b51cd50ca87b85c48c5aa80bfd346f50a70738969bf09d819bea4b2dd7",
+  "C": 100.0,
+  "gamma": 0.01,
+  "probability": true,
+  "train_subsample": 20000
+ },
+ "subset": null
+}

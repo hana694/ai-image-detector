@@ -1,0 +1,45 @@
+{
+ "experiment": "Bonus B5 \u2014 hybrid CNN with an FFT channel (validation-only experiment)",
+ "split": "val",
+ "n_val": 10000,
+ "test_set_used": false,
+ "input": "RGB/255 + standardised log(1+|fftshift(fft2(BT.601 grey/255))|), per-position train mean/std",
+ "architecture": {
+  "conv_filters": [
+   128,
+   128
+  ],
+  "dense_units": [],
+  "in_size": 32,
+  "in_channels": 4
+ },
+ "parameters": 156929,
+ "core_parameters": 155777,
+ "settings": "identical to Stage 5B (src/train.py)",
+ "max_epochs": 50,
+ "patience": 5,
+ "seeds": {
+  "0": {
+   "file": "hybrid_fft_seed0.pt",
+   "sha256": "b8e3fc4f79cbf759637c09134c95e676bdc5062e0edefc1c470652c0c55794d6",
+   "best_epoch": 5,
+   "epochs_run": 10,
+   "best_val_loss": 0.1941942581176758
+  },
+  "1": {
+   "file": "hybrid_fft_seed1.pt",
+   "sha256": "ef812197c9fde6e836e08982342c858c906f150da772b840cd917aa75284b40d",
+   "best_epoch": 5,
+   "epochs_run": 10,
+   "best_val_loss": 0.1969778564453125
+  },
+  "2": {
+   "file": "hybrid_fft_seed2.pt",
+   "sha256": "e1913daee8056ddc90a49ddef2a1e9705adbe5e19fe1e242c7b410fb91a1c17f",
+   "best_epoch": 4,
+   "epochs_run": 9,
+   "best_val_loss": 0.1990428596496582
+  }
+ },
+ "subset": null
+}
