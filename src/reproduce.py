@@ -89,8 +89,10 @@ BONUS_STEPS = ("b4", "b3", "b5")
 
 ABS_TOL = 0.002            # CLOSE = |a - b| <= ABS_TOL + REL_TOL * |b|  (e.g. accuracy within 0.2 points)
 REL_TOL = 0.002
+# columns / keys that record WHEN, HOW LONG, WHERE or a file hash: listed, never judged
 VOLATILE_KEYS = re.compile(r"sha256|hash|time|seconds|date|utc|started|finished|commit|device|duration|path|dir$",
                            re.I)
+VOLATILE_COLUMNS = re.compile(r"seconds|^time|_time$|duration|^sec$", re.I)
 
 
 # ======================= helpers (no project imports: usable before the clone exists) =======================
@@ -264,10 +266,13 @@ def compare_csv(new: Path, old: Path) -> dict:
         return {"status": "DIFFERENT", "note": "different columns"}
     if len(a) != len(b):
         return {"status": "DIFFERENT", "note": f"{len(a) - 1} rows vs {len(b) - 1} expected"}
-    n_diff, max_abs, all_close, first = 0, 0.0, True, None
+    n_diff, max_abs, all_close, first, timing = 0, 0.0, True, None, 0
     for i, (ra, rb) in enumerate(zip(a[1:], b[1:]), start=1):
         for col, x, y in zip(a[0], ra, rb):
             eq, d = compare_values(x, y)
+            if VOLATILE_COLUMNS.search(col):
+                timing += not eq
+                continue
             if eq:
                 continue
             n_diff += 1
@@ -281,6 +286,8 @@ def compare_csv(new: Path, old: Path) -> dict:
     out = {"status": _status(0, n_diff, max_abs, all_close), "cells_differing": n_diff}
     if n_diff:
         out.update(max_abs_diff=max_abs, first=first)
+    if timing:
+        out["timing_cells_changed"] = timing
     return out
 
 
@@ -359,8 +366,8 @@ def compare_tree(new_root: Path, old_root: Path, prefix: str = "") -> list:
             continue
         rel = old.relative_to(old_root).as_posix()
         label = prefix + rel
-        if rel == REPRO_REPORT:
-            continue                                  # an earlier reproduction report, not a project output
+        if rel in (REPRO_REPORT, "reproduction_10a_findings.md") or rel.startswith("repro_10a/"):
+            continue                                  # earlier reproduction records, not project outputs
         if rel in KEEP_8A:
             rows.append((label, {"status": "INPUT", "note": "Stage 8A output: hash-checked, not regenerated"}))
         elif rel in HANDWRITTEN:
@@ -509,7 +516,8 @@ def run_step(step: str, out: Path) -> dict:
         for k, v in info["rebuilt"].items():
             print(f"  {k}: {v}")
     elif step == "stage8b":
-        from src.analysis.failures import main as failures_main
+        from src.analysis.failures import main as failures_main, category_check
+        category_check(root=root, out=R / "fig_category_check.png")       # 8B.0 (a separate notebook cell)
         failures_main(results_dir=R, drive_dir=DRIVE_8A_DIR, cache_dir=C, root=root)
     elif step == "b4":
         from src.bonus.b4_jpeg_aug import main as b4_main
@@ -545,12 +553,40 @@ def weights_identical(out: Path, clone: Path) -> dict:
     return res
 
 
+ARCHIVE_DIR = "repro_10a"          # results/repro_10a/: the regenerated CSV/JSON/MD files, for audit
+
+
+def archive_regenerated(clone: Path, dest: Path) -> int:
+    """Copy every regenerated text result (not the kept inputs or prose, not figures) to dest."""
+    dest = Path(dest)
+    if dest.exists():
+        shutil.rmtree(dest)
+    keep = set(KEEP_8A) | set(HANDWRITTEN) | set(B3_INPUTS) | {REPRO_REPORT}
+    n = 0
+    res = Path(clone) / "results"
+    for p in sorted(res.rglob("*")):
+        rel = p.relative_to(res).as_posix()
+        if p.is_file() and rel not in keep and not rel.startswith(ARCHIVE_DIR) and p.suffix in (".csv", ".json", ".md", ".idx"):
+            (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(p, dest / rel)
+            n += 1
+    for f in ("numbers.tex", "numbers_list.md"):
+        if (Path(clone) / "report" / f).exists():
+            (dest / "report").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(Path(clone) / "report" / f, dest / "report" / f)
+            n += 1
+    return n
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Stage 10A clean-clone reproduction")
     ap.add_argument("--out", type=Path, default=REPRO_OUT, help="EMPTY output folder (or an unfinished one to resume)")
     ap.add_argument("--core-only", action="store_true", help="skip the bonus experiments B4, B3, B5")
     ap.add_argument("--kaggle", action="store_true", help="download CIFAKE again from Kaggle and compare")
     ap.add_argument("--allow-cpu", action="store_true", help="run the GPU steps on CPU (slow)")
+    ap.add_argument("--compare-only", action="store_true",
+                    help="finished run: redo only the comparison (and the steps named in --rerun) with this code")
+    ap.add_argument("--rerun", nargs="*", default=[], help="with --compare-only: steps to run again with this code")
     ap.add_argument("--worker", help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
 
@@ -564,9 +600,25 @@ def main(argv=None):
     dirty = git("status", "--porcelain", "--untracked-files=no", cwd=src)
     if dirty:
         print("NOTE: this repository has uncommitted changes; they are NOT part of the clean clone:\n" + dirty)
-    resume = check_out_dir(out, commit)
+    if args.compare_only:
+        state = State(out)
+        if not state.done("prepare") or not state.done("data"):
+            raise SystemExit(f"--compare-only needs a finished run in {out}")
+        state.data.setdefault("compare_commits", []).append(commit)
+        clone = out / "clone"
+        if args.rerun:                                # update the clone's code to THIS commit, then re-run
+            git("fetch", "--quiet", str(src), cwd=clone)
+            git("checkout", "--quiet", commit, cwd=clone)
+            for name in args.rerun:
+                state.data["done"].pop(name, None)
+            state.data.setdefault("rerun", {}).update({n: commit for n in args.rerun})
+        state.save()
+        resume = True
+    else:
+        resume = check_out_dir(out, commit)
     out.mkdir(parents=True, exist_ok=True)
     state = State(out)
+    run_commit = state.data.get("commit", commit)
     if not resume:
         state.data.update(commit=commit, started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
         state.save()
@@ -597,6 +649,8 @@ def main(argv=None):
     except ImportError:
         gpu, device = False, "CPU"
     steps = [s for s in STEPS if not (args.core_only and s[0] in BONUS_STEPS)]
+    if args.compare_only:
+        steps = [s for s in STEPS if state.done(s[0]) or s[0] in args.rerun]
     if not gpu and not args.allow_cpu and any(g and not state.done(n) for n, g, _ in steps):
         raise SystemExit("GPU steps (5B, B4, B5) need a T4 runtime: Runtime -> Change runtime type -> T4 GPU "
                          "(or --allow-cpu, many hours).")
@@ -634,7 +688,7 @@ def main(argv=None):
     }
     if "kaggle" in state.data["done"]["data"]:
         checks["fresh Kaggle download = Stage 1 files"] = True
-    meta = {"commit": commit, "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "device": device,
+    meta = {"commit": run_commit, "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "device": device,
             "steps": [n for n, _, _ in steps],
             "minutes": {n: state.data["done"][n].get("minutes", 0.0) for n, _, _ in steps}}
     text = write_report(out / REPRO_REPORT, rows, checks, meta)
@@ -643,6 +697,12 @@ def main(argv=None):
         extra.append(f"- 8A `{k}` rebuilt from the saved test CSVs: {v}")
     for k, v in weights_identical(out, clone).items():
         extra.append(f"- retrained `{k}` model file bit-identical to the recorded one: {'yes' if v else 'no'}")
+    if state.data.get("compare_commits"):
+        extra.append(f"- comparison redone with the code of commit `{commit[:12]}` (--compare-only)")
+    for n, c in state.data.get("rerun", {}).items():
+        extra.append(f"- step `{n}` re-run with the code of commit `{c[:12]}`")
+    n_arch = archive_regenerated(clone, src / "results" / ARCHIVE_DIR)
+    extra.append(f"- every regenerated CSV/JSON/MD result ({n_arch} files) is archived in `results/{ARCHIVE_DIR}/` for audit")
     text += "\n".join(extra) + "\n"
     (out / REPRO_REPORT).write_text(text, encoding="utf-8")
     shutil.copy2(out / REPRO_REPORT, src / "results" / REPRO_REPORT)

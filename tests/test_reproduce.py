@@ -220,3 +220,25 @@ def test_prepare_data_checks_zip_and_count(tmp_path, monkeypatch):
         rp.prepare_data(tmp_path, zip_path=z, data_root=tmp_path / "data", log=lambda *a, **k: None)
     assert rp.zip_members(z) == {f"train/REAL/{i}.jpg": (i, rp.zipfile.ZipFile(z).getinfo(f"train/REAL/{i}.jpg").CRC)
                                  for i in range(3)}
+
+
+def test_timing_columns_are_listed_not_judged(tmp_path):
+    write_csv(tmp_path / "a.csv", [["C", "val_acc", "fit_seconds"], ["100", "0.8967", "8.2"]])
+    write_csv(tmp_path / "b.csv", [["C", "val_acc", "fit_seconds"], ["100", "0.8967", "13.3"]])
+    r = rp.compare_csv(tmp_path / "a.csv", tmp_path / "b.csv")
+    assert r["status"] == "EXACT" and r["timing_cells_changed"] == 1
+
+
+def test_archive_and_records_skipped(tmp_path):
+    clone = tmp_path / "clone"
+    for rel in ["val_results.csv", "test_results.csv", "fig_x.png", "bonus_b4/b4_summary.md", "frequency_findings.md"]:
+        (clone / "results" / rel).parent.mkdir(parents=True, exist_ok=True)
+        (clone / "results" / rel).write_text("x")
+    n = rp.archive_regenerated(clone, tmp_path / "arch")
+    got = sorted(p.relative_to(tmp_path / "arch").as_posix() for p in (tmp_path / "arch").rglob("*") if p.is_file())
+    assert n == 2 and got == ["bonus_b4/b4_summary.md", "val_results.csv"]
+    old = tmp_path / "old"
+    (old / "repro_10a").mkdir(parents=True)
+    (old / "repro_10a" / "x.csv").write_text("a\n")
+    (old / rp.REPRO_REPORT).write_text("r")
+    assert rp.compare_tree(tmp_path / "new", old) == []
