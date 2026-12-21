@@ -7,6 +7,10 @@ Stable Diffusion 1.4 images) and extend it with classical digital-image-processi
 noise residual statistics, GLCM texture) in an SVM, a pre-registered JPEG-robustness hypothesis, Grad-CAM explanations,
 a failure analysis, three bonus experiments and a live demo.
 
+Live demo: https://huggingface.co/spaces/Hana55/cifake-detector-demo 
+(Hugging Face Space, no installation needed).
+
+  
 Label convention: 0 = REAL, 1 = FAKE. Positive class = FAKE.
 
 ## Results (official test set, n = 20,000, evaluated once in Stage 8A)
