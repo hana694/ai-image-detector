@@ -105,6 +105,44 @@ the B1 JPEG-quality slider (100 → 30, live); a *Final results* tab read from t
 their SHA-256 differs from `results/stage5a_models.json`, `results/cnn_models.json` or `results/bonus_b4/b4_models.json`.
 Options: `python app.py --no-share` (local link only), `--no-b4` (skip the bonus model).
 
+## Submission checklist (Stage 12.4)
+
+Ticked by Hana and Habiba before submission. `python tools/check_submission.py` checks every item a program can check.
+
+**Course pipeline stages**
+
+| | Course pipeline stage | Where we meet it |
+|---|---|---|
+| [x] | 1. Problem + one comparative research question | [`HYPOTHESIS.md`](HYPOTHESIS.md) (pre-registered, Stage 2); report: Introduction, Results (answer to the research question) |
+| [x] | 2. Data, split before tuning | Stages 1–2: `src/data.py`, `src/split.py`, `data/splits/` (hashes below); report: Problem and Data |
+| [x] | 3. Preprocessing, each step justified | Stage 3: `src/preprocess.py`, `src/features/`; report: Methodology |
+| [x] | 4. Core method, Type D (detect, attack, trade-off) | Stages 3–6: features, SVM, CNN, `src/attacks.py`, `src/eval/robustness.py`; report: Methodology, Experiments, Results |
+| [x] | 5. Baseline + classical + learned, same data, same metrics | Stages 5A, 5B: `src/models/`, `src/train.py`; `results/val_results.csv`, `results/test_results.csv` |
+| [x] | 6. Evaluation beyond one score | Stage 6 robustness curves (`results/fig_*_test.png`) + Stage 4 frequency figures; report: Experiments, Results |
+| [x] | 7. Failure-case analysis | Stage 8B: `src/analysis/failures.py`, `results/errors_findings.md`; report: Failure Analysis |
+| [x] | 8. Intermediate stages + UI | Stage 4 spectra, Stage 7 Grad-CAM (`results/fig_gradcam*.png`), Stage 9 demo (`app.py`) |
+| [x] | 9. Documentation, report, reproducible code | Stages 10A–10C: `reproduce.sh`, `results/reproduction_10a.md`, `report/`, `docs/`, `IMPLEMENTATION_LOG.md` |
+
+**The four required deliverables (D29)**
+
+| | Deliverable | Where |
+|---|---|---|
+| [x] | Complete project code | this repository (`src/`, `tools/`, `tests/`, `notebooks/`); final commit recorded in `docs/stage12_viva_notes.md` |
+| [x] | Final project report | `report/report.pdf`, built from `report/report.tex` |
+| [x] | Working project demo | `app.py` + "Run the demo" above; shown live in the presentation (slide 11) |
+| [x] | The research paper we reproduced | Bird & Lotfi, *IEEE Access* 12 (2024), [doi:10.1109/ACCESS.2024.3356122](https://doi.org/10.1109/ACCESS.2024.3356122), [arXiv:2303.14126](https://arxiv.org/abs/2303.14126) |
+
+**Presentation and submission**
+
+| | Item | Record |
+|---|---|---|
+| [x] | Slides | `slides/CIFAKE_slides.pptx` (11 slides, speaker notes with timings) |
+| [ ] | 12.1 Two timed run-throughs, demo from a fresh Colab CPU runtime | `docs/stage12_viva_notes.md` §2 |
+| [ ] | 12.2 / 12.3 Viva drills (3 own-code + 2 other's-code questions each) | `docs/stage12_viva_notes.md` §3, questions in `docs/viva_question_bank.md` |
+| [ ] | 12.5 Submitted through the course channel | `docs/stage12_viva_notes.md` §4 |
+| [ ] | Signed off by Hana | |
+| [ ] | Signed off by Habiba | |
+
 ## Split hashes
 
 Created by `python -m src.split` (seed 42, 10% validation, stratified).

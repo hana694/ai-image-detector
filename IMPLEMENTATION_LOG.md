@@ -246,7 +246,15 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - All numbers come from the report_numbers keys (exported to JSON at build time). Charts are native (test accuracy bars, JPEG curve, Cohen's d per ring), not table screenshots. Images: tiles cut from results/fig_samples.png (training images), fig_spectrum_diff, the Grad-CAM mean panel, and demo screenshot 2 as the backup.
 - Built with pptxgenjs (generator kept at /mnt/project-files/code/build_tools/make_slides.js). Package validation passed; every slide rendered and checked (no overflow). Unverified wording removed from the notes ("people usually get half right").
 - Open: backup GIF of the JPEG slider (record during demo run, insert on slide 11); 2 timed run-throughs (12.1).
-- STAGE 11: (fill in) after Hana's review and push.
+- STAGE 11 COMPLETE: pushed 87cd001 (2026-12-21). The backup GIF of the JPEG slider is recorded in Stage 12 (run-through 1).
+
+## Stage 12 records — rehearsal, viva drills, submission (Hana, both present)
+- Prepared: docs/viva_question_bank.md (5 what-happens-if questions for each of FFT/radial, residual/GLCM, SVM, CNN, Grad-CAM, JPEG robustness, each with a one-line code change and its effect, plus 10 general questions). Every effect is labelled MEASURED (with the results file), FROM THE CODE, or EXPECTED (not run); no new experiment was run for it.
+- README "Submission checklist (Stage 12.4)": the 9 course pipeline stages, the 4 deliverables (D29), slides, run-throughs, drills, submission, sign-off.
+- tools/check_submission.py: checks key files, split hashes, git clean + pushed, the test suite, the 8A lock and hashes (results/ + Drive results_8a/), every report number, the demo weights' SHA-256, the slides, the paper citation, all viva notes, open log lines, and the README ticks (--final: unticked = FAIL). Reads files only; never opens a test image. tests/test_check_submission.py.
+- report/report.pdf is now tracked (.gitignore exception) so the submitted PDF is in the repository.
+- 12.1 run-throughs, 12.2/12.3 drills, 12.5 submission: recorded in docs/stage12_viva_notes.md. (fill in)
+- STAGE 12: (fill in) check_submission --final ALL PASSED, signed off by both, submitted.
 
 ## Incidents
 - 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.
