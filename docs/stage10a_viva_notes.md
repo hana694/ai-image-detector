@@ -55,4 +55,16 @@ Some inputs are kept. Each one is checked, not trusted:
 - **"What would make it fail?"** Any of these: a changed split, a changed zip, a modified 8A file, a stage that depends on a file that is not committed, or a number that does not reproduce. The report names the exact file and cell.
 
 ## 7. Our actual result
-(Filled in after the Colab run: verdict, counts per status, any CLOSE files and their largest difference, durations.)
+Run by Hana on a Colab T4 on 2026-12-20/21, from commit `ada9344`, in about 85 minutes. B4 took 37 min, 5A 13 min, 5B 8 min, 6 7 min, B5 7 min, and 3 took 5 min. The comparison was redone with the fixed comparator (`69956a3`, `--compare-only --rerun stage8b`). Full reading: `results/reproduction_10a_findings.md`.
+- **Strict verdict: NOT REPRODUCED.** Counts: 27 EXACT, 4 CLOSE, 24 DIFFERENT, 0 MISSING, 10 REDRAWN, 13 INPUT, 6 PROSE. All 5 checks passed: zip SHA, split hashes, 8A hashes, 8A tables and figures rebuilt, test script never called.
+- **Exact:** data, splits, Stage 3/4 spectra and radial figures, Stage 8B tables and figures, and the 20k subsample. The final SVM has identical validation metrics, and under the 12 attacks it differs by at most 1 image.
+- **CLOSE:** `frequency_stats` (7×10⁻⁷), `svm_grid` and `feature_ablation` (≤1 image, support vectors ±3; timing columns not judged), and `stage5a_models.json` (baseline 67.35 vs 67.25).
+- **DIFFERENT:** 22 of the 24 files come from the CNN. Retraining on the GPU gave 93.81 ± 0.31 instead of 93.85 ± 0.19, with different best epochs. The other 2 are `baseline_grid` (lbfgs iteration counts) and `errors.md` (a trailing space, and 78.52 vs 78.51).
+- **Conclusions:** all hold under the decision rules fixed in advance: D9, the validation hypothesis (5.83 vs 5.69, a small margin), B4 for both models, B5 worse, the Grad-CAM centre share, and B3 detecting SD 1.5 and Wukong only.
+- **Two bugs in my own reproduction script were found by this run and fixed:** timing columns had been judged, and Stage 8B left out `fig_category_check.png`.
+
+### Likely viva questions on this result
+- *So your project is not reproducible?* The CPU pipeline and the data are reproducible exactly, and the test results are verified by hash. The GPU CNN is reproducible statistically: three seeds land within each other's spread, and every conclusion is unchanged. We report the strict verdict honestly instead of changing the rule afterwards.
+- *Why isn't GPU training bit-exact if you set seeds?* Seeds fix the starting weights and the batch order. Some CUDA kernels add numbers in a different order each time, and `warn_only=True` allows them. Rounding differences grow over thousands of updates, early stopping then picks a different epoch, and the final weights differ. (This is the most likely cause; we did not run a dedicated same-runtime test.)
+- *Why did the logistic regression change too?* lbfgs stopped after a different number of iterations (1774 vs 1848). The likely cause is a different CPU or BLAS threading on the T4 runtime. The effect is 10 images out of 10,000.
+- *Doesn't the smaller hypothesis margin worry you?* Yes. The margin is small in every run (validation 0.57 and then 0.14; test 0.61 with bootstrap CI [+0.06, +1.13]). So we call the hypothesis supported, but weakly.

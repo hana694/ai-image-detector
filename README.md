@@ -75,6 +75,13 @@ saved files, regenerates `report/numbers.tex`, and compares every file with the 
 per-file table are written to [`results/reproduction_10a.md`](results/reproduction_10a.md). About 2 hours;
 `--core-only` skips the bonuses. It never runs the 8A test script. `notebooks/reproduce.ipynb` does the same.
 
+**Our result (T4, Dec 2026):** strict verdict NOT REPRODUCED. The data, splits, features, frequency analysis and final
+SVM reproduce exactly, and the 8A test files pass their hash check. The GPU-trained CNN is not bit-reproducible
+(93.81 ± 0.31 vs 93.85 ± 0.19 on validation), so every CNN-derived number moves within seed-to-seed variation.
+Every conclusion holds under the decision rules fixed in advance. Details are in
+[`results/reproduction_10a_findings.md`](results/reproduction_10a_findings.md). If you only want to redo the
+comparison: `python -m src.reproduce --compare-only [--rerun <steps>]`.
+
 ## Run the demo (Stage 9)
 
 Deliverable: `app.py` (launcher) + `src/demo/app.py` (the app) + this launch procedure. A **CPU runtime is enough**.
