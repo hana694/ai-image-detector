@@ -1,0 +1,159 @@
+% =====================================================================
+% Section 8 - Additional experiments (bonus B4, B3, B5)
+% Final report (Stage 10C). Every number is \RN{key} from
+% tools/report_numbers.py (report/numbers_list.md names its source file).
+% =====================================================================
+\section{Additional Experiments}
+\label{sec:bonus}
+
+Three additional experiments test the explanations above. None of them uses
+the CIFAKE test set: B4 and B5 are evaluated on the validation set, and B3 on
+external images. Their numbers are therefore comparisons between models scored
+on the same images, not new estimates of test accuracy, and they do not change
+the pre-registered verdict of Section~\ref{sec:rq}.
+
+\subsection{B4: JPEG augmentation}
+\label{sec:b4}
+
+If the JPEG Q50 errors come from block artefacts that the models read as a
+generation trace, training on compressed copies should remove them. We
+retrained both learned detectors with JPEG augmentation, a technique Wang et
+al.\ used to make detectors robust to post-processing~\cite{wang2020cnn}. The
+CNN saw every training image at a new random quality between 50 and 100 in
+each epoch, with the same three seeds, initial weights and batch order as
+the core CNNs. The SVM was retrained once with the frozen $C$ and $\gamma$, on
+the same 20{,}000 images, each replaced by one randomly compressed copy. The
+decision rule was written before the run: augmentation helps a model if its
+clean-to-Q50 drop shrinks, and for the CNN only if the change exceeds the seed
+standard deviation.
+
+\begin{table}[t]
+  \centering
+  \caption{B4, validation set (10{,}000 images). CNN: mean $\pm$ std over three
+  seeds. Source: \texttt{results/bonus\_b4/b4\_summary.csv}.}
+  \label{tab:b4}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{CNN} & \multicolumn{2}{c}{SVM} \\
+    & Core & B4 & Core & B4 \\
+    \midrule
+    Clean accuracy (\%) & \RN{b4@cnn@core@clean@acc} $\pm$ \RN{b4@cnn@core@clean@accstd} & \RN{b4@cnn@b4@clean@acc} $\pm$ \RN{b4@cnn@b4@clean@accstd} & \RN{b4@svm@core@clean@acc} & \RN{b4@svm@b4@clean@acc} \\
+    JPEG Q50 accuracy (\%) & \RN{b4@cnn@core@jpeg_q50@acc} $\pm$ \RN{b4@cnn@core@jpeg_q50@accstd} & \RN{b4@cnn@b4@jpeg_q50@acc} $\pm$ \RN{b4@cnn@b4@jpeg_q50@accstd} & \RN{b4@svm@core@jpeg_q50@acc} & \RN{b4@svm@b4@jpeg_q50@acc} \\
+    Drop clean $\to$ Q50 (points) & \RN{b4@cnn@core@jpeg_q50@drop} $\pm$ \RN{b4@cnn@core@jpeg_q50@dropstd} & \RN{b4@cnn@b4@jpeg_q50@drop} $\pm$ \RN{b4@cnn@b4@jpeg_q50@dropstd} & \RN{b4@svm@core@jpeg_q50@drop} & \RN{b4@svm@b4@jpeg_q50@drop} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Augmentation removes most of the quality-50 drop for both models
+(Table~\ref{tab:b4}, Fig.~\ref{fig:b4}): the CNN's drop shrinks from
+\RN{b4@cnn@core@jpeg_q50@drop} to \RN{b4@cnn@b4@jpeg_q50@drop} points, far
+more than the seed spread, and the SVM's from \RN{b4@svm@core@jpeg_q50@drop}
+to \RN{b4@svm@b4@jpeg_q50@drop} points. The cost is a small loss of clean
+accuracy (CNN \RN{b4@cnn@cleancost}, SVM \RN{b4@svm@cleancost} points). The
+gain comes from the false alarms: the augmented models no longer call
+compressed real images generated, which supports the block-artefact
+explanation. As a side effect, the augmented CNN is also
+\RN{b4@cnn@lowpassmin} to \RN{b4@cnn@lowpassmax} points more accurate under
+resizing and blur, presumably because JPEG also removes fine detail and the
+network learned to rely on it less. It still stays far below its clean
+accuracy under these attacks. Augmentation used the same JPEG encoder as the
+evaluation, which is the easiest case; other encoders and double compression
+were not tested.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\linewidth]{bonus_b4/fig_b4_jpeg_curve.png}
+  \caption{B4: validation accuracy against JPEG quality for the core and the
+  JPEG-augmented models. Source: \texttt{results/bonus\_b4/b4\_summary.csv}.}
+  \label{fig:b4}
+\end{figure}
+
+\subsection{B3: other generators}
+\label{sec:b3}
+
+CIFAKE's generated images all come from Stable Diffusion~1.4. To test whether
+the learned trace is a general sign of generation, we applied the frozen
+core models to 2{,}250 images from the validation part of Tiny-GenImage, a
+small public sample of the GenImage benchmark~\cite{zhu2023genimage}: 500 real
+ImageNet photographs and 250 images from each of seven generators. Every image
+was centre-cropped, reduced to $32\times32$ and saved as JPEG quality~75 with
+4:2:0 subsampling, like CIFAKE. The sample contains no Stable Diffusion~1.4
+images, so Stable Diffusion~1.5, which is fine-tuned from~1.4, serves as the
+``same family'' control.
+
+\begin{table}[t]
+  \centering
+  \caption{B3: detection rate (\% of a generator's images called FAKE; for the
+  real photos, \% called REAL) and ROC-AUC against the real photos (0.5 =
+  cannot separate). CNN = mean of three seeds. Source:
+  \texttt{results/bonus\_b3/b3\_results.csv}.}
+  \label{tab:b3}
+  \begin{tabular}{lcccc}
+    \toprule
+    Images & SVM acc. & SVM AUC & CNN acc. & CNN AUC \\
+    \midrule
+    Real (ImageNet) & \RN{b3@svm@real@acc} & -- & \RN{b3@cnn@real@acc} & -- \\
+    SD 1.5          & \RN{b3@svm@sd15@acc} & \RN{b3@svm@sd15@auc} & \RN{b3@cnn@sd15@acc} & \RN{b3@cnn@sd15@auc} \\
+    Wukong          & \RN{b3@svm@wukong@acc} & \RN{b3@svm@wukong@auc} & \RN{b3@cnn@wukong@acc} & \RN{b3@cnn@wukong@auc} \\
+    ADM             & \RN{b3@svm@adm@acc} & \RN{b3@svm@adm@auc} & \RN{b3@cnn@adm@acc} & \RN{b3@cnn@adm@auc} \\
+    BigGAN          & \RN{b3@svm@biggan@acc} & \RN{b3@svm@biggan@auc} & \RN{b3@cnn@biggan@acc} & \RN{b3@cnn@biggan@auc} \\
+    GLIDE           & \RN{b3@svm@glide@acc} & \RN{b3@svm@glide@auc} & \RN{b3@cnn@glide@acc} & \RN{b3@cnn@glide@auc} \\
+    Midjourney      & \RN{b3@svm@midjourney@acc} & \RN{b3@svm@midjourney@auc} & \RN{b3@cnn@midjourney@acc} & \RN{b3@cnn@midjourney@auc} \\
+    VQDM            & \RN{b3@svm@vqdm@acc} & \RN{b3@svm@vqdm@auc} & \RN{b3@cnn@vqdm@acc} & \RN{b3@cnn@vqdm@auc} \\
+    \midrule
+    All images      & \RN{b3@svm@all@acc} & \RN{b3@svm@all@auc} & \RN{b3@cnn@all@acc} & \RN{b3@cnn@all@auc} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The CIFAKE detectors do not generalise across generators
+(Table~\ref{tab:b3}): over all images both are close to chance (AUC
+\RN{b3@svm@all@auc} and \RN{b3@cnn@all@auc}). Two generators are still
+detected: Stable Diffusion~1.5 (CNN AUC \RN{b3@cnn@sd15@auc}) and Wukong
+(\RN{b3@cnn@wukong@auc}). GenImage describes Wukong as a diffusion-based
+text-to-image model and reports that detectors trained on Stable Diffusion
+transfer well to it~\cite{zhu2023genimage}; it does not state that Wukong
+uses Stable Diffusion's architecture, so we only call it ``closely related''.
+For the other five generators every AUC is at or below about 0.5. The
+frequency analysis explains why (Fig.~\ref{fig:b3}). In CIFAKE, generated
+images have \emph{more} energy in the three highest rings (mean Cohen's
+$d=\RN{b3@topd@cifake}$). Among the external generators only SD~1.5
+($\RN{b3@topd@sd15}$) and Wukong ($\RN{b3@topd@wukong}$) share this excess;
+ADM, BigGAN, GLIDE, Midjourney and VQDM have \emph{less} high-frequency energy
+than the real photos ($d$ from \RN{b3@topd@vqdm} to \RN{b3@topd@midjourney}).
+The trace our detectors learned is therefore a fingerprint of the Stable
+Diffusion family rather than a general property of generated images, which
+agrees with the generator-specific traces reported by Corvi
+et~al.~\cite{corvi2023detection}. Part of the drop also comes from the change
+of domain: the CNN calls only \RN{b3@cnn@real@acc}\% of the ImageNet photos
+real.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\linewidth]{bonus_b3/fig_b3_radial_d.png}
+  \caption{B3: Cohen's $d$ per radial frequency ring, generated minus real, for
+  each external generator and for CIFAKE's training set. Source:
+  \texttt{results/bonus\_b3/b3\_frequency.csv}.}
+  \label{fig:b3}
+\end{figure}
+
+\subsection{B5: a CNN with an FFT input channel}
+\label{sec:b5}
+
+If high-frequency energy is the key evidence, giving the CNN the spectrum
+directly might help. We added the standardised log-magnitude spectrum of the
+grey image as a fourth input channel and otherwise trained exactly like the
+core CNN (three seeds, validation only, decision rule fixed in advance). It
+does not help. Clean accuracy falls from \RN{b5@core@clean@acc} $\pm$
+\RN{b5@core@clean@accstd} to \RN{b5@hybrid@clean@acc} $\pm$
+\RN{b5@hybrid@clean@accstd}\%, a loss far larger than the seed spread. The
+quality-50 drop does not change (\RN{b5@core@jpeg_q50@drop} vs
+\RN{b5@hybrid@jpeg_q50@drop} points), and under resizing and blur the hybrid
+loses another \RN{b5@lowpasslossmin} to \RN{b5@lowpasslossmax} points (AUC
+\RN{b5@hybrid@blur_s1.0@auc} vs \RN{b5@core@blur_s1.0@auc} at blur
+$\sigma=1$). The hybrid also reaches its best validation loss earlier, so the
+extra input makes the training images easier to fit without generalising
+better. Together with B4 and B3, this suggests that leaning harder on the
+high-frequency trace buys little accuracy and costs robustness and
+generality. The conclusion concerns this one design only (the spectrum as an
+image channel); a separate branch for frequency features was not tested.

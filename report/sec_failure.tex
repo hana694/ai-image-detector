@@ -1,0 +1,107 @@
+% =====================================================================
+% Section 7 - Failure analysis
+% Final report (Stage 10C). Every number is \RN{key} from
+% tools/report_numbers.py (report/numbers_list.md names its source file).
+% =====================================================================
+\section{Failure Analysis}
+\label{sec:failure-all}
+
+\subsection{Failure modes under degradation (validation)}
+\label{sec:failure}
+
+Precision and recall show that the SVM fails in two opposite ways
+(Table~\ref{tab:failure}). Under blur and resizing, recall for generated
+images collapses while precision stays high: once the fine detail is removed,
+generated images lose the excess high-frequency energy that identifies them,
+and the SVM labels almost every image as real. Under JPEG quality~50 the
+opposite happens: recall rises slightly and precision falls, i.e.\ the
+accuracy loss comes from real images being flagged as generated. Our
+explanation is that strong quantisation adds $8\times8$ block edges and
+ringing, new high-frequency structure that the SVM reads as a generation
+trace. The test-set error analysis (Section~\ref{sec:failure-test}) and the
+JPEG-augmentation experiment (Section~\ref{sec:b4}) both support it. In short,
+low-pass processing hides generated images, while heavy compression makes
+real images look generated.
+
+\begin{table}[t]
+  \centering
+  \caption{SVM precision and recall (\%, positive class = FAKE) under selected
+  degradations. Source: \texttt{results/val\_robustness.csv}.}
+  \label{tab:failure}
+  \begin{tabular}{lccc}
+    \toprule
+    Degradation & Accuracy & Precision & Recall \\
+    \midrule
+    clean               & \RN{rob@svm@clean@acc}        & \RN{rob@svm@clean@prec}        & \RN{rob@svm@clean@rec} \\
+    JPEG Q50            & \RN{rob@svm@jpeg_q50@acc}     & \RN{rob@svm@jpeg_q50@prec}     & \RN{rob@svm@jpeg_q50@rec} \\
+    blur $\sigma=0.5$   & \RN{rob@svm@blur_s0.5@acc}    & \RN{rob@svm@blur_s0.5@prec}    & \RN{rob@svm@blur_s0.5@rec} \\
+    blur $\sigma=1$     & \RN{rob@svm@blur_s1.0@acc}    & \RN{rob@svm@blur_s1.0@prec}    & \RN{rob@svm@blur_s1.0@rec} \\
+    resize $\times0.5$  & \RN{rob@svm@resize_x0.5@acc}  & \RN{rob@svm@resize_x0.5@prec}  & \RN{rob@svm@resize_x0.5@rec} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Failure analysis on the test set}
+\label{sec:failure-test}
+
+Stage 8B analysed the errors of the three reference models on the clean
+test images, using only the saved Stage 8A predictions. Each error was checked
+against measurable properties with rules written into the code before the
+errors were inspected: high-frequency energy outside the typical range of its
+true class (the ``texture'' flag: below the 25th percentile for generated
+images, above the 75th for real images, so 25\% are expected by chance),
+extreme colour saturation (10\% expected), the CIFAR-10 category, and whether
+all three models fail on the same image.
+
+\paragraph{Texture is the main cause.} The baseline makes
+\RN{err@base@clean@n} errors, the SVM \RN{err@svm@clean@n} and the reference
+CNN \RN{err@cnn@clean@n}. For the SVM, \RN{err@svm@f2r@texture@share}\% of the
+generated images it calls real have unusually little high-frequency energy
+(\RN{err@svm@f2r@texture@enrich} times the chance level), and
+\RN{err@svm@r2f@texture@share}\% of the real images it calls generated have
+unusually much (\RN{err@svm@r2f@texture@enrich} times). The CNN shows the same
+pattern, slightly weaker (\RN{err@cnn@f2r@texture@share}\% and
+\RN{err@cnn@r2f@texture@share}\%). For the pixel baseline the shares are at
+chance (\RN{err@base@f2r@texture@share}\% and \RN{err@base@r2f@texture@share}\%),
+as expected for a model that does not measure texture. Both learned detectors
+have therefore learned the rule ``more fine detail means generated'', which
+is the class difference found in Section~\ref{sec:freq-results}: a smooth
+generated image (blurred background, flat sky or water) looks real, and a
+highly textured real photograph looks generated.
+
+\paragraph{Other causes.} \RN{err@foolsall@n} images
+(\RN{err@foolsall@pct}\% of the test set) fool all three models. Among the
+CNN's errors they are about five to six times more frequent than they would
+be if the models failed independently, so these images carry none of the cues
+any model uses. Without the generation records we cannot tell whether they are
+very realistic fakes or label errors, so we do not relabel them. Error rates
+also depend strongly on the CIFAR-10 category for the two learned detectors
+(Fig.~\ref{fig:category}): \emph{bird} and \emph{ship} are the hardest
+(SVM \RN{cat@svm@bird@all}\% and \RN{cat@svm@ship@all}\%, CNN
+\RN{cat@cnn@bird@all}\% and \RN{cat@cnn@ship@all}\%) and \emph{frog} the
+easiest (SVM \RN{cat@svm@frog@all}\%, CNN \RN{cat@cnn@frog@all}\%), while the
+baseline is uniformly poor (\RN{cat@base@min}--\RN{cat@base@max}\% in every
+category). Extreme colour does not explain the errors: its share stays near
+the expected 10\% for every model (for example SVM
+\RN{err@svm@f2r@colour@share}\% and CNN \RN{err@cnn@f2r@colour@share}\% of
+generated images called real).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{fig_error_by_category.png}
+  \caption{Clean test error rate per CIFAR-10 category and model, with 95\%
+  confidence intervals. Source: \texttt{results/error\_by\_category.csv}.}
+  \label{fig:category}
+\end{figure}
+
+\paragraph{Degradations change the direction of the errors.} The degraded
+predictions confirm the texture explanation. After resize $\times0.75$,
+\RN{err@svm@resize_x0.75@f2r} of the SVM's \RN{err@svm@resize_x0.75@n} errors
+and \RN{err@cnn@resize_x0.75@f2r} of the CNN's \RN{err@cnn@resize_x0.75@n} are
+generated images called real: low-pass processing removes the excess fine
+detail and the fakes pass as real. JPEG quality~50 does the opposite:
+\RN{err@svm@jpeg_q50@r2f} of the SVM's \RN{err@svm@jpeg_q50@n} errors and
+\RN{err@cnn@jpeg_q50@r2f} of the CNN's \RN{err@cnn@jpeg_q50@n} are real images
+called generated, because block artefacts add new high-frequency structure.
+Both learned detectors are therefore reading high-frequency energy, which is
+exactly what simple image processing removes or adds.

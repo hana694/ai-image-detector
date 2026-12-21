@@ -37,7 +37,7 @@ and `results/test_robustness.csv`; all 12 degradations, the hypothesis test and 
 | `results/` | every table, CSV and figure; Stage 8A test outputs with `TEST_SHA256SUMS.txt` and `TEST_RUN.lock` |
 | `data/splits/` | the frozen train / val / test index files (hashes below) |
 | `docs/` | per-stage viva notes, handoff and review records |
-| `report/` | LaTeX report sources; `numbers.tex` is generated from `results/` by `tools/report_numbers.py` |
+| `report/` | the final report: `report.tex` + one `sec_*.tex` per section; `numbers.tex` is generated from `results/` by `tools/report_numbers.py` (`numbers_list.md` names each number's source) |
 | `app.py` | the demo launcher (Stage 9) |
 | `reproduce.sh` | clean-clone reproduction of everything (Stage 10A) |
 | `IMPLEMENTATION_LOG.md` | what was run, when, on which hardware, with which result |

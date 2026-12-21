@@ -232,7 +232,14 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Checked before keeping: the Grad-CAM "REAL strongest on the top border" claim holds (13x13 mean map). "Wukong is SD-based" is NOT stated in GenImage (it says diffusion-based, and that SD-trained detectors transfer to it), so the report says "closely related". This closes the B3 open item.
 - `tools/report_numbers.py` extended: 8A test numbers, the hypothesis margin from unrounded drops (+0.61; tables.md shows +0.60 from rounded accuracies; hashed file not edited), the bootstrap CI copied from tables.md, 8B shares/categories/error directions, B4/B3/B5 summaries, and 10A counts + rerun CNN. 1,763 numbers; none missing in either section.
 - tests/test_report_numbers.py: the 10B.2 test is now strict (no missing key at all), plus 2 new tests (test/hypothesis; 8B/bonus/10A) -> 138 tests. `report/draft_10B.tex` compiles both sections (18 pages, 0 undefined refs, 0 "??", checked locally with TeX Live). New notebook `notebooks/10b_report_numbers.ipynb` + full_project section (generator code inline, run + key-number cells).
-- STAGE 10B: (fill in) after Hana's review and push.
+- STAGE 10B COMPLETE: pushed ff4bd41 (2026-12-21).
+
+## Stage 10C records — report assembly (Hana)
+- report/report.tex (title, abstract) + 10 section files in the course order: sec_intro (NEW 10C.1), sec_related, sec_data (NEW 10C.1), sec_methods, sec_experiments, sec_results, sec_failure, sec_bonus, sec_repro, sec_conclusion (NEW 10C.3 limitations + conclusion + code availability + AI-assistance statement, D24). The 10B files were split into these sections (methods separated from results), and sec_related_methods.tex + draft_10B*.tex were deleted (history in ff4bd41).
+- Corrected while merging: "every CIFAKE file is Q75" -> "all 200 sampled files" (Stage 1.5 checked a sample of 100 per class).
+- report_numbers.py: Stage 1 keys (file counts, format check: 200/200 Q75 4:2:0 32x32, mean 924 vs 933 bytes) -> 1,773 numbers. tests/test_report_numbers.py: every section included once, every \RN key exists in all parts, every \ref has one \label -> 139 tests. Notebook 10b_report_numbers checks every section file.
+- Local compile (TeX Live): 22 pages, 0 undefined refs, 0 "??". report_overleaf.zip (sources + the 20 figures used) compiles standalone. Approximate prose numbers (0.3 / 8-10 / 4-5 points / 3x) checked by hand against the CSVs.
+- STAGE 10C: (fill in) after Hana's review and push (Overleaf compile).
 
 ## Incidents
 - 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.

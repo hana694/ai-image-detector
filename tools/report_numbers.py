@@ -110,6 +110,7 @@ def collect():
         add("freq@residual@dmin", f"{min(res):+.2f}", "frequency_stats.csv (residual, rings 1-15, min d)")
         add("freq@residual@dmax", f"{max(res):+.2f}", "frequency_stats.csv (residual, rings 1-15, max d)")
 
+    collect_stage1(add)
     collect_stage5b_7_66(add)
     collect_stage8a(add)
     collect_stage8b(add)
@@ -195,6 +196,23 @@ def collect_stage5b_7_66(add):
         cnn_mean = statistics.mean(100 * float(r["acc_drop_vs_clean"]) for r in cnn)
         add("hyp@val@q50@margin", signed(svm_drop - cnn_mean),
             "val_robustness.csv (SVM jpeg_q50 drop) minus mean CNN seed drop (val_robustness_cnn_seeds.csv)")
+
+
+def collect_stage1(add):
+    """Stage 1 data check: file counts per split/class and the JPEG format check of a sample."""
+    fmt = lambda v: f"{int(v):,}".replace(",", "{,}")
+    for r in read("data_stats.csv"):
+        add(f"data@{r['split']}@{r['class'].lower()}@n", fmt(r["n_files"]), f"data_stats.csv ({r['split']}, {r['class']})")
+    rows = read("format_check.csv")
+    if rows:
+        src = f"format_check.csv ({len(rows)} sampled training files)"
+        add("fmt@n", str(len(rows)), src)
+        add("fmt@q75", str(sum(r["jpeg_quality"] == "75" and r["quality_exact"] == "True" for r in rows)), src + ", quality 75 exact")
+        add("fmt@sub420", str(sum(r["subsampling"] == "4:2:0" for r in rows)), src + ", 4:2:0")
+        add("fmt@size32", str(sum(r["size"] == "32x32" for r in rows)), src + ", 32x32")
+        for lab, name in (("0", "real"), ("1", "fake")):
+            b = [int(r["bytes"]) for r in rows if r["label"] == lab]
+            add(f"fmt@bytes@{name}", f"{statistics.mean(b):.0f}", src + f", mean file size label {lab}")
 
 
 TEST_MODEL_KEYS = {"baseline_logreg_pixels": "base", "svm_rbf_dip_features": "svm", "cnn_mean": "cnn",

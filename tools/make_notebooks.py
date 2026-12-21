@@ -396,13 +396,13 @@ display(Markdown((REPO / 'results' / 'reproduction_10a.md').read_text()))""")
 
 
 block('s10b')
-md("---\n## Stage 10B — Report numbers (final sections 10B.1 + 10B.2)\n\nEvery number in the report is a LaTeX macro `\\RN{key}` generated here from the result files (`results/`, including the locked Stage 8A files, 8B, the bonuses and the 10A reproduction). Nothing is typed by hand; a missing key prints a red **??** in the PDF. Reads files only: no model is run and no image is opened. **CPU runtime is enough.**")
+md("---\n## Stage 10B/10C — Report numbers (final report)\n\nEvery number in the report is a LaTeX macro `\\RN{key}` generated here from the result files (`results/`, including the locked Stage 8A files, 8B, the bonuses and the 10A reproduction). Nothing is typed by hand; a missing key prints a red **??** in the PDF. Reads files only: no model is run and no image is opened. **CPU runtime is enough.**")
 add("tools/report_numbers.py", [("main", "report_numbers_main"), ("RESULTS", "RN_RESULTS")])
-code("""# 10B: regenerate report/numbers.tex + report/numbers_list.md, then check that every \\RN{key} used in the two sections exists
+code("""# 10B: regenerate report/numbers.tex + report/numbers_list.md, then check that every \\RN{key} used in the report exists
 report_numbers_main()
 import re
 keys = {k for k, _, _ in collect()}
-for tex in ['sec_related_methods.tex', 'sec_experiments.tex']:
+for tex in sorted(p.name for p in (REPO / 'report').glob('sec_*.tex')) + ['report.tex']:
     text = '\\n'.join(re.sub(r'(?<!\\\\)%.*', '', l) for l in (REPO / 'report' / tex).read_text().splitlines())
     used = set(re.findall(r'\\\\RN\\{([^}]*)\\}', text))
     print(f'{tex}: {len(used)} numbers used, missing: {sorted(used - keys) or "none"}')""")
@@ -494,7 +494,7 @@ TITLES = {"s1": "01 — Stage 1: Data acquisition and verification", "s2": "02 �
           "b5": "B5 — Bonus B5: Hybrid CNN with an FFT channel (validation only)",
           "s9": "09 — Stage 9: Demo (Gradio app + B1 JPEG slider)",
           "s10a": "10A — Stage 10A: Clean-clone reproduction",
-          "s10b": "10B — Stage 10B: Report numbers for the final sections"}
+          "s10b": "10B/10C — Report numbers for the final report"}
 FILES = {"s1": "01_data.ipynb", "s2": "02_splits.ipynb", "s3": "03_features.ipynb", "s4": "04_frequency.ipynb", "s5": "05_models.ipynb", "s6": "06_robustness.ipynb", "s5b": "05b_cnn.ipynb", "s7": "07_gradcam.ipynb", "s8a": "08a_test_run.ipynb", "s8b": "08b_failures.ipynb", "b4": "bonus_b4_jpeg_aug.ipynb", "b3": "bonus_b3_cross_generator.ipynb", "b5": "bonus_b5_hybrid_fft.ipynb", "s9": "09_demo.ipynb", "s10a": "reproduce.ipynb", "s10b": "10b_report_numbers.ipynb"}
 RULE = "**Test-set rule:** before Stage 8A test images are only counted and listed, never opened; no test features exist."
 NOTE = ("All code is written out in this notebook (generated from the repository's `src/` files, so it is identical to them). "

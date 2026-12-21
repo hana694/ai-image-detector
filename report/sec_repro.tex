@@ -1,0 +1,39 @@
+% =====================================================================
+% Section 9 - Reproducibility (Stage 10A)
+% Final report (Stage 10C). Every number is \RN{key} from
+% tools/report_numbers.py (report/numbers_list.md names its source file).
+% =====================================================================
+\section{Reproducibility}
+\label{sec:repro}
+
+To check that the results follow from the committed code, a script
+(\texttt{reproduce.sh}) cloned the repository into an empty folder, deleted
+all results, models, caches and split files, and re-ran every stage on a
+Colab T4 GPU: data check, split, features, frequency analysis, baseline and
+SVM, the three CNNs, robustness, Grad-CAM, failure analysis and the three
+bonuses. The locked test outputs were not regenerated; they were verified
+against their SHA-256 hashes, and the test tables and figures were rebuilt
+from them, giving byte-identical figures. The script then compared every
+regenerated file with the committed one, using a strict rule fixed before the
+run (identical values, or every number within 0.2\%).
+
+Under that rule the verdict is \textbf{\RN{repro@verdict}}:
+\RN{repro@exact} files were identical, \RN{repro@close} within tolerance and
+\RN{repro@different} different. The data, the split files, the frequency
+analysis, the failure analysis and the final SVM were reproduced exactly (SVM
+validation accuracy \RN{repro@svm@acc}\%). Almost all differences come from
+the CNN: training on the GPU is not bit-reproducible even with fixed seeds,
+because some CUDA operations sum numbers in a different order on each run.
+The retrained seeds reached \RN{repro@cnn@s0}, \RN{repro@cnn@s1} and
+\RN{repro@cnn@s2}\% (mean \RN{repro@cnn@mean} $\pm$ \RN{repro@cnn@std}, against
+\RN{cnnval@mean@acc} $\pm$ \RN{cnnval@std@acc} originally), and every
+CNN-dependent file moved within this seed variation. The pixel baseline also
+changed slightly (\RN{repro@base@acc}\% instead of \RN{val@base@acc}\%),
+which we attribute to the optimiser's floating-point arithmetic on a
+different processor. Every conclusion survived. Applied to the regenerated
+numbers, the pre-registered rules give the same answers: the CNN is reproduced,
+the validation hypothesis is supported (SVM drop \RN{repro@svm@q50drop} vs CNN
+\RN{repro@cnn@q50drop} $\pm$ \RN{repro@cnn@q50dropstd} points, again a small
+margin), B4 helps both models, and the B5 hybrid is worse. In short, the
+classical pipeline is reproducible exactly, and the CNN is reproducible
+statistically (details in \texttt{results/reproduction\_10a\_findings.md}).

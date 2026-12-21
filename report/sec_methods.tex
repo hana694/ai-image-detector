@@ -1,0 +1,200 @@
+% =====================================================================
+% Section 4 - Methodology
+% Final report (Stage 10C). Every number is \RN{key} from
+% tools/report_numbers.py (report/numbers_list.md names its source file).
+% =====================================================================
+\section{Methodology}
+\label{sec:methods}
+
+We compare three detectors of increasing capacity on the same images and with
+the same metrics: a linear model on raw pixels (baseline), an SVM on 23
+hand-crafted image-processing features (classical), and the CNN of the
+CIFAKE paper (learned). All three implement one interface: they take a batch
+of $32\times32$ RGB images with 8-bit values and return $P(\text{fake})$ for
+each image, so the evaluation code is identical for every model and every
+detector recomputes its own input from the pixels it is given.
+
+\subsection{Experimental protocol}
+\label{sec:protocol}
+
+All experiments use the CIFAKE dataset~\cite{bird2024cifake} at its native
+resolution of $32\times32$ RGB pixels. The official training set (100{,}000
+images) was split once, stratified by class with a fixed seed (42), into
+90{,}000 training and 10{,}000 validation images; the official test set
+(20{,}000 images) is kept whole. The three index files are frozen and
+identified by their SHA-256 hashes (\texttt{README.md}). Both classes share
+the same file format (Section~\ref{sec:data}), so they cannot be separated by
+file format alone.
+
+Model selection, hyper-parameter tuning, the feature ablation and all
+robustness curves of Section~\ref{sec:experiments} use the \emph{validation} set only. The
+test set is evaluated exactly once, after all models are frozen
+(Stage~8A); its numbers are reported in Section~\ref{sec:test}. The research
+question and its falsification rule were committed to \texttt{HYPOTHESIS.md}
+before any model was trained.
+
+All models are scored by one shared metrics module. The positive class is
+FAKE; we report accuracy, precision, recall, F1, ROC-AUC and the confusion
+matrix. Each model outputs a probability $P(\text{fake})$, thresholded at~0.5.
+With 10{,}000 balanced validation images, the standard error of an accuracy
+near 90\% is about 0.3 percentage points, so differences below roughly half a
+point are not meaningful.
+
+\subsection{Pixel baseline and classical DIP detector}
+\label{sec:detectors}
+
+\paragraph{Baseline.} Logistic regression on the 3{,}072 raw pixel values
+(scaled to $[0,1]$ and standardised), with the regularisation parameter $C$
+chosen on validation from $\{0.001, 0.01, 0.1, 1\}$ (selected $C=\RN{base@C}$).
+It uses no image processing and shows how much of the task a linear rule on
+pixels can solve.
+
+\paragraph{Classical DIP detector.} An RBF-kernel SVM on 23 hand-crafted
+features computed from the grayscale image: a 16-ring radial FFT profile,
+three statistics of the noise residual (mean, variance, kurtosis) and four
+GLCM texture measures~\cite{haralick1973textural} (contrast, homogeneity, energy, correlation). Features
+are standardised with statistics from the training data only. Because kernel
+SVM training scales at least quadratically with the number of samples, the
+SVM is trained on a fixed, class-balanced subsample of \RN{trainsub@size}
+training images; the baseline uses the same images, so the two models differ
+only in their input. $C$ and $\gamma$ were tuned on validation over a
+$3\times3$ grid; \RN{grid@svm@n} settings gave between \RN{grid@svm@accmin}\%
+and \RN{grid@svm@accmax}\% validation accuracy, and the best was
+$C=\RN{svm@C}$, $\gamma=\RN{svm@gamma}$. This value lies at the edge of the
+grid, but the best settings differ by less than half a point (about one
+standard error), so we did not extend the search. The final SVM outputs
+probabilities through Platt scaling~\cite{platt2000probabilistic}.
+
+\subsection{Reproduced CNN}
+\label{sec:cnn}
+
+\paragraph{Architecture.} The network is the one behind the paper's
+\RN{paper@cnn@acc}\%: pixel values are divided by 255, followed by two blocks
+of a $3\times3$ convolution with 128 filters (stride~1, no padding) and ReLU,
+each followed by $2\times2$ max pooling. The resulting
+$6\times6\times128$ map is flattened to 4{,}608 values and passed to a single
+output unit with a sigmoid. The network has \RN{cnn@params} trainable
+parameters and outputs the probability that the image is generated.
+
+\paragraph{What the paper states and what we assumed.} The paper states the
+number of layers and filters, the ReLU activations, stride~1 without padding,
+max pooling, the flatten step, the single sigmoid output and the
+binary cross-entropy loss. It does not state the kernel size, the pooling
+size, the optimiser, the learning rate, the batch size, the number of epochs
+or the weight initialisation. The paper used TensorFlow/Keras and we use
+PyTorch, so for every missing setting we used the Keras default and set it
+explicitly, because several PyTorch defaults differ
+(Table~\ref{tab:cnn-settings}). In particular, PyTorch initialises
+layers differently and uses a different Adam $\epsilon$; leaving these at the
+PyTorch defaults would have trained a different model from the one the paper
+most likely trained. The full list, with the reason for each choice, is in
+\texttt{docs/paper\_settings.md}.
+
+\begin{table}[t]
+  \centering
+  \caption{Training settings of the reproduced CNN. ``Assumed'' = not stated
+  in the paper; we used the Keras default. Source:
+  \texttt{results/cnn\_models.json}.}
+  \label{tab:cnn-settings}
+  \begin{tabular}{lp{8cm}l}
+    \toprule
+    Setting & Value & Status \\
+    \midrule
+    Kernel / pooling size & $3\times3$ / $2\times2$ & assumed \\
+    Input scaling & $x/255$ & assumed factor \\
+    Loss & binary cross-entropy & stated \\
+    Optimiser & Adam~\cite{kingma2015adam}, learning rate \RN{cnn@lr}, $\beta=(0.9, 0.999)$, $\epsilon=\RN{cnn@eps}$ & assumed \\
+    Initialisation & Glorot uniform~\cite{glorot2010understanding}, zero biases & assumed \\
+    Batch size & \RN{cnn@batch} & assumed \\
+    Epochs & early stopping on validation loss, patience \RN{cnn@patience}, at most \RN{cnn@maxepochs} & assumed \\
+    Regularisation, augmentation & none & none mentioned \\
+    Decision threshold & 0.5 on $P(\text{fake})$ & assumed \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Training.} The network is trained on our 90{,}000 training images.
+After every epoch the loss on the 10{,}000 validation images is computed, and
+training stops when it has not improved for \RN{cnn@patience} epochs; the
+weights of the best epoch are kept. The paper describes only a training and a
+test set, so this validation split is our addition: it is needed to stop
+training without looking at the test set. The order of the training images
+is fixed by the seed and the epoch number, so an interrupted run can be
+resumed and gives the same result.
+
+\paragraph{Seeds.} A single training run can be lucky or unlucky, so we train
+\RN{cnn@nseeds} networks that differ only in their random seed (0, 1 and 2)
+and report the mean and standard deviation. For the analyses that need one
+network (Grad-CAM and the robustness table), we use the seed whose validation
+accuracy is the median of the three, seed~\RN{cnn@refseed}, and call it the
+reference CNN. The reproduction criterion was fixed in advance: a mean
+accuracy within 3 percentage points of the paper's \RN{paper@cnn@acc}\% counts
+as reproduced, 3--6 points below as partially reproduced, and more than
+6 points below means the settings must be checked again.
+
+\subsection{Grad-CAM}
+\label{sec:gradcam}
+
+\paragraph{Method.} Grad-CAM~\cite{selvaraju2017gradcam} shows which regions
+of an image raise the score of a class. Let $A^k$ be the $k$-th feature map of
+a convolutional layer and $y$ the score of the class of interest. Grad-CAM
+weights each map by the average gradient of the score over the map,
+\begin{equation}
+  \alpha_k = \frac{1}{Z}\sum_{i,j}\frac{\partial y}{\partial A^k_{ij}},
+  \qquad
+  L = \mathrm{ReLU}\Big(\sum_k \alpha_k A^k\Big),
+\end{equation}
+where $Z$ is the number of positions in the map. The ReLU keeps only regions
+that increase the score. We implemented this directly with PyTorch hooks
+rather than with a library, so that every step can be checked. We use the
+output of the ReLU after the second convolution ($128$ maps of
+$13\times13$), the last layer that still has a spatial layout. The network
+has one output $z$ (the logit before the sigmoid), so the score for FAKE is
+$y=z$ and the score for REAL is $y=-z$. We take the gradient of the logit
+rather than of the probability because the sigmoid flattens the gradient for
+confident predictions. Each $13\times13$ map is enlarged to $32\times32$ with every cell placed
+at the centre of its receptive field: cell $j$ sees input pixels $2j$ to
+$2j+7$, so its centre is pixel $2j+3.5$; pixels in between are linearly
+interpolated and pixels outside the first and last centre take the nearest
+cell. Plain bilinear resizing would spread the 13 cells over all 32 pixels
+and stretch the map by about 3 pixels on each side. The map is then divided
+by its maximum.
+
+\paragraph{What we analyse.} We apply Grad-CAM to the reference CNN on
+validation images only. A grid of 16 correctly classified real images,
+16 correctly classified generated images and 16 misclassified images (drawn
+with a fixed seed) shows individual maps for the predicted class. To go beyond
+hand-picked examples, we also average the maps for the true class over all
+10{,}000 validation images, per class, and measure the \emph{centre share}:
+the fraction of the map's total mass that falls inside the central
+$16\times16$ pixels, which cover a quarter of the image. A map spread evenly
+over the image has a centre share of 0.25. CIFAKE has no object masks, so the
+centre share is only a coarse stand-in for ``object versus background'',
+since CIFAR-10 objects are usually, but not always, centred.
+
+\paragraph{Limits.} The last convolutional map is only $13\times13$, so one
+cell covers about $2.5\times2.5$ input pixels; the maps locate regions, not
+pixels, and the upsampling only smooths them. Grad-CAM shows where the score
+is sensitive, which is not the same as a causal explanation. Each map is
+normalised to its own maximum, so the averages compare where the evidence
+lies, not how strong it is.
+
+\subsection{Degradations}
+\label{sec:degradations}
+
+To measure robustness, each evaluation image is degraded and the detectors
+are applied to the degraded pixels; cached clean features are never reused.
+The degradations are JPEG re-encoding at quality 100, 95, 90, 75 and 50 (4:2:0
+chroma subsampling, in memory); downscaling by 0.75 and 0.5 followed by
+upscaling back to $32\times32$; Gaussian blur with $\sigma\in\{0.5, 1\}$ pixels;
+and additive Gaussian noise with $\sigma\in\{2, 5\}$ grey levels, with a fixed
+seed. JPEG is the main threat studied by the research question; resizing,
+blur and noise are secondary. PSNR on the luma channel measures how strongly
+each degradation changes the pixels. All models see exactly the same
+degraded pixels, and the robustness tables use the reference CNN. Because
+the pre-registered rule
+compares the SVM's accuracy drop from clean to JPEG quality~50 with the CNN's
+\emph{mean} drop over its seeds, all \RN{cnn@nseeds} CNNs are also run through
+the JPEG and other degradations (\texttt{results/val\_robustness\_cnn\_seeds.csv}).
+As a check, the clean accuracy of every seed in the robustness run matches
+its accuracy from training exactly.

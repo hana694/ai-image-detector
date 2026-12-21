@@ -1,7 +1,8 @@
 """P2-5 (Habiba): checks for tools/report_numbers.py and the report sources.
 
 1. The Stage 5B / 6.6 / 7 numbers are recomputed from the CSVs and must agree.
-2. Every \\RN{key} in both final sections exists (no red ?? anywhere; Stage 10B).
+2. Every \\RN{key} in the final report exists (no red ?? anywhere), report.tex includes
+   every section once, and every \\ref has exactly one \\label (Stage 10C).
 3. Every \\cite key used in report/*.tex is defined in report/refs.bib.
 4. Stage 10B: the test-set, hypothesis, 8B, bonus and 10A numbers are recomputed
    from their result files and must agree.
@@ -59,14 +60,31 @@ def used_keys(tex):
     return set(re.findall(r"\\RN\{([^}]*)\}", text))
 
 
-def test_every_number_in_10B1_exists():
-    missing = used_keys("sec_related_methods.tex") - set(numbers())
-    assert not missing, missing
+REPORT_PARTS = ["sec_intro.tex", "sec_related.tex", "sec_data.tex", "sec_methods.tex", "sec_experiments.tex",
+                "sec_results.tex", "sec_failure.tex", "sec_bonus.tex", "sec_repro.tex", "sec_conclusion.tex"]
 
 
-def test_every_number_in_10B2_exists():
-    missing = used_keys("sec_experiments.tex") - set(numbers())
-    assert not missing, missing
+def test_report_includes_every_section_once():
+    text = strip_comments((REPO / "report" / "report.tex").read_text())
+    inputs = re.findall(r"\\input\{([^}]*)\}", text)
+    assert inputs == ["numbers"] + [p[:-4] for p in REPORT_PARTS]
+    on_disk = sorted(p.name for p in (REPO / "report").glob("sec_*.tex"))
+    assert on_disk == sorted(REPORT_PARTS)
+
+
+def test_every_number_in_the_report_exists():
+    keys = set(numbers())
+    for part in REPORT_PARTS + ["report.tex"]:
+        missing = used_keys(part) - keys
+        assert not missing, (part, missing)
+
+
+def test_every_ref_has_a_label():
+    text = "".join(strip_comments((REPO / "report" / p).read_text()) for p in REPORT_PARTS)
+    labels = set(re.findall(r"\\label\{([^}]*)\}", text))
+    refs = set(re.findall(r"\\ref\{([^}]*)\}", text))
+    assert not refs - labels, refs - labels
+    assert len(re.findall(r"\\label\{([^}]*)\}", text)) == len(labels)  # no duplicate label
 
 
 def test_test_set_numbers_and_hypothesis_verdict():

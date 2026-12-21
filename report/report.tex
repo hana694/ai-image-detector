@@ -1,0 +1,56 @@
+% Final report (Stage 10C). Compile: pdflatex report, bibtex report, pdflatex x2.
+% Overleaf: upload report/ and results/ (with its bonus_b3/ and bonus_b4/ folders) into one project
+% so that the figure paths ../results/ or results/ resolve. Numbers: \input{numbers} (generated).
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+\graphicspath{{../results/}{results/}{./}}
+\input{numbers}
+\title{Real versus AI-Generated Image Detection on CIFAKE:\\
+Reproducing a CNN and Testing Frequency Features under Degradation}
+\author{Hana and Habiba\\\small Digital Image Processing course project}
+\date{\today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We reproduce the convolutional neural network of Bird and Lotfi for detecting
+AI-generated images on the CIFAKE dataset ($32\times32$ pixels, real CIFAR-10
+photographs versus Stable Diffusion~1.4 images) and compare it with a pixel
+baseline and a classical detector: an SVM on 23 Fourier-spectrum, noise-residual
+and texture features. With all settings fixed on a validation split and the
+test set used once, the CNN reaches \RN{test@cnn@acc}\% $\pm$
+\RN{test@cnnstd@acc} accuracy over three seeds (paper: \RN{paper@cnn@acc}\%),
+the SVM \RN{test@svm@acc}\% and the baseline \RN{test@base@acc}\%. A
+pre-registered robustness test asks whether the frequency-feature detector
+stays more accurate than the CNN as JPEG quality drops from 95 to 50. It does
+not: the CNN is more accurate at every quality, and the SVM loses slightly
+more accuracy at quality~50 (\RN{hyp@test@svmdrop} vs \RN{hyp@test@cnnmean}
+points), which supports our prediction, though only weakly. Frequency analysis,
+error analysis and Grad-CAM show that both learned detectors rely on excess
+high-frequency energy in the generated images. As a result, resizing and blur
+hide generated images, while strong compression makes real ones look
+generated. Three further experiments support this explanation: JPEG
+augmentation removes most of the compression weakness, a CNN given the
+spectrum as input becomes more fragile, and the trace is absent in images from
+generators outside the Stable Diffusion family. A clean-clone re-run
+reproduces the classical pipeline exactly and the CNN within seed variation.
+\end{abstract}
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_data}
+\input{sec_methods}
+\input{sec_experiments}
+\input{sec_results}
+\input{sec_failure}
+\input{sec_bonus}
+\input{sec_repro}
+\input{sec_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

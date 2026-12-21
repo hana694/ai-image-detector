@@ -1,0 +1,164 @@
+% =====================================================================
+% Section 6 - Results on the test set
+% Final report (Stage 10C). Every number is \RN{key} from
+% tools/report_numbers.py (report/numbers_list.md names its source file).
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Test-set results}
+\label{sec:test}
+
+All models, thresholds and seeds were frozen at commit \texttt{bb0c2e8}
+before the test set was opened. The test set (20{,}000 images, 10{,}000 per
+class) was then evaluated exactly once, on clean images and under the same
+eleven degradations (Stage~8A). The per-image predictions, the tables and the
+figures were saved together with their SHA-256 hashes
+(\texttt{results/TEST\_SHA256SUMS.txt}); every later stage reads these files
+and never runs a model on test images again.
+
+\begin{table}[t]
+  \centering
+  \caption{Clean test results (20{,}000 images, positive class = FAKE). CNN:
+  mean $\pm$ sample standard deviation over three seeds. ``Test $-$ val.'' =
+  test accuracy minus validation accuracy. Source:
+  \texttt{results/test\_results.csv}.}
+  \label{tab:test-clean}
+  \begin{tabular}{lccccccc}
+    \toprule
+    Model & Acc.\ (\%) & Prec.\ (\%) & Rec.\ (\%) & F1 (\%) & AUC & Test $-$ val. \\
+    \midrule
+    Baseline (pixels, LogReg) & \RN{test@base@acc} & \RN{test@base@prec} & \RN{test@base@rec} & \RN{test@base@f1} & \RN{test@base@auc} & \RN{test@base@minusval} \\
+    SVM (23 DIP features)     & \RN{test@svm@acc}  & \RN{test@svm@prec}  & \RN{test@svm@rec}  & \RN{test@svm@f1}  & \RN{test@svm@auc}  & \RN{test@svm@minusval} \\
+    CNN seed 0 (reference)    & \RN{test@s0@acc}   & \RN{test@s0@prec}   & \RN{test@s0@rec}   & \RN{test@s0@f1}   & \RN{test@s0@auc}   & -- \\
+    CNN seed 1                & \RN{test@s1@acc}   & \RN{test@s1@prec}   & \RN{test@s1@rec}   & \RN{test@s1@f1}   & \RN{test@s1@auc}   & -- \\
+    CNN seed 2                & \RN{test@s2@acc}   & \RN{test@s2@prec}   & \RN{test@s2@rec}   & \RN{test@s2@f1}   & \RN{test@s2@auc}   & -- \\
+    CNN mean $\pm$ std        & \RN{test@cnn@acc} $\pm$ \RN{test@cnnstd@acc} & \RN{test@cnn@prec} $\pm$ \RN{test@cnnstd@prec} & \RN{test@cnn@rec} $\pm$ \RN{test@cnnstd@rec} & \RN{test@cnn@f1} & \RN{test@cnn@auc} & \RN{test@cnn@minusval} \\
+    Paper~\cite{bird2024cifake} & \RN{paper@cnn@acc} & \RN{paper@cnn@prec} & \RN{paper@cnn@rec} & \RN{paper@cnn@f1} & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Clean accuracy and the reproduction check.} Table~\ref{tab:test-clean}
+confirms the validation ranking: the pixel baseline reaches
+\RN{test@base@acc}\%, the DIP-feature SVM \RN{test@svm@acc}\% and the CNN
+\RN{test@cnn@acc}\% $\pm$ \RN{test@cnnstd@acc}. Every model is within half a
+point of its validation accuracy, so model selection on validation did not
+overfit noticeably. The CNN's mean test accuracy is \RN{test@cnn@gap} points
+from the paper's \RN{paper@cnn@acc}\%, inside the $\pm3$-point criterion fixed
+in advance, so the paper's result is \textbf{reproduced}. The three seeds agree
+closely on accuracy (std \RN{test@cnnstd@acc} points) but trade precision
+against recall differently (precision std \RN{test@cnnstd@prec}, recall std
+\RN{test@cnnstd@rec}), which is why we report all three runs.
+
+\begin{table}[t]
+  \centering
+  \caption{Test accuracy (\%) under each degradation. CNN = mean $\pm$ std
+  over three seeds. $\Delta$ = drop from clean accuracy in percentage
+  points. Source: \texttt{results/test\_robustness.csv}.}
+  \label{tab:test-robust}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Degradation & PSNR (dB) & Baseline & SVM & SVM $\Delta$ & CNN & CNN $\Delta$ \\
+    \midrule
+    clean               & --                                  & \RN{test@rob@base@clean@acc}        & \RN{test@rob@svm@clean@acc}        & --                                  & \RN{test@rob@cnn@clean@acc} $\pm$ \RN{test@rob@cnnstd@clean@acc} & -- \\
+    JPEG Q100           & \RN{test@rob@jpeg_q100@psnrluma}    & \RN{test@rob@base@jpeg_q100@acc}    & \RN{test@rob@svm@jpeg_q100@acc}    & \RN{test@rob@svm@jpeg_q100@drop}    & \RN{test@rob@cnn@jpeg_q100@acc} $\pm$ \RN{test@rob@cnnstd@jpeg_q100@acc} & \RN{test@rob@cnn@jpeg_q100@drop} \\
+    JPEG Q95            & \RN{test@rob@jpeg_q95@psnrluma}     & \RN{test@rob@base@jpeg_q95@acc}     & \RN{test@rob@svm@jpeg_q95@acc}     & \RN{test@rob@svm@jpeg_q95@drop}     & \RN{test@rob@cnn@jpeg_q95@acc} $\pm$ \RN{test@rob@cnnstd@jpeg_q95@acc} & \RN{test@rob@cnn@jpeg_q95@drop} \\
+    JPEG Q90            & \RN{test@rob@jpeg_q90@psnrluma}     & \RN{test@rob@base@jpeg_q90@acc}     & \RN{test@rob@svm@jpeg_q90@acc}     & \RN{test@rob@svm@jpeg_q90@drop}     & \RN{test@rob@cnn@jpeg_q90@acc} $\pm$ \RN{test@rob@cnnstd@jpeg_q90@acc} & \RN{test@rob@cnn@jpeg_q90@drop} \\
+    JPEG Q75            & \RN{test@rob@jpeg_q75@psnrluma}     & \RN{test@rob@base@jpeg_q75@acc}     & \RN{test@rob@svm@jpeg_q75@acc}     & \RN{test@rob@svm@jpeg_q75@drop}     & \RN{test@rob@cnn@jpeg_q75@acc} $\pm$ \RN{test@rob@cnnstd@jpeg_q75@acc} & \RN{test@rob@cnn@jpeg_q75@drop} \\
+    JPEG Q50            & \RN{test@rob@jpeg_q50@psnrluma}     & \RN{test@rob@base@jpeg_q50@acc}     & \RN{test@rob@svm@jpeg_q50@acc}     & \RN{test@rob@svm@jpeg_q50@drop}     & \RN{test@rob@cnn@jpeg_q50@acc} $\pm$ \RN{test@rob@cnnstd@jpeg_q50@acc} & \RN{test@rob@cnn@jpeg_q50@drop} \\
+    resize $\times0.75$ & \RN{test@rob@resize_x0.75@psnrluma} & \RN{test@rob@base@resize_x0.75@acc} & \RN{test@rob@svm@resize_x0.75@acc} & \RN{test@rob@svm@resize_x0.75@drop} & \RN{test@rob@cnn@resize_x0.75@acc} $\pm$ \RN{test@rob@cnnstd@resize_x0.75@acc} & \RN{test@rob@cnn@resize_x0.75@drop} \\
+    resize $\times0.5$  & \RN{test@rob@resize_x0.5@psnrluma}  & \RN{test@rob@base@resize_x0.5@acc}  & \RN{test@rob@svm@resize_x0.5@acc}  & \RN{test@rob@svm@resize_x0.5@drop}  & \RN{test@rob@cnn@resize_x0.5@acc} $\pm$ \RN{test@rob@cnnstd@resize_x0.5@acc} & \RN{test@rob@cnn@resize_x0.5@drop} \\
+    blur $\sigma=0.5$   & \RN{test@rob@blur_s0.5@psnrluma}    & \RN{test@rob@base@blur_s0.5@acc}    & \RN{test@rob@svm@blur_s0.5@acc}    & \RN{test@rob@svm@blur_s0.5@drop}    & \RN{test@rob@cnn@blur_s0.5@acc} $\pm$ \RN{test@rob@cnnstd@blur_s0.5@acc} & \RN{test@rob@cnn@blur_s0.5@drop} \\
+    blur $\sigma=1$     & \RN{test@rob@blur_s1.0@psnrluma}    & \RN{test@rob@base@blur_s1.0@acc}    & \RN{test@rob@svm@blur_s1.0@acc}    & \RN{test@rob@svm@blur_s1.0@drop}    & \RN{test@rob@cnn@blur_s1.0@acc} $\pm$ \RN{test@rob@cnnstd@blur_s1.0@acc} & \RN{test@rob@cnn@blur_s1.0@drop} \\
+    noise $\sigma=2$    & \RN{test@rob@noise_s2@psnrluma}     & \RN{test@rob@base@noise_s2@acc}     & \RN{test@rob@svm@noise_s2@acc}     & \RN{test@rob@svm@noise_s2@drop}     & \RN{test@rob@cnn@noise_s2@acc} $\pm$ \RN{test@rob@cnnstd@noise_s2@acc} & \RN{test@rob@cnn@noise_s2@drop} \\
+    noise $\sigma=5$    & \RN{test@rob@noise_s5@psnrluma}     & \RN{test@rob@base@noise_s5@acc}     & \RN{test@rob@svm@noise_s5@acc}     & \RN{test@rob@svm@noise_s5@drop}     & \RN{test@rob@cnn@noise_s5@acc} $\pm$ \RN{test@rob@cnnstd@noise_s5@acc} & \RN{test@rob@cnn@noise_s5@drop} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{fig_jpeg_curve_test.png}\hfill
+  \includegraphics[width=0.49\linewidth]{fig_robustness_resize_test.png}\\[4pt]
+  \includegraphics[width=0.49\linewidth]{fig_robustness_blur_test.png}\hfill
+  \includegraphics[width=0.49\linewidth]{fig_robustness_noise_test.png}
+  \caption{Test accuracy under JPEG re-compression, resizing, blur and noise
+  (20{,}000 images; CNN = mean over three seeds with $\pm$ one std).
+  Source: \texttt{results/test\_robustness.csv}.}
+  \label{fig:test-robust}
+\end{figure}
+
+\paragraph{Robustness on the test set.} Table~\ref{tab:test-robust} and
+Fig.~\ref{fig:test-robust} repeat the validation picture. Re-encoding at
+quality 100 to 75 changes no model by more than about 0.3 points. Quality~50
+costs the SVM \RN{test@rob@svm@jpeg_q50@drop} points and the CNN
+\RN{test@rob@cnn@jpeg_q50@drop} points. Low-pass degradations are much more
+damaging: resize $\times0.5$ and blur $\sigma=1$ bring the SVM to chance
+(\RN{test@rob@svm@resize_x0.5@acc}\% and \RN{test@rob@svm@blur_s1.0@acc}\%)
+and the CNN to \RN{test@rob@cnn@resize_x0.5@acc}\% and
+\RN{test@rob@cnn@blur_s1.0@acc}\%, about the level of the pixel baseline.
+Additive noise hurts the pixel baseline most (\RN{test@rob@base@noise_s5@drop}
+points at $\sigma=5$) and the two learned detectors hardly at all.
+
+\subsection{Answer to the research question}
+\label{sec:rq}
+
+The research question fixed in \texttt{HYPOTHESIS.md} before any model was
+trained asks whether the frequency-feature SVM \emph{stays more accurate} than
+the CIFAKE CNN as JPEG quality drops from 95 to 50. We predicted that it does
+not, because JPEG quantisation removes exactly the high-frequency coefficients
+the SVM's features measure. The prediction is falsified if the SVM's accuracy
+drop from clean to quality~50 is smaller than or equal to the CNN's mean drop
+over its three seeds.
+
+\begin{table}[t]
+  \centering
+  \caption{Pre-registered hypothesis test on the test set (percentage points).
+  Drops are computed from unrounded accuracies. Source:
+  \texttt{results/test\_robustness.csv}; bootstrap interval:
+  \texttt{results/tables.md}.}
+  \label{tab:hypothesis}
+  \begin{tabular}{lc}
+    \toprule
+    Quantity & Value \\
+    \midrule
+    SVM accuracy drop, clean $\to$ Q50 & \RN{hyp@test@svmdrop} \\
+    CNN accuracy drop, seeds 0 / 1 / 2 & \RN{test@rob@s0@jpeg_q50@drop} / \RN{test@rob@s1@jpeg_q50@drop} / \RN{test@rob@s2@jpeg_q50@drop} \\
+    CNN accuracy drop, mean $\pm$ std & \RN{hyp@test@cnnmean} $\pm$ \RN{hyp@test@cnnstd} \\
+    Margin (SVM drop $-$ CNN mean drop) & \RN{hyp@test@margin} \\
+    Paired bootstrap 95\% interval of the margin & [\RN{hyp@test@cilo}, \RN{hyp@test@cihi}] \\
+    \midrule
+    Verdict (pre-registered rule) & prediction \RN{hyp@test@verdict} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Verdict.} The SVM loses \RN{hyp@test@svmdrop} points between
+clean images and quality~50, the CNN \RN{hyp@test@cnnmean} $\pm$
+\RN{hyp@test@cnnstd} points, so the margin is \RN{hyp@test@margin} points and
+the prediction is \textbf{supported} (Table~\ref{tab:hypothesis}). The
+support is weak, and we state this plainly. The margin is smaller than the
+spread between CNN seeds, and \RN{hyp@test@nseedsabove} of the three seeds
+alone drops \emph{more} than the SVM. As a supplementary check (not part of the
+rule), a paired bootstrap over the 20{,}000 test images gives a 95\% interval
+of [\RN{hyp@test@cilo}, \RN{hyp@test@cihi}] points for the margin; this
+interval covers image sampling only, not the choice of seed. The validation
+preview pointed the same way with an equally small margin
+(\RN{rob@svm@jpeg_q50@drop} vs \RN{robseed@mean@jpeg_q50@drop} $\pm$
+\RN{robseed@std@jpeg_q50@drop} points; Section~\ref{sec:cnn-robust}).
+(The test tables in \texttt{results/tables.md} compute the drops from
+accuracies rounded to two decimals and therefore show a margin of +0.60; the
+rule uses the unrounded values above.)
+
+\paragraph{Which model is more accurate at each quality?} The direct answer
+to the research question is \textbf{no}: the SVM is never more accurate than
+the CNN. The CNN leads by \RN{test@cnnminussvm@min} to
+\RN{test@cnnminussvm@max} points at every JPEG quality from 100 to 50 and on
+clean images (Table~\ref{tab:test-robust}), and it is the most accurate model
+under every one of the eleven degradations. The gap is largest at quality~50
+(\RN{test@cnnminussvm@jpeg_q50} points), which is the small extra drop that
+the hypothesis test measures. So the frequency-feature SVM is a strong
+classical detector, \RN{test@svm@acc}\% against \RN{test@base@acc}\% for
+pixels, but it does not beat the learned CNN on CIFAKE, and it is slightly
+more sensitive to strong compression.

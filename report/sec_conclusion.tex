@@ -1,0 +1,96 @@
+% =====================================================================
+% Section 10 - Limitations and conclusion (Stage 10C.3)
+% Final report (Stage 10C). Every number is \RN{key} from
+% tools/report_numbers.py (report/numbers_list.md names its source file).
+% =====================================================================
+\section{Limitations}
+\label{sec:limits}
+
+\paragraph{Resolution.} All images are $32\times32$ pixels. At this size a
+JPEG block covers a quarter of the image width, the Fourier spectrum has only
+16 radial rings, and the Grad-CAM map has only $13\times13$ cells. None of our
+numbers says how the detectors would behave on full-resolution photographs.
+The demo shows the practical consequence: an uploaded photograph must first be
+reduced to $32\times32$, and in our informal tries photographs from outside
+CIFAKE were often misclassified (we did not measure this systematically).
+
+\paragraph{One generator.} Every generated image in CIFAKE comes from Stable
+Diffusion~1.4. The cross-generator test (Section~\ref{sec:b3}) shows that the
+high-frequency trace both learned detectors rely on is a property of the
+Stable Diffusion family: images from five other generators are not detected
+at all. Our accuracy numbers therefore describe the detection of one family of
+generators, not of AI-generated images in general.
+
+\paragraph{CIFAR-10 categories.} The real images come from CIFAR-10 and the
+generated images were prompted with its ten class names, so both classes show
+the same ten kinds of objects at low resolution. Error rates differ strongly
+between categories (Section~\ref{sec:failure-test}), and other content, such
+as faces, text or indoor scenes, was not tested.
+
+\paragraph{Possible file-format confound.} Both classes are JPEG quality~75
+with the same chroma subsampling and almost identical file sizes
+(Section~\ref{sec:data}), so the detectors cannot use the file format itself.
+However, the two classes reached $32\times32$ by different routes: the real
+images were already $32\times32$ in CIFAR-10, which was drawn from a collection
+of tiny images~\cite{krizhevsky2009learning}, while the generated images were
+rendered at $512\times512$ and then downscaled by the dataset authors. We do not
+know the exact downscaling procedure. Part of the high-frequency difference we
+measure may come from this processing history rather than from the generator
+itself, and we could not separate the two.
+
+\paragraph{Experimental design.} The SVM is trained on \RN{trainsub@size} of
+the 90{,}000 training images, while the CNN uses all of them. Hyper-parameters
+were chosen on the same validation set that the validation robustness curves
+and the additional experiments use, so those numbers are slightly
+optimistic; the single test evaluation corrects this for the core models only.
+Our degradations use one JPEG encoder and one resizing filter, and JPEG
+augmentation was evaluated with the same encoder it was trained with. The
+hypothesis was supported only by a small margin, smaller than the spread
+between CNN seeds. Grad-CAM and the error flags show where and with which
+properties the models fail, not why in a causal sense. Finally, the CNN is
+reproducible statistically but not bit for bit on a GPU.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We reproduced the CIFAKE CNN: three seeds reach \RN{test@cnn@acc}\% $\pm$
+\RN{test@cnnstd@acc} test accuracy, \RN{test@cnn@gap} points from the paper's
+\RN{paper@cnn@acc}\%. A classical detector built from Fourier, noise-residual and
+texture features reaches \RN{test@svm@acc}\%, far above a linear model on raw
+pixels (\RN{test@base@acc}\%) but below the CNN. The answer to our research
+question is \emph{no}: the frequency-feature SVM does not stay more accurate
+than the CNN at any JPEG quality. As predicted, it also loses slightly more
+accuracy at quality~50 (\RN{hyp@test@svmdrop} vs \RN{hyp@test@cnnmean} points),
+so the pre-registered prediction is supported, but only weakly.
+
+The more important finding is \emph{why} both learned detectors work and fail.
+Generated CIFAKE images carry more fine detail than real ones, and both the SVM
+and the CNN have learned that ``more high-frequency energy means generated''.
+Their errors follow this rule: smooth fakes pass as real, highly textured real
+photos are flagged, low-pass processing such as resizing and blur hides
+generated images almost completely, and strong JPEG compression makes real
+images look generated. The additional experiments support this reading.
+Training on compressed copies removes most of the JPEG weakness (B4), giving
+the CNN the spectrum directly makes it more fragile (B5), and the trace does
+not exist for generators outside the Stable Diffusion family (B3).
+
+For practice, this means that a detector trained on one dataset of small
+images is only as reliable as the processing history of the images it
+receives. A clean-image accuracy above 90\% says little about shared, resized
+or re-compressed images, or about other generators. Natural next steps are
+testing at full resolution, training on several generators, and augmenting
+with the processing steps a detector will meet in use.
+
+\paragraph{Code, data and reproducibility.} All code, the frozen split files,
+every result file and the per-stage notebooks are in the project repository;
+\texttt{README.md} explains how to run every stage in Google Colab, how to run
+the clean-clone reproduction (\texttt{reproduce.sh}) and how to start the demo.
+Every number in this report is generated from the result files by
+\texttt{tools/report\_numbers.py}, and \texttt{report/numbers\_list.md} names
+the source file of each.
+
+\paragraph{Use of AI assistance.} Code, documentation and reviews in this
+project were prepared with the help of an AI assistant (Claude). Every result
+reported here comes from our own runs, which are recorded in
+\texttt{IMPLEMENTATION\_LOG.md}, and we checked the text against the result
+files and the cited papers.

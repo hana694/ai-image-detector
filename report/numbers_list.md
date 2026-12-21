@@ -311,6 +311,16 @@
 | `freq@residual@d@15` | +0.85 | frequency_stats.csv (residual, ring 15) |
 | `freq@residual@dmin` | +0.35 | frequency_stats.csv (residual, rings 1-15, min d) |
 | `freq@residual@dmax` | +0.85 | frequency_stats.csv (residual, rings 1-15, max d) |
+| `data@train@real@n` | 50,000 | data_stats.csv (train, REAL) |
+| `data@train@fake@n` | 50,000 | data_stats.csv (train, FAKE) |
+| `data@test@real@n` | 10,000 | data_stats.csv (test, REAL) |
+| `data@test@fake@n` | 10,000 | data_stats.csv (test, FAKE) |
+| `fmt@n` | 200 | format_check.csv (200 sampled training files) |
+| `fmt@q75` | 200 | format_check.csv (200 sampled training files), quality 75 exact |
+| `fmt@sub420` | 200 | format_check.csv (200 sampled training files), 4:2:0 |
+| `fmt@size32` | 200 | format_check.csv (200 sampled training files), 32x32 |
+| `fmt@bytes@real` | 924 | format_check.csv (200 sampled training files), mean file size label 0 |
+| `fmt@bytes@fake` | 933 | format_check.csv (200 sampled training files), mean file size label 1 |
 | `paper@cnn@acc` | 92.98 | Bird & Lotfi 2024, Tables 2, 4-6 (constant in tools/report_numbers.py) |
 | `paper@cnn@prec` | 94.8 | Bird & Lotfi 2024, Tables 2, 4-6 (constant in tools/report_numbers.py) |
 | `paper@cnn@rec` | 90.9 | Bird & Lotfi 2024, Tables 2, 4-6 (constant in tools/report_numbers.py) |
