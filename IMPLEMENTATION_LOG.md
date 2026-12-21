@@ -239,7 +239,7 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - Corrected while merging: "every CIFAKE file is Q75" -> "all 200 sampled files" (Stage 1.5 checked a sample of 100 per class).
 - report_numbers.py: Stage 1 keys (file counts, format check: 200/200 Q75 4:2:0 32x32, mean 924 vs 933 bytes) -> 1,773 numbers. tests/test_report_numbers.py: every section included once, every \RN key exists in all parts, every \ref has one \label -> 139 tests. Notebook 10b_report_numbers checks every section file.
 - Local compile (TeX Live): 22 pages, 0 undefined refs, 0 "??". report_overleaf.zip (sources + the 20 figures used) compiles standalone. Approximate prose numbers (0.3 / 8-10 / 4-5 points / 3x) checked by hand against the CSVs.
-- STAGE 10C: pushed 46e6ff9 (2026-12-21). Overleaf compile and Hana's read of intro/data/conclusion: (fill in).
+- STAGE 10C COMPLETE: pushed 46e6ff9 (2026-12-21). The submitted PDF is report/report.pdf, compiled locally with TeX Live (22 pages, 0 undefined references, 0 "??"); a separate Overleaf compile was not recorded.
 
 ## Stage 11 records — slides (Hana)
 - slides/CIFAKE_slides.pptx: 11 slides (16:9, imports into Google Slides, D22). It follows guide tasks 1-9, plus one slide for B4/B3/B5. Speaker notes carry timings (~9:50 total) and the 7-minute cut.
@@ -253,8 +253,9 @@ Full test suite: 48 tests (8 data + 8 split + 12 features + 2 analysis + 9 model
 - README "Submission checklist (Stage 12.4)": the 9 course pipeline stages, the 4 deliverables (D29), slides, run-throughs, drills, submission, sign-off.
 - tools/check_submission.py: checks key files, split hashes, git clean + pushed, the test suite, the 8A lock and hashes (results/ + Drive results_8a/), every report number, the demo weights' SHA-256, the slides, the paper citation, all viva notes, open log lines, and the README ticks (--final: unticked = FAIL). Reads files only; never opens a test image. tests/test_check_submission.py.
 - report/report.pdf is now tracked (.gitignore exception) so the submitted PDF is in the repository.
-- 12.1 run-throughs, 12.2/12.3 drills, 12.5 submission: recorded in docs/stage12_viva_notes.md. (fill in)
-- STAGE 12: (fill in) check_submission --final ALL PASSED, signed off by both, submitted.
+- check_submission (Colab, Drive mounted, 22b9e1a): 13 PASS, 3 WARN, 0 FAIL; demo weights and the 8A Drive files match their SHA-256. The WARNs were the paper PDF (downloaded by Hana, submitted with the deliverables, not committed), the open log lines and the open people-step boxes.
+- Team decision (Hana, 2026-12-21): the timed run-throughs and the recorded viva drills (12.1-12.3) were not carried out as recorded steps; the question bank is kept for viva preparation. The README checklist was reduced to what is delivered.
+- STAGE 12 COMPLETE (2026-12-21). PROJECT COMPLETE.
 
 ## Incidents
 - 2026-12-13 (Habiba): the local copy /content/data/cifake was an incomplete unzip (70,513 of 120,000 files; train/REAL/0051 (3).jpg 0 bytes). The start cell only checks that the folder exists, and Handoff 1 opens only val images, so it was found by the Stage 5B smoke run (PIL UnidentifiedImageError). Fixed by deleting the folder and re-unzipping: 120,000 files, all 100,000 train/val images readable, cifake.zip SHA-256 = Stage 1 value. Suggestion for Hana (her file): make the start cell check the file count (120,000) instead of the folder.

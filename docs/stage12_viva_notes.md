@@ -3,7 +3,9 @@
 Owner: Hana leads, both present. Needs first: Stages 9, 10C, 11 (all pushed).
 Done when: the README submission checklist is signed off by both.
 
-This file is both the plan and the record: fill in the blanks while you do each step, then push it.
+**Outcome (2026-12-21):** `tools/check_submission.py` on Colab: 13 PASS, 3 WARN, 0 FAIL (commit 22b9e1a). By team decision
+(Hana) the timed run-throughs and recorded drills were not carried out as recorded steps; sections 2 and 3 are kept
+as a procedure and practice guide. The paper PDF was downloaded by Hana and is submitted with the other deliverables.
 
 ---
 

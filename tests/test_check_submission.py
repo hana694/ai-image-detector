@@ -32,8 +32,7 @@ def test_readme_checklist_counts_ticks():
 
 def test_real_readme_has_checklist_with_all_pipeline_stages_and_deliverables():
     ticked, unticked = cs.readme_checklist((REPO / "README.md").read_text())
-    assert ticked + len(unticked) == 19          # 9 pipeline stages + 4 deliverables + 6 presentation/submission
-    assert ticked >= 13                          # pipeline stages and deliverables are done
+    assert ticked == 15 and not unticked         # 9 pipeline stages + 4 deliverables + slides + viva preparation
 
 
 def test_final_turns_unticked_into_fail(tmp_path):

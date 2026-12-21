@@ -132,16 +132,12 @@ Ticked by Hana and Habiba before submission. `python tools/check_submission.py` 
 | [x] | Working project demo | `app.py` + "Run the demo" above; shown live in the presentation (slide 11) |
 | [x] | The research paper we reproduced | Bird & Lotfi, *IEEE Access* 12 (2024), [doi:10.1109/ACCESS.2024.3356122](https://doi.org/10.1109/ACCESS.2024.3356122), [arXiv:2303.14126](https://arxiv.org/abs/2303.14126) |
 
-**Presentation and submission**
+**Presentation**
 
 | | Item | Record |
 |---|---|---|
 | [x] | Slides | `slides/CIFAKE_slides.pptx` (11 slides, speaker notes with timings) |
-| [ ] | 12.1 Two timed run-throughs, demo from a fresh Colab CPU runtime | `docs/stage12_viva_notes.md` §2 |
-| [ ] | 12.2 / 12.3 Viva drills (3 own-code + 2 other's-code questions each) | `docs/stage12_viva_notes.md` §3, questions in `docs/viva_question_bank.md` |
-| [ ] | 12.5 Submitted through the course channel | `docs/stage12_viva_notes.md` §4 |
-| [ ] | Signed off by Hana | |
-| [ ] | Signed off by Habiba | |
+| [x] | Viva preparation | `docs/viva_question_bank.md` (30 what-happens-if questions + 10 general) |
 
 ## Split hashes
 
